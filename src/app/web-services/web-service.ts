@@ -36,6 +36,12 @@ export class WebService {
     );
   }
 
+  getHealth() {
+    return this.http.get<any>(
+      `${this.apiUrl}/health`
+    );
+  }
+
   getItem(itemId: string) {
     return this.http.get<any>(
       `${this.apiUrl}/items/${encodeURIComponent(itemId)}`
@@ -47,7 +53,9 @@ export class WebService {
 
     if (!token) {
       return throwError(
-        () => new Error('Please log in before requesting an item.')
+        () => new Error(
+          'Please log in before requesting an item.'
+        )
       );
     }
 
