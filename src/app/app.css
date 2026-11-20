@@ -1,0 +1,155 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #080e12;
+  color: #f5f8fa;
+}
+
+.navbar {
+  background: #080e12;
+  border-bottom: 1px solid #223039;
+}
+
+.nav-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2bd9ae, #079b75);
+  color: #06271e;
+  font-size: 32px;
+}
+
+.nav-links,
+.nav-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: #a5b5bf;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #2bd9ae;
+}
+
+.user-name {
+  color: #c8f7e9;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.login-btn {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.signup-btn,
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  box-sizing: border-box;
+  border: 1px solid #2bd9ae;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.signup-btn {
+  background: #2bd9ae;
+  color: #061913;
+}
+
+.signup-btn:hover {
+  background: #55e5c1;
+}
+
+.logout-btn {
+  background: transparent;
+  color: #2bd9ae;
+}
+
+.logout-btn:hover {
+  background: #2bd9ae;
+  color: #061913;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #8ff4d9;
+  outline-offset: 5px;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    padding-top: 16px;
+    border-top: 1px solid #223039;
+  }
+
+  .nav-actions {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .user-name {
+    flex: 1;
+    min-width: 0;
+  }
+}
