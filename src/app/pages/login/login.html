@@ -1,160 +1,169 @@
-
 <div class="login-page">
 
   <div class="login-container">
 
-    <!-- LEFT BRANDING PANEL -->
-    <div class="login-brand">
+    <!-- Branding panel -->
+
+    <section class="login-brand">
 
       <a routerLink="/" class="brand-link">
-        <span class="brand-icon">↗</span>
-        <span>
-          BORROW<span class="brand-accent">LOOP</span>
+        <span class="brand-icon" aria-hidden="true">
+          <svg
+            width="34"
+            height="24"
+            viewBox="0 0 34 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="22" cy="12" r="9" />
+          </svg>
         </span>
+
+        BorrowLoop
       </a>
 
       <div class="brand-message">
 
-        <span class="eyebrow">WELCOME BACK</span>
+        <span class="eyebrow">
+          A BETTER WAY TO SHARE
+        </span>
 
         <h1>
           Your next experience<br>
-          <span>starts here.</span>
+          <em>starts here.</em>
         </h1>
 
         <p>
-          Access the things you need, share what you own,
-          and become part of a smarter lending community.
+          Discover more possibilities through everyday sharing.
         </p>
 
       </div>
 
-      <div class="brand-footer">
-        OWN LESS. EXPERIENCE MORE.
-      </div>
+    </section>
 
-    </div>
+    <!-- Login panel -->
 
-    <!-- RIGHT LOGIN PANEL -->
-    <div class="login-panel">
+    <section class="login-panel">
 
-      <div class="form-heading">
-        <span class="form-eyebrow">MEMBER ACCESS</span>
+      <div class="form-container">
 
-        <h2>Welcome back</h2>
+        <a routerLink="/" class="back-link">
+          ← Back to home
+        </a>
 
-        <p>
-          Enter your details to access your BorrowLoop account.
-        </p>
-      </div>
+        <div class="form-heading">
 
-      <form (ngSubmit)="login()" #loginForm="ngForm">
+          <span class="form-eyebrow">
+            MEMBER ACCESS
+          </span>
 
-        <!-- EMAIL -->
-        <div class="form-group">
+          <h2>Welcome back.</h2>
 
-          <label for="email">Email Address</label>
-
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-            [(ngModel)]="email"
-            required
-            email
-          />
+          <p>
+            Sign in to continue your BorrowLoop experience.
+          </p>
 
         </div>
 
-        <!-- PASSWORD -->
-        <div class="form-group">
+        <form (ngSubmit)="login()" #loginForm="ngForm">
 
-          <label for="password">Password</label>
+          <div class="form-group">
 
-          <div class="password-wrapper">
+            <label for="email">Email address</label>
 
             <input
-              id="password"
-              name="password"
-              [type]="showPassword ? 'text' : 'password'"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              [(ngModel)]="password"
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              [(ngModel)]="email"
+              [disabled]="isLoading"
               required
+              email
             />
 
-            <button
-              type="button"
-              class="password-toggle"
-              (click)="togglePassword()"
-              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
-            >
-              {{ showPassword ? 'Hide' : 'Show' }}
-            </button>
-
           </div>
 
-        </div>
+          <div class="form-group">
 
-        <!-- ERROR MESSAGE -->
-        @if (errorMessage) {
+            <label for="password">Password</label>
 
-          <div class="error-message" role="alert">
-            <span>✕</span>
-            {{ errorMessage }}
-          </div>
+            <div class="password-wrapper">
 
-        }
+              <input
+                id="password"
+                name="password"
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                [(ngModel)]="password"
+                [disabled]="isLoading"
+                required
+              />
 
-        <!-- LOGIN SUCCESS MESSAGE -->
-        @if (successMessage) {
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="showPassword
+                  ? 'Hide password'
+                  : 'Show password'"
+                [attr.aria-pressed]="showPassword"
+              >
+                {{ showPassword ? 'Hide' : 'Show' }}
+              </button>
 
-          <div class="success-message" role="status">
-
-            <span class="success-icon">✓</span>
-
-            <div class="success-content">
-              <strong>Login Successful!</strong>
-              <p>Welcome to BorrowLoop.</p>
             </div>
 
           </div>
 
-        }
+          @if (errorMessage) {
+            <div class="error-message" role="alert">
+              {{ errorMessage }}
+            </div>
+          }
 
-        <!-- SIGN IN BUTTON -->
-        <button type="submit" class="login-button">
+          @if (successMessage) {
+            <div class="success-message" role="status">
+              {{ successMessage }}
+            </div>
+          }
 
-          Sign In
+          <button
+            type="submit"
+            class="login-button"
+            [disabled]="isLoading"
+          >
+            {{ isLoading ? 'Signing in...' : 'Sign in' }}
 
-          <span>→</span>
+            @if (!isLoading) {
+              <span aria-hidden="true">↗</span>
+            }
+          </button>
 
-        </button>
+        </form>
 
-      </form>
+        <div class="signup-section">
 
-      <!-- REGISTRATION -->
-      <div class="signup-section">
+          <p>
+            New to BorrowLoop?
+            <a routerLink="/register">
+              Create an account
+            </a>
+          </p>
 
-        <p>
-          New to BorrowLoop?
-          <a routerLink="/register">Create an account</a>
-        </p>
+        </div>
+
+        <div class="form-footer">
+          <span>Own less. Experience more.</span>
+        </div>
 
       </div>
 
-      <!-- FOOTER -->
-      <div class="form-footer">
-
-        <span>SECURE COMMUNITY LENDING</span>
-
-        <a routerLink="/">Back to Home</a>
-
-      </div>
-
-    </div>
+    </section>
 
   </div>
 
