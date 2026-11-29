@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { WebService } from '../../web-services/web-service';
+import { getProductPhoto } from '../../data/product-photos';
 
 interface ApiItem {
   item_id: string;
@@ -146,20 +147,30 @@ export class Items implements OnInit {
   private prepareCatalog(records: ApiItem[]): void {
     this.items = records.map((record): ItemCard => ({
       id: record.item_id,
+
       name: record.name,
+
       category: this.formatLabel(record.category),
+
       condition: this.formatLabel(record.condition),
+
       deposit: record.deposit,
+
       available:
         record.status === 'active' &&
         record.availability === true,
+
       status: record.status,
+
       statusLabel:
         record.status === 'active' && record.availability
           ? 'Available'
           : this.formatLabel(record.status),
+
       canViewDetails: record.status === 'active',
-      imageUrl: null,
+
+      imageUrl: getProductPhoto(record.name),
+
       icon: '📦'
     }));
 
@@ -172,8 +183,6 @@ export class Items implements OnInit {
     const grouped = new Map<string, ItemGroup>();
 
     for (const item of this.items) {
-      // Group matching names and categories only.
-      // Original IDs, names and listing details are preserved.
       const key = [
         item.category.trim().toLowerCase(),
         item.name.trim().replace(/\s+/g, ' ').toLowerCase()
@@ -183,6 +192,7 @@ export class Items implements OnInit {
 
       if (existingGroup) {
         existingGroup.listings.push(item);
+
         existingGroup.minDeposit = Math.min(
           existingGroup.minDeposit,
           item.deposit
@@ -212,6 +222,7 @@ export class Items implements OnInit {
 
     this.selectedCategory = 'All Items';
     this.searchTerm = '';
+
     this.updatePagination(1);
   }
 
