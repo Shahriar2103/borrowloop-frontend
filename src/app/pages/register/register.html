@@ -1,207 +1,242 @@
 <div class="register-page">
+
   <div class="register-container">
 
-    <div class="register-brand">
+    <section class="register-brand">
+
       <a routerLink="/" class="brand-link">
-        <span class="brand-icon">↗</span>
-        <span>
-          BORROW<span class="brand-accent">LOOP</span>
+
+        <span class="brand-icon" aria-hidden="true">
+          <svg
+            width="34"
+            height="24"
+            viewBox="0 0 34 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="22" cy="12" r="9" />
+          </svg>
         </span>
+
+        BorrowLoop
+
       </a>
 
       <div class="brand-message">
-        <span class="eyebrow">JOIN THE COMMUNITY</span>
+
+        <span class="eyebrow">
+          JOIN THE COMMUNITY
+        </span>
 
         <h1>
           Share more.<br>
           Own less.<br>
-          <span>Live better.</span>
+          <em>Live better.</em>
         </h1>
 
         <p>
-          Join BorrowLoop and discover a smarter way
-          to borrow everyday essentials, share your
-          belongings, and connect with your community.
+          Discover a more thoughtful way to borrow,
+          share and experience everyday life.
         </p>
 
-        <div class="brand-benefits">
-          <div class="benefit">
-            <span class="benefit-icon">✓</span>
-            Borrow items without buying them
-          </div>
-
-          <div class="benefit">
-            <span class="benefit-icon">✓</span>
-            Share items with your community
-          </div>
-
-          <div class="benefit">
-            <span class="benefit-icon">✓</span>
-            Reduce waste through reuse
-          </div>
-        </div>
       </div>
 
-      <div class="brand-footer">
-        OWN LESS. EXPERIENCE MORE.
-      </div>
-    </div>
+    </section>
 
-    <div class="register-panel">
-      <div class="form-heading">
-        <span class="form-eyebrow">CREATE YOUR ACCOUNT</span>
-        <h2>Get started</h2>
+    <section class="register-panel">
 
-        <p>
-          Create your BorrowLoop account and join
-          our growing lending community.
-        </p>
-      </div>
+      <div class="form-container">
 
-      <form (ngSubmit)="register()" #registerForm="ngForm">
+        <a routerLink="/" class="back-link">
+          ← Back to home
+        </a>
 
-        <div class="form-group">
-          <label for="fullName">Full Name</label>
+        <div class="form-heading">
 
-          <input
-            id="fullName"
-            name="fullName"
-            type="text"
-            placeholder="Enter your full name"
-            autocomplete="name"
-            [(ngModel)]="fullName"
-            [disabled]="isLoading || accountCreated"
-            required
-            minlength="2"
-            maxlength="80"
-          />
-        </div>
+          <span class="form-eyebrow">
+            BECOME A MEMBER
+          </span>
 
-        <div class="form-group">
-          <label for="email">Email Address</label>
+          <h2>Make more possible.</h2>
 
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-            [(ngModel)]="email"
-            [disabled]="isLoading || accountCreated"
-            required
-            email
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="password">Password</label>
-
-          <div class="password-wrapper">
-            <input
-              id="password"
-              name="password"
-              [type]="showPassword ? 'text' : 'password'"
-              placeholder="Create a password"
-              autocomplete="new-password"
-              [(ngModel)]="password"
-              [disabled]="isLoading || accountCreated"
-              aria-describedby="passwordHint"
-              required
-              minlength="8"
-            />
-
-            <button
-              type="button"
-              class="password-toggle"
-              (click)="togglePassword()"
-              [attr.aria-label]="
-                showPassword ? 'Hide password' : 'Show password'
-              "
-            >
-              {{ showPassword ? 'Hide' : 'Show' }}
-            </button>
-          </div>
-
-          <p id="passwordHint" class="field-hint">
-            Use at least 8 characters, including a letter and a number.
+          <p>
+            Create your BorrowLoop account and become
+            part of our sharing community.
           </p>
+
         </div>
 
-        <div class="form-group">
-          <label for="confirmPassword">Confirm Password</label>
+        <form (ngSubmit)="register()" #registerForm="ngForm">
 
-          <div class="password-wrapper">
+          <div class="form-group">
+
+            <label for="fullName">Full name</label>
+
             <input
-              id="confirmPassword"
-              name="confirmPassword"
-              [type]="showConfirmPassword ? 'text' : 'password'"
-              placeholder="Confirm your password"
-              autocomplete="new-password"
-              [(ngModel)]="confirmPassword"
+              id="fullName"
+              name="fullName"
+              type="text"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              [(ngModel)]="fullName"
               [disabled]="isLoading || accountCreated"
               required
+              minlength="2"
+              maxlength="80"
             />
 
-            <button
-              type="button"
-              class="password-toggle"
-              (click)="toggleConfirmPassword()"
-              [attr.aria-label]="
-                showConfirmPassword ? 'Hide password' : 'Show password'
-              "
-            >
-              {{ showConfirmPassword ? 'Hide' : 'Show' }}
-            </button>
           </div>
+
+          <div class="form-group">
+
+            <label for="email">Email address</label>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              [(ngModel)]="email"
+              [disabled]="isLoading || accountCreated"
+              required
+              email
+            />
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="password">Password</label>
+
+            <div class="password-wrapper">
+
+              <input
+                id="password"
+                name="password"
+                [type]="showPassword ? 'text' : 'password'"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                [(ngModel)]="password"
+                [disabled]="isLoading || accountCreated"
+                aria-describedby="passwordHint"
+                required
+                minlength="8"
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="showPassword
+                  ? 'Hide password'
+                  : 'Show password'"
+                [attr.aria-pressed]="showPassword"
+              >
+                {{ showPassword ? 'Hide' : 'Show' }}
+              </button>
+
+            </div>
+
+            <p id="passwordHint" class="field-hint">
+              Use at least 8 characters, including a letter
+              and a number.
+            </p>
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="confirmPassword">
+              Confirm password
+            </label>
+
+            <div class="password-wrapper">
+
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                [(ngModel)]="confirmPassword"
+                [disabled]="isLoading || accountCreated"
+                required
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="toggleConfirmPassword()"
+                [attr.aria-label]="showConfirmPassword
+                  ? 'Hide confirmed password'
+                  : 'Show confirmed password'"
+                [attr.aria-pressed]="showConfirmPassword"
+              >
+                {{ showConfirmPassword ? 'Hide' : 'Show' }}
+              </button>
+
+            </div>
+
+          </div>
+
+          @if (errorMessage) {
+            <div class="error-message" role="alert">
+              {{ errorMessage }}
+            </div>
+          }
+
+          @if (successMessage) {
+            <div class="success-message" role="status">
+              {{ successMessage }}
+            </div>
+          }
+
+          <button
+            type="submit"
+            class="register-button"
+            [disabled]="isLoading || accountCreated"
+          >
+            @if (isLoading) {
+
+              Creating account...
+
+            } @else if (accountCreated) {
+
+              Account created
+
+            } @else {
+
+              Create account
+              <span aria-hidden="true">↗</span>
+
+            }
+          </button>
+
+        </form>
+
+        <div class="login-section">
+
+          <p>
+            Already a member?
+
+            <a routerLink="/login">
+              Sign in
+            </a>
+          </p>
+
         </div>
 
-        @if (errorMessage) {
-          <div class="error-message" role="alert">
-            <span>✕</span>
-            {{ errorMessage }}
-          </div>
-        }
+        <div class="form-footer">
+          <span>Own less. Experience more.</span>
+        </div>
 
-        @if (successMessage) {
-          <div class="success-message" role="status">
-            <span class="success-icon">✓</span>
-
-            <div class="success-content">
-              <strong>Account Created!</strong>
-              <p>{{ successMessage }}</p>
-            </div>
-          </div>
-        }
-
-        <button
-          type="submit"
-          class="register-button"
-          [disabled]="isLoading || accountCreated"
-        >
-          @if (isLoading) {
-            Creating Account...
-          } @else if (accountCreated) {
-            Account Created
-          } @else {
-            Create Account
-            <span>→</span>
-          }
-        </button>
-
-      </form>
-
-      <div class="login-section">
-        <p>
-          Already have an account?
-          <a routerLink="/login">Sign In</a>
-        </p>
       </div>
 
-      <div class="form-footer">
-        <span>SECURE COMMUNITY LENDING</span>
-        <a routerLink="/">Back to Home</a>
-      </div>
-    </div>
+    </section>
 
   </div>
+
 </div>
