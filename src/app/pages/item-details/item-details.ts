@@ -5,6 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 import { WebService } from '../../web-services/web-service';
 import { Auth } from '../../services/auth';
+import { getProductPhoto } from '../../data/product-photos';
 
 interface ItemDetailsData {
   id: string;
@@ -14,6 +15,7 @@ interface ItemDetailsData {
   condition: string;
   deposit: number;
   available: boolean;
+  imageUrl: string | null;
   icon: string;
 }
 
@@ -69,6 +71,7 @@ export class ItemDetails implements OnInit {
           condition: this.formatLabel(data.condition),
           deposit: data.deposit,
           available: data.availability,
+          imageUrl: getProductPhoto(data.name),
           icon: '📦'
         };
 
@@ -83,6 +86,12 @@ export class ItemDetails implements OnInit {
         this.isLoading = false;
       }
     });
+  }
+
+  onImageError(): void {
+    if (this.item) {
+      this.item.imageUrl = null;
+    }
   }
 
   goBack(): void {
