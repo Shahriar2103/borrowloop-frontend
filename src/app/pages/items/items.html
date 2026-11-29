@@ -85,35 +85,21 @@
         @let name = group.name.toLowerCase();
 
         <article class="item-card">
-          <div class="card-content">
-            <div class="card-topline">
-              <span class="item-category">{{ group.category }}</span>
-
-              <span class="availability">
-                <span class="status-dot" aria-hidden="true"></span>
-                Available
-              </span>
-            </div>
-
-            <div
-              aria-hidden="true"
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 64px;
-                height: 64px;
-                margin-top: 22px;
-                border: 1px solid rgba(109, 221, 187, 0.2);
-                border-radius: 16px;
-                background: linear-gradient(
-                  145deg,
-                  rgba(109, 221, 187, 0.09),
-                  rgba(109, 221, 187, 0.02)
-                );
-                color: #6dddbb;
-              "
-            >
+          <div class="product-visual">
+            @if (group.imageUrl; as imageUrl) {
+              <img
+                class="product-photo"
+                [src]="imageUrl"
+                [alt]="'Representative illustration of ' + group.name"
+                loading="lazy"
+                decoding="async"
+                width="414"
+                height="309"
+                (error)="onImageError(group)"
+              />
+              <span class="photo-caption">Representative image</span>
+            } @else {
+              <div class="product-fallback" aria-hidden="true">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="32"
@@ -368,6 +354,19 @@
                   }
                 }
               </svg>
+              </div>
+              <span class="photo-caption">Illustration</span>
+            }
+          </div>
+
+          <div class="card-content">
+            <div class="card-topline">
+              <span class="item-category">{{ group.category }}</span>
+
+              <span class="availability">
+                <span class="status-dot" aria-hidden="true"></span>
+                Available
+              </span>
             </div>
 
             <h3>{{ group.name }}</h3>
