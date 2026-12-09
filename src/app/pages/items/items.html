@@ -2,7 +2,7 @@
   <header class="collection-header">
     <span class="section-label">THE BORROWLOOP COLLECTION</span>
     <h1>Find something <span>worth sharing.</span></h1>
-    <p>Explore available items from your community.</p>
+    <p>Explore items from your community.</p>
 
     <div class="search-container">
       <input
@@ -10,7 +10,7 @@
         type="search"
         [value]="searchTerm"
         placeholder="Search by product, category or item ID"
-        aria-label="Search available listings"
+        aria-label="Search listings"
         (keyup.enter)="searchItems(searchInput.value)"
       />
 
@@ -39,7 +39,7 @@
     </div>
   </section>
 
-  <section class="listings-section" aria-label="Available products">
+  <section class="listings-section" aria-label="Browse products">
     <div class="listings-header">
       <div>
         <span class="section-label">DISCOVER & BORROW</span>
@@ -47,7 +47,7 @@
 
         @if (!isLoading && !errorMessage) {
           <p class="collection-summary">
-            {{ availableCount }} available listings across
+            {{ availableCount }} available · {{ totalListings - availableCount }} unavailable across
             {{ groups.length }} product groups
           </p>
         }
@@ -363,19 +363,21 @@
             <div class="card-topline">
               <span class="item-category">{{ group.category }}</span>
 
-              <span class="availability">
-                <span class="status-dot" aria-hidden="true"></span>
-                Available
-              </span>
+              @if (group.available) {
+                <span class="availability">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  Available
+                </span>
+              } @else {
+                <span>Unavailable</span>
+              }
             </div>
 
             <h3>{{ group.name }}</h3>
 
             <p class="listing-count">
               {{ group.listings.length }}
-              {{ group.listings.length === 1
-                ? 'available listing'
-                : 'available listings' }}
+              {{ group.listings.length === 1 ? 'listing' : 'listings' }}
             </p>
 
             @if (group.listings.length === 1) {

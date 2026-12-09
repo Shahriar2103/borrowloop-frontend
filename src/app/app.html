@@ -1,15 +1,38 @@
 @if (showNavigation) {
   <header class="navbar">
     <div class="nav-container">
-
       <a routerLink="/" class="logo">
         <span class="logo-icon">↗</span>
         BorrowLoop
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a routerLink="/">Home</a>
-        <a routerLink="/items">Browse Items</a>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+        >Home</a>
+
+        <a
+          routerLink="/items"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="location"
+        >Browse Items</a>
+
+        @if (currentUser) {
+          <a
+            routerLink="/my-requests"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >My Requests</a>
+
+          <a
+            routerLink="/incoming-requests"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+          >Incoming Requests</a>
+        }
       </nav>
 
       <div class="nav-actions">
@@ -18,24 +41,14 @@
             Hi, {{ user.name }}
           </span>
 
-          <button
-            type="button"
-            class="logout-btn"
-            (click)="logout()"
-          >
+          <button type="button" class="logout-btn" (click)="logout()">
             Log Out
           </button>
         } @else {
-          <a routerLink="/login" class="login-btn">
-            Log In
-          </a>
-
-          <a routerLink="/register" class="signup-btn">
-            Sign Up
-          </a>
+          <a routerLink="/login" class="login-btn">Log In</a>
+          <a routerLink="/register" class="signup-btn">Sign Up</a>
         }
       </div>
-
     </div>
   </header>
 }

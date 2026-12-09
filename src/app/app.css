@@ -285,3 +285,13 @@
     transition: none !important;
   }
 }
+
+.nav-links a.active {
+  color: var(--color-bronze, #80664b);
+}
+
+.nav-links a.active::after {
+  background-color: currentColor;
+  transform: scaleX(1);
+  opacity: 1;
+}
