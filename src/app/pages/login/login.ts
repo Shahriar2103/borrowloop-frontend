@@ -5,6 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 import { Auth } from '../../services/auth';
 
+/** Validates sign-in credentials and opens an authenticated session. */
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -13,22 +14,32 @@ import { Auth } from '../../services/auth';
   styleUrl: './login.css'
 })
 export class Login {
+  /** Authentication service used to manage the current session. */
   private readonly authService = inject(Auth);
+  /** Angular router used to navigate between pages. */
   private readonly router = inject(Router);
 
+  /** Email address used for authentication or account creation. */
   email: string = '';
+  /** Password entered by the user for authentication. */
   password: string = '';
 
+  /** Controls whether the password field is visible. */
   showPassword: boolean = false;
+  /** Indicates whether a request to the backend is in progress. */
   isLoading: boolean = false;
 
+  /** Error feedback displayed to the user. */
   errorMessage: string = '';
+  /** Success feedback displayed to the user. */
   successMessage: string = '';
 
+  /** Toggles visibility of the password field. */
   togglePassword(): void {
     this.showPassword = !this.showPassword;
   }
 
+  /** Validates the sign-in form, authenticates the user and navigates to the catalogue on success. */
   login(): void {
     if (this.isLoading) {
       return;
@@ -90,10 +101,12 @@ export class Login {
     });
   }
 
+  /** Checks the email address against the supported format. */
   private isValidEmail(email: string): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
+  /** Navigates to the account registration page. */
   goToRegister(): void {
     this.router.navigate(['/register']);
   }

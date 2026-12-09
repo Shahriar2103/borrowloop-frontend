@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 
+/** Displays the BorrowLoop landing page. */
 @Component({
   selector: 'app-home',
   imports: [],

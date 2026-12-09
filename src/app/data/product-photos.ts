@@ -1,3 +1,4 @@
+/** Maps normalised product names to bundled image filenames. */
 const productPhotos: Record<string, string> = {
   'anker 20000mah power bank': 'product-1-01.jpg',
   'sony digital camera': 'product-1-02.jpg',
@@ -65,6 +66,7 @@ const productPhotos: Record<string, string> = {
   'borrowloop collection test camera': 'product-5-11.jpg'
 };
 
+/** Returns the local photo path for a normalised product name or null when no match exists. */
 export function getProductPhoto(
   productName: string
 ): string | null {

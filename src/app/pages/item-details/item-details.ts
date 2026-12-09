@@ -7,18 +7,29 @@ import { WebService } from '../../web-services/web-service';
 import { Auth } from '../../services/auth';
 import { getProductPhoto } from '../../data/product-photos';
 
+/** Represents the listing details displayed on the borrowing page. */
 interface ItemDetailsData {
+  /** Identifier of the item or display listing. */
   id: string;
+  /** Human-readable name of the item or user. */
   name: string;
+  /** Description of the listed item. */
   description: string;
+  /** Category assigned to the listing. */
   category: string;
+  /** Reported physical condition of the listed item. */
   condition: string;
+  /** Refundable deposit amount associated with the listing. */
   deposit: number;
+  /** Whether the listing is currently available to borrow. */
   available: boolean;
+  /** Bundled photo URL, or null if no photo is available. */
   imageUrl: string | null;
+  /** Fallback icon displayed when a product photo is unavailable. */
   icon: string;
 }
 
+/** Displays a selected listing and handles borrowing requests. */
 @Component({
   selector: 'app-item-details',
   standalone: true,
@@ -27,29 +38,46 @@ interface ItemDetailsData {
   styleUrl: './item-details.css'
 })
 export class ItemDetails implements OnInit {
+  /** Selected listing details, populated after loading the API response. */
   item: ItemDetailsData | undefined;
 
+  /** Indicates whether the selected listing is being fetched. */
   isLoading: boolean = true;
+  /** Error feedback displayed to the user. */
   errorMessage: string = '';
 
+  /** User-selected borrowing start date. */
   startDate: string = '';
+  /** User-selected planned return date. */
   returnDate: string = '';
+  /** Optional message associated with the request or API response. */
   message: string = '';
 
+  /** Indicates whether a borrowing request is being submitted. */
   isSubmitting: boolean = false;
+  /** Tracks whether the request was already submitted to prevent duplicate submissions. */
   requestSubmitted: boolean = false;
+  /** Error feedback for the borrowing form. */
   requestError: string = '';
+  /** Success feedback for the borrowing form. */
   requestSuccess: string = '';
 
+  /** Local date used as the earliest permitted borrowing start date. */
   readonly today: string = this.getToday();
 
+  /** Initialises the component or service with its injected Angular dependencies. */
   constructor(
+    /** Active route providing page parameters and configuration. */
     private route: ActivatedRoute,
+    /** Angular router used to navigate between pages. */
     private router: Router,
+    /** HTTP service used to access the BorrowLoop backend. */
     private webService: WebService,
+    /** Authentication service used to manage the current session. */
     private authService: Auth
   ) {}
 
+  /** Reads the item ID from the route and loads its details from the API. */
   ngOnInit(): void {
     const itemId = this.route.snapshot.paramMap.get('id');
 
@@ -88,16 +116,19 @@ export class ItemDetails implements OnInit {
     });
   }
 
+  /** Clears the failed photo URL so a fallback can be displayed. */
   onImageError(): void {
     if (this.item) {
       this.item.imageUrl = null;
     }
   }
 
+  /** Returns to the browse items page. */
   goBack(): void {
     this.router.navigate(['/items']);
   }
 
+  /** Validates dates, availability and authentication before submitting a loan request. */
   requestBorrow(): void {
     if (
       !this.item ||
@@ -185,6 +216,7 @@ export class ItemDetails implements OnInit {
     });
   }
 
+  /** Formats the current local date as YYYY-MM-DD. */
   private getToday(): string {
     const date = new Date();
     const year = date.getFullYear();
@@ -194,6 +226,7 @@ export class ItemDetails implements OnInit {
     return `${year}-${month}-${day}`;
   }
 
+  /** Converts underscored or hyphenated labels into title case. */
   private formatLabel(value: string): string {
     return value
       .replace(/[_-]/g, ' ')

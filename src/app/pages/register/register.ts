@@ -5,6 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 import { Auth } from '../../services/auth';
 
+/** Validates account details and submits registration. */
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -13,30 +14,45 @@ import { Auth } from '../../services/auth';
   styleUrl: './register.css'
 })
 export class Register {
+  /** Authentication service used to manage the current session. */
   private readonly authService = inject(Auth);
+  /** Angular router used to navigate between pages. */
   private readonly router = inject(Router);
 
+  /** Full name entered when creating an account. */
   fullName: string = '';
+  /** Email address used for authentication or account creation. */
   email: string = '';
+  /** Password entered by the user for authentication. */
   password: string = '';
+  /** Repeated password used to verify the registration password. */
   confirmPassword: string = '';
 
+  /** Controls whether the password field is visible. */
   showPassword: boolean = false;
+  /** Controls visibility of the repeated password field. */
   showConfirmPassword: boolean = false;
+  /** Indicates whether a request to the backend is in progress. */
   isLoading: boolean = false;
+  /** Indicates successful registration and prevents repeated submission. */
   accountCreated: boolean = false;
 
+  /** Error feedback displayed to the user. */
   errorMessage: string = '';
+  /** Success feedback displayed to the user. */
   successMessage: string = '';
 
+  /** Toggles visibility of the password field. */
   togglePassword(): void {
     this.showPassword = !this.showPassword;
   }
 
+  /** Toggles visibility of the password confirmation field. */
   toggleConfirmPassword(): void {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
+  /** Validates the registration form, creates the account and navigates according to session status. */
   register(): void {
     if (this.isLoading || this.accountCreated) {
       return;
@@ -123,6 +139,7 @@ export class Register {
     });
   }
 
+  /** Navigates to the login page. */
   goToLogin(): void {
     this.router.navigate(['/login']);
   }

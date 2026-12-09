@@ -1,14 +1,23 @@
 
+/** Represents an item in the static demonstration catalogue. */
 export interface BorrowItem {
+  /** Identifier of the item or display listing. */
   id: number;
+  /** Human-readable name of the item or user. */
   name: string;
+  /** Category assigned to the listing. */
   category: string;
+  /** Reported physical condition of the listed item. */
   condition: string;
+  /** Refundable deposit amount associated with the listing. */
   deposit: number;
+  /** Whether the listing is currently available to borrow. */
   available: boolean;
+  /** Fallback icon displayed when a product photo is unavailable. */
   icon: string;
 }
 
+/** Static demonstration catalogue of borrowable items. */
 export const BORROW_ITEMS: BorrowItem[] = [
   { id: 1, name: 'Canon DSLR Camera', category: 'Cameras', condition: 'Excellent', deposit: 100, available: true, icon: '📷' },
   { id: 2, name: 'MacBook Air', category: 'Electronics', condition: 'Good', deposit: 200, available: true, icon: '💻' },
