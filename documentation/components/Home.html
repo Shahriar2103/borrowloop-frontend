@@ -1,0 +1,865 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>BorrowLoop Frontend</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">BorrowLoop Frontend</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Home</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/home/home.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Displays the BorrowLoop landing page.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-home</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./home.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./home.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./home.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+
+/** Displays the BorrowLoop landing page. */
+@Component({
+  selector: &#x27;app-home&#x27;,
+  imports: [],
+  templateUrl: &#x27;./home.html&#x27;,
+  styleUrl: &#x27;./home.css&#x27;,
+})
+export class Home {
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;main class&#x3D;&quot;home-page&quot;&gt;
+
+  &lt;section class&#x3D;&quot;hero&quot;&gt;
+    &lt;div class&#x3D;&quot;hero-container&quot;&gt;
+
+      &lt;span class&#x3D;&quot;hero-label&quot;&gt;
+        A BETTER WAY TO SHARE
+      &lt;/span&gt;
+
+      &lt;h1&gt;
+        Own less.&lt;br&gt;
+        &lt;em&gt;Experience more.&lt;/em&gt;
+      &lt;/h1&gt;
+
+      &lt;p class&#x3D;&quot;hero-description&quot;&gt;
+        Discover exceptional items in your neighbourhood.
+        Borrow what you need, lend what you own,
+        and make more of everyday life.
+      &lt;/p&gt;
+
+      &lt;div class&#x3D;&quot;hero-actions&quot;&gt;
+        &lt;a href&#x3D;&quot;/items&quot; class&#x3D;&quot;primary-button&quot;&gt;
+          Explore the collection &lt;span&gt;↗&lt;/span&gt;
+        &lt;/a&gt;
+
+        &lt;a href&#x3D;&quot;/list-item&quot; class&#x3D;&quot;secondary-button&quot;&gt;
+          Start lending
+        &lt;/a&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class&#x3D;&quot;intro-section&quot;&gt;
+
+    &lt;span class&#x3D;&quot;section-label&quot;&gt;
+      THE BORROWLOOP PHILOSOPHY
+    &lt;/span&gt;
+
+    &lt;h2&gt;
+      Extraordinary experiences.&lt;br&gt;
+      &lt;em&gt;Everyday possibilities.&lt;/em&gt;
+    &lt;/h2&gt;
+
+    &lt;p&gt;
+      A community built around sharing. Access the things
+      you need, discover new possibilities and give the
+      things you own a greater purpose.
+    &lt;/p&gt;
+
+  &lt;/section&gt;
+
+  &lt;section class&#x3D;&quot;benefits-section&quot;&gt;
+
+    &lt;article class&#x3D;&quot;benefit&quot;&gt;
+      &lt;span class&#x3D;&quot;benefit-number&quot;&gt;01&lt;/span&gt;
+      &lt;h3&gt;Discover&lt;/h3&gt;
+      &lt;p&gt;
+        Explore a collection of items available
+        within your community.
+      &lt;/p&gt;
+      &lt;a href&#x3D;&quot;/items&quot;&gt;Browse the collection ↗&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class&#x3D;&quot;benefit&quot;&gt;
+      &lt;span class&#x3D;&quot;benefit-number&quot;&gt;02&lt;/span&gt;
+      &lt;h3&gt;Borrow&lt;/h3&gt;
+      &lt;p&gt;
+        Find the right item for your next project,
+        occasion or adventure.
+      &lt;/p&gt;
+      &lt;a href&#x3D;&quot;/items&quot;&gt;Explore items ↗&lt;/a&gt;
+    &lt;/article&gt;
+
+    &lt;article class&#x3D;&quot;benefit&quot;&gt;
+      &lt;span class&#x3D;&quot;benefit-number&quot;&gt;03&lt;/span&gt;
+      &lt;h3&gt;Connect&lt;/h3&gt;
+      &lt;p&gt;
+        Share what you own and become part
+        of a more connected community.
+      &lt;/p&gt;
+      &lt;a href&#x3D;&quot;/register&quot;&gt;Join BorrowLoop ↗&lt;/a&gt;
+    &lt;/article&gt;
+
+  &lt;/section&gt;
+
+  &lt;section class&#x3D;&quot;community-section&quot;&gt;
+    &lt;span class&#x3D;&quot;section-label&quot;&gt;
+      SHARE MORE. LIVE MORE.
+    &lt;/span&gt;
+
+    &lt;h2&gt;Better, together.&lt;/h2&gt;
+
+    &lt;p&gt;
+      Be part of a community where ownership meets opportunity.
+    &lt;/p&gt;
+
+    &lt;a href&#x3D;&quot;/register&quot; class&#x3D;&quot;primary-button&quot;&gt;
+      Join BorrowLoop &lt;span&gt;↗&lt;/span&gt;
+    &lt;/a&gt;
+  &lt;/section&gt;
+
+  &lt;footer class&#x3D;&quot;home-footer&quot;&gt;
+    &lt;a href&#x3D;&quot;/&quot; class&#x3D;&quot;footer-brand&quot;&gt;
+      BorrowLoop
+    &lt;/a&gt;
+
+    &lt;p&gt;Own less. Experience more.&lt;/p&gt;
+
+    &lt;span&gt;© 2026 BorrowLoop&lt;/span&gt;
+  &lt;/footer&gt;
+
+&lt;/main&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./home.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">:host {
+  display: block;
+  background: var(--color-background);
+  color: var(--color-charcoal);
+}
+
+.home-page {
+  overflow: hidden;
+}
+
+/* Cinematic hero */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(640px, 62vw, 960px);
+  padding: 100px 6%;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(245, 242, 237, 0.30),
+      transparent 60%
+    ),
+    url(&#x27;/borrowloop-hero.png&#x27;);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-container {
+  width: 48%;
+  max-width: 650px;
+  margin: 0;
+  text-align: left;
+}
+
+.hero-label,
+.section-label {
+  display: inline-block;
+  color: var(--color-bronze);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.8;
+}
+
+.hero h1 {
+  margin: 28px 0;
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 5.3vw, 96px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.02;
+  color: #242424;
+}
+
+.hero h1 em {
+  color: #70563d;
+  font-weight: 400;
+}
+
+.hero-description {
+  max-width: 460px;
+  margin: 0 0 34px;
+  color: #51483e;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Buttons */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 54px;
+  padding: 15px 26px;
+  border: 1px solid var(--color-charcoal);
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+
+  transition:
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.primary-button {
+  background: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.primary-button:hover {
+  background: var(--color-bronze);
+  border-color: var(--color-bronze);
+}
+
+.secondary-button {
+  background: rgba(245, 242, 237, 0.28);
+  color: var(--color-charcoal);
+}
+
+.secondary-button:hover {
+  background: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+/* Introduction */
+
+.intro-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 120px 32px 90px;
+  text-align: center;
+}
+
+.intro-section h2 {
+  margin: 28px 0;
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+}
+
+.intro-section h2 em {
+  color: var(--color-bronze);
+  font-weight: 400;
+}
+
+.intro-section p {
+  max-width: 590px;
+  margin: 0 auto;
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* Benefits */
+
+.benefits-section {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px 120px;
+}
+
+.benefit {
+  padding: 42px 40px;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.benefit + .benefit {
+  border-left: 1px solid var(--color-border);
+}
+
+.benefit-number {
+  color: var(--color-bronze);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.benefit h3 {
+  margin: 20px 0;
+  font-size: 42px;
+  font-weight: 500;
+}
+
+.benefit p {
+  min-height: 75px;
+  margin: 0 0 26px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.benefit a {
+  color: var(--color-charcoal);
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-champagne);
+  padding-bottom: 5px;
+  transition: color var(--transition);
+}
+
+.benefit a:hover {
+  color: var(--color-bronze);
+}
+
+/* Community */
+
+.community-section {
+  padding: 110px 32px;
+  background: #e7ddd0;
+  text-align: center;
+}
+
+.community-section h2 {
+  margin: 24px 0;
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 500;
+  letter-spacing: -2px;
+}
+
+.community-section p {
+  margin: 0 auto 32px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+/* Footer */
+
+.home-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 40px 48px;
+  background: #242424;
+  color: #d8cbb9;
+}
+
+.footer-brand {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 500;
+  color: #f5f2ed;
+  text-decoration: none;
+}
+
+.home-footer p,
+.home-footer span {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 650px;
+    padding: 70px 5%;
+    background-position: 58% center;
+  }
+
+  .hero-container {
+    width: 53%;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 6vw, 64px);
+  }
+
+  .benefits-section {
+    padding: 0 28px 80px;
+  }
+
+  .benefit {
+    padding: 30px 24px;
+  }
+
+  .benefit h3 {
+    font-size: 36px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .hero {
+    display: block;
+    min-height: auto;
+    padding: 0;
+
+    background: #e9e0d4;
+  }
+
+  .hero::after {
+    content: &#x27;&#x27;;
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background-image: url(&#x27;/borrowloop-hero.png&#x27;);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero-container {
+    width: 100%;
+    max-width: none;
+    padding: 60px 24px 42px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 10vw, 62px);
+    letter-spacing: -1.5px;
+  }
+
+  .hero-description {
+    margin: 0 auto 28px;
+    font-size: 14px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .intro-section {
+    padding: 80px 24px 60px;
+  }
+
+  .benefits-section {
+    grid-template-columns: 1fr;
+    padding: 0 24px 80px;
+  }
+
+  .benefit + .benefit {
+    border-left: 0;
+    border-top: 0;
+  }
+
+  .benefit p {
+    min-height: auto;
+  }
+
+  .community-section {
+    padding: 80px 24px;
+  }
+
+  .home-footer {
+    flex-direction: column;
+    padding: 36px 24px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><main class="home-page">  <section class="hero">    <div class="hero-container">      <span class="hero-label">        A BETTER WAY TO SHARE      </span>      <h1>        Own less.<br>        <em>Experience more.</em>      </h1>      <p class="hero-description">        Discover exceptional items in your neighbourhood.        Borrow what you need, lend what you own,        and make more of everyday life.      </p>      <div class="hero-actions">        <a href="/items" class="primary-button">          Explore the collection <span>↗</span>        </a>        <a href="/list-item" class="secondary-button">          Start lending        </a>      </div>    </div>  </section>  <section class="intro-section">    <span class="section-label">      THE BORROWLOOP PHILOSOPHY    </span>    <h2>      Extraordinary experiences.<br>      <em>Everyday possibilities.</em>    </h2>    <p>      A community built around sharing. Access the things      you need, discover new possibilities and give the      things you own a greater purpose.    </p>  </section>  <section class="benefits-section">    <article class="benefit">      <span class="benefit-number">01</span>      <h3>Discover</h3>      <p>        Explore a collection of items available        within your community.      </p>      <a href="/items">Browse the collection ↗</a>    </article>    <article class="benefit">      <span class="benefit-number">02</span>      <h3>Borrow</h3>      <p>        Find the right item for your next project,        occasion or adventure.      </p>      <a href="/items">Explore items ↗</a>    </article>    <article class="benefit">      <span class="benefit-number">03</span>      <h3>Connect</h3>      <p>        Share what you own and become part        of a more connected community.      </p>      <a href="/register">Join BorrowLoop ↗</a>    </article>  </section>  <section class="community-section">    <span class="section-label">      SHARE MORE. LIVE MORE.    </span>    <h2>Better, together.</h2>    <p>      Be part of a community where ownership meets opportunity.    </p>    <a href="/register" class="primary-button">      Join BorrowLoop <span>↗</span>    </a>  </section>  <footer class="home-footer">    <a href="/" class="footer-brand">      BorrowLoop    </a>    <p>Own less. Experience more.</p>    <span>© 2026 BorrowLoop</span>  </footer></main></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Home', 'selector': 'app-home'},{'name': 'ItemDetails', 'selector': 'app-item-details'},{'name': 'Items', 'selector': 'app-items'},{'name': 'ListItem', 'selector': 'app-list-item'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyRequests', 'selector': 'app-my-requests'},{'name': 'Register', 'selector': 'app-register'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'Home'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Home.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

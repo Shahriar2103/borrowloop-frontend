@@ -1,0 +1,2465 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>BorrowLoop Frontend</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">BorrowLoop Frontend</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ItemDetails</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/item-details/item-details.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Displays a selected listing and handles borrowing requests.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-item-details</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./item-details.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateVariables</td>
+                <td class="col-md-9">
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                            <tr>
+                                <td class="col-md-3"><code>name</code></td>
+                                <td class="col-md-9"><code>item.name.toLowerCase()</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./item-details.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./item-details.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#isSubmitting" >isSubmitting</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#item" >item</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#message" >message</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#requestError" >requestError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#requestSubmitted" >requestSubmitted</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#requestSuccess" >requestSuccess</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#returnDate" >returnDate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#startDate" >startDate</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#today" >today</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatLabel" >formatLabel</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getToday" >getToday</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#goBack" >goBack</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#onImageError" >onImageError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#requestBorrow" >requestBorrow</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, webService: <a href="../injectables/WebService.html" target="_self">WebService</a>, authService: <a href="../injectables/Auth.html" target="_self">Auth</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/pages/item-details/item-details.ts:66</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Initialises the component or service with its injected Angular dependencies.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>webService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/WebService.html" target="_self" >WebService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/Auth.html" target="_self" >Auth</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatLabel"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatLabel</b></span>
+                        <a href="#formatLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatLabel(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="230"
+                                    class="link-to-prism">src/app/pages/item-details/item-details.ts:230</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Converts underscored or hyphenated labels into title case.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getToday"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getToday</b></span>
+                        <a href="#getToday"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getToday()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="220"
+                                    class="link-to-prism">src/app/pages/item-details/item-details.ts:220</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formats the current local date as YYYY-MM-DD.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goBack"></a>
+                    <span class="name">
+                        <span ><b>goBack</b></span>
+                        <a href="#goBack"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>goBack()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="127"
+                                    class="link-to-prism">src/app/pages/item-details/item-details.ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Returns to the browse items page.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="81"
+                                    class="link-to-prism">src/app/pages/item-details/item-details.ts:81</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Reads the item ID from the route and loads its details from the API.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onImageError"></a>
+                    <span class="name">
+                        <span ><b>onImageError</b></span>
+                        <a href="#onImageError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onImageError()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="120"
+                                    class="link-to-prism">src/app/pages/item-details/item-details.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Clears the failed photo URL so a fallback can be displayed.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requestBorrow"></a>
+                    <span class="name">
+                        <span ><b>requestBorrow</b></span>
+                        <a href="#requestBorrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>requestBorrow()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="132"
+                                    class="link-to-prism">src/app/pages/item-details/item-details.ts:132</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Validates dates, availability and authentication before submitting a loan request.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/pages/item-details/item-details.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error feedback displayed to the user.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/pages/item-details/item-details.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates whether the selected listing is being fetched.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSubmitting"></a>
+                    <span class="name">
+                        <span ><b>isSubmitting</b></span>
+                        <a href="#isSubmitting"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/pages/item-details/item-details.ts:57</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates whether a borrowing request is being submitted.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="item"></a>
+                    <span class="name">
+                        <span ><b>item</b></span>
+                        <a href="#item"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/ItemDetailsData.html" target="_self" >ItemDetailsData | undefined</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/pages/item-details/item-details.ts:42</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Selected listing details, populated after loading the API response.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="message"></a>
+                    <span class="name">
+                        <span ><b>message</b></span>
+                        <a href="#message"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/pages/item-details/item-details.ts:54</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Optional message associated with the request or API response.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requestError"></a>
+                    <span class="name">
+                        <span ><b>requestError</b></span>
+                        <a href="#requestError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/pages/item-details/item-details.ts:61</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error feedback for the borrowing form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requestSubmitted"></a>
+                    <span class="name">
+                        <span ><b>requestSubmitted</b></span>
+                        <a href="#requestSubmitted"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/pages/item-details/item-details.ts:59</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Tracks whether the request was already submitted to prevent duplicate submissions.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requestSuccess"></a>
+                    <span class="name">
+                        <span ><b>requestSuccess</b></span>
+                        <a href="#requestSuccess"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/pages/item-details/item-details.ts:63</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Success feedback for the borrowing form.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="returnDate"></a>
+                    <span class="name">
+                        <span ><b>returnDate</b></span>
+                        <a href="#returnDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/pages/item-details/item-details.ts:52</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>User-selected planned return date.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="startDate"></a>
+                    <span class="name">
+                        <span ><b>startDate</b></span>
+                        <a href="#startDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/pages/item-details/item-details.ts:50</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>User-selected borrowing start date.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="today"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>today</b></span>
+                        <a href="#today"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.getToday()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/pages/item-details/item-details.ts:66</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Local date used as the earliest permitted borrowing start date.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, Router } from &#x27;@angular/router&#x27;;
+import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+
+import { WebService } from &#x27;../../web-services/web-service&#x27;;
+import { Auth } from &#x27;../../services/auth&#x27;;
+import { getProductPhoto } from &#x27;../../data/product-photos&#x27;;
+
+/** Represents the listing details displayed on the borrowing page. */
+interface ItemDetailsData {
+  /** Identifier of the item or display listing. */
+  id: string;
+  /** Human-readable name of the item or user. */
+  name: string;
+  /** Description of the listed item. */
+  description: string;
+  /** Category assigned to the listing. */
+  category: string;
+  /** Reported physical condition of the listed item. */
+  condition: string;
+  /** Refundable deposit amount associated with the listing. */
+  deposit: number;
+  /** Whether the listing is currently available to borrow. */
+  available: boolean;
+  /** Bundled photo URL, or null if no photo is available. */
+  imageUrl: string | null;
+  /** Fallback icon displayed when a product photo is unavailable. */
+  icon: string;
+}
+
+/** Displays a selected listing and handles borrowing requests. */
+@Component({
+  selector: &#x27;app-item-details&#x27;,
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: &#x27;./item-details.html&#x27;,
+  styleUrl: &#x27;./item-details.css&#x27;
+})
+export class ItemDetails implements OnInit {
+  /** Selected listing details, populated after loading the API response. */
+  item: ItemDetailsData | undefined;
+
+  /** Indicates whether the selected listing is being fetched. */
+  isLoading: boolean &#x3D; true;
+  /** Error feedback displayed to the user. */
+  errorMessage: string &#x3D; &#x27;&#x27;;
+
+  /** User-selected borrowing start date. */
+  startDate: string &#x3D; &#x27;&#x27;;
+  /** User-selected planned return date. */
+  returnDate: string &#x3D; &#x27;&#x27;;
+  /** Optional message associated with the request or API response. */
+  message: string &#x3D; &#x27;&#x27;;
+
+  /** Indicates whether a borrowing request is being submitted. */
+  isSubmitting: boolean &#x3D; false;
+  /** Tracks whether the request was already submitted to prevent duplicate submissions. */
+  requestSubmitted: boolean &#x3D; false;
+  /** Error feedback for the borrowing form. */
+  requestError: string &#x3D; &#x27;&#x27;;
+  /** Success feedback for the borrowing form. */
+  requestSuccess: string &#x3D; &#x27;&#x27;;
+
+  /** Local date used as the earliest permitted borrowing start date. */
+  readonly today: string &#x3D; this.getToday();
+
+  /** Initialises the component or service with its injected Angular dependencies. */
+  constructor(
+    /** Active route providing page parameters and configuration. */
+    private route: ActivatedRoute,
+    /** Angular router used to navigate between pages. */
+    private router: Router,
+    /** HTTP service used to access the BorrowLoop backend. */
+    private webService: WebService,
+    /** Authentication service used to manage the current session. */
+    private authService: Auth
+  ) {}
+
+  /** Reads the item ID from the route and loads its details from the API. */
+  ngOnInit(): void {
+    const itemId &#x3D; this.route.snapshot.paramMap.get(&#x27;id&#x27;);
+
+    if (!itemId) {
+      this.errorMessage &#x3D; &#x27;No item was selected.&#x27;;
+      this.isLoading &#x3D; false;
+      return;
+    }
+
+    this.webService.getItem(itemId).subscribe({
+      next: (response: any) &#x3D;&gt; {
+        const data &#x3D; response.data;
+
+        this.item &#x3D; {
+          id: data.item_id,
+          name: data.name,
+          description: data.description,
+          category: this.formatLabel(data.category),
+          condition: this.formatLabel(data.condition),
+          deposit: data.deposit,
+          available: data.availability,
+          imageUrl: getProductPhoto(data.name),
+          icon: &#x27;📦&#x27;
+        };
+
+        this.isLoading &#x3D; false;
+      },
+
+      error: (error: HttpErrorResponse) &#x3D;&gt; {
+        this.errorMessage &#x3D; error.status &#x3D;&#x3D;&#x3D; 404
+          ? &#x27;This item could not be found.&#x27;
+          : &#x27;Unable to load this item. Please try again.&#x27;;
+
+        this.isLoading &#x3D; false;
+      }
+    });
+  }
+
+  /** Clears the failed photo URL so a fallback can be displayed. */
+  onImageError(): void {
+    if (this.item) {
+      this.item.imageUrl &#x3D; null;
+    }
+  }
+
+  /** Returns to the browse items page. */
+  goBack(): void {
+    this.router.navigate([&#x27;/items&#x27;]);
+  }
+
+  /** Validates dates, availability and authentication before submitting a loan request. */
+  requestBorrow(): void {
+    if (
+      !this.item ||
+      !this.item.available ||
+      this.isSubmitting ||
+      this.requestSubmitted
+    ) {
+      return;
+    }
+
+    this.requestError &#x3D; &#x27;&#x27;;
+    this.requestSuccess &#x3D; &#x27;&#x27;;
+
+    if (!this.authService.isLoggedIn()) {
+      this.router.navigate([&#x27;/login&#x27;]);
+      return;
+    }
+
+    if (!this.startDate || !this.returnDate) {
+      this.requestError &#x3D; &#x27;Please select both borrowing dates.&#x27;;
+      return;
+    }
+
+    if (this.startDate &lt; this.getToday()) {
+      this.requestError &#x3D; &#x27;The start date cannot be in the past.&#x27;;
+      return;
+    }
+
+    if (this.returnDate &lt;&#x3D; this.startDate) {
+      this.requestError &#x3D;
+        &#x27;The return date must be after the start date.&#x27;;
+      return;
+    }
+
+    if (this.message.trim().length &gt; 1000) {
+      this.requestError &#x3D;
+        &#x27;Your message must be 1,000 characters or fewer.&#x27;;
+      return;
+    }
+
+    this.isSubmitting &#x3D; true;
+
+    this.webService.createBorrowRequest({
+      item_id: this.item.id,
+      start_date: this.startDate,
+      return_date: this.returnDate,
+      message: this.message.trim()
+    }).subscribe({
+      next: (response: any) &#x3D;&gt; {
+        this.isSubmitting &#x3D; false;
+
+        if (!response.success || !response.data?.request_id) {
+          this.requestError &#x3D;
+            &#x27;Unexpected response. Check your requests before retrying.&#x27;;
+          return;
+        }
+
+        this.requestSubmitted &#x3D; true;
+
+        const requestId &#x3D; response.data.request_id;
+
+        if (response.data.status &#x3D;&#x3D;&#x3D; &#x27;rejected&#x27;) {
+          this.requestError &#x3D;
+            &#x60;Request ${requestId} was automatically declined by the lender’s rules.&#x60;;
+        } else {
+          this.requestSuccess &#x3D;
+            &#x60;Request ${requestId} sent. Status: ${response.data.status}.&#x60;;
+        }
+      },
+
+      error: (error: HttpErrorResponse) &#x3D;&gt; {
+        this.isSubmitting &#x3D; false;
+
+        if (error.status &#x3D;&#x3D;&#x3D; 401) {
+          this.authService.logout();
+          this.router.navigate([&#x27;/login&#x27;]);
+          return;
+        }
+
+        this.requestError &#x3D; error.status &#x3D;&#x3D;&#x3D; 0
+          ? &#x27;The request could not be confirmed. Check your requests before retrying.&#x27;
+          : error.error?.error?.message ||
+            &#x27;Unable to send your borrowing request. Please try again.&#x27;;
+      }
+    });
+  }
+
+  /** Formats the current local date as YYYY-MM-DD. */
+  private getToday(): string {
+    const date &#x3D; new Date();
+    const year &#x3D; date.getFullYear();
+    const month &#x3D; String(date.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+    const day &#x3D; String(date.getDate()).padStart(2, &#x27;0&#x27;);
+
+    return &#x60;${year}-${month}-${day}&#x60;;
+  }
+
+  /** Converts underscored or hyphenated labels into title case. */
+  private formatLabel(value: string): string {
+    return value
+      .replace(/[_-]/g, &#x27; &#x27;)
+      .replace(/\b\w/g, letter &#x3D;&gt; letter.toUpperCase());
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;details-page&quot;&gt;
+  &lt;div class&#x3D;&quot;details-container&quot;&gt;
+
+    &lt;button
+      type&#x3D;&quot;button&quot;
+      class&#x3D;&quot;back-button&quot;
+      (click)&#x3D;&quot;goBack()&quot;
+    &gt;
+      ← Back to collection
+    &lt;/button&gt;
+
+    @if (isLoading) {
+      &lt;div class&#x3D;&quot;not-found&quot; role&#x3D;&quot;status&quot;&gt;
+        &lt;h1&gt;Loading item...&lt;/h1&gt;
+        &lt;p&gt;Please wait while we load the item details.&lt;/p&gt;
+      &lt;/div&gt;
+
+    } @else if (errorMessage) {
+      &lt;div class&#x3D;&quot;not-found&quot; role&#x3D;&quot;alert&quot;&gt;
+        &lt;h1&gt;Unable to load item&lt;/h1&gt;
+        &lt;p&gt;{{ errorMessage }}&lt;/p&gt;
+      &lt;/div&gt;
+
+    } @else if (item) {
+
+      &lt;div class&#x3D;&quot;details-layout&quot;&gt;
+
+        &lt;!-- Product photography --&gt;
+
+        &lt;div class&#x3D;&quot;item-preview&quot; [class.has-photo]&#x3D;&quot;item.imageUrl&quot;&gt;
+
+          @if (item.imageUrl; as imageUrl) {
+
+            &lt;img
+              class&#x3D;&quot;detail-photo&quot;
+              [src]&#x3D;&quot;imageUrl&quot;
+              [alt]&#x3D;&quot;&#x27;Representative illustration of &#x27; + item.name&quot;
+              width&#x3D;&quot;414&quot;
+              height&#x3D;&quot;309&quot;
+              (error)&#x3D;&quot;onImageError()&quot;
+            /&gt;
+
+            &lt;span class&#x3D;&quot;photo-caption&quot;&gt;
+              Representative image
+            &lt;/span&gt;
+
+          } @else {
+
+            &lt;span class&#x3D;&quot;preview-top&quot;&gt;
+              THE BORROWLOOP COLLECTION
+            &lt;/span&gt;
+
+            &lt;svg
+              class&#x3D;&quot;preview-icon&quot;
+              viewBox&#x3D;&quot;0 0 24 24&quot;
+              fill&#x3D;&quot;none&quot;
+              stroke&#x3D;&quot;currentColor&quot;
+              stroke-width&#x3D;&quot;0.8&quot;
+              stroke-linecap&#x3D;&quot;round&quot;
+              stroke-linejoin&#x3D;&quot;round&quot;
+              aria-hidden&#x3D;&quot;true&quot;
+            &gt;
+              @let name &#x3D; item.name.toLowerCase();
+
+              @switch (true) {
+
+                @case (
+                  name.includes(&#x27;camera&#x27;) ||
+                  name.includes(&#x27;canon&#x27;)
+                ) {
+                  &lt;path d&#x3D;&quot;M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z&quot; /&gt;
+                  &lt;circle cx&#x3D;&quot;12&quot; cy&#x3D;&quot;13&quot; r&#x3D;&quot;4&quot; /&gt;
+                  &lt;path d&#x3D;&quot;M18 10h.01&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;headphone&#x27;)) {
+                  &lt;path d&#x3D;&quot;M3 14v-3a9 9 0 0 1 18 0v3&quot; /&gt;
+                  &lt;rect x&#x3D;&quot;3&quot; y&#x3D;&quot;12&quot; width&#x3D;&quot;4&quot; height&#x3D;&quot;9&quot; rx&#x3D;&quot;2&quot; /&gt;
+                  &lt;rect x&#x3D;&quot;17&quot; y&#x3D;&quot;12&quot; width&#x3D;&quot;4&quot; height&#x3D;&quot;9&quot; rx&#x3D;&quot;2&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;charger&#x27;)) {
+                  &lt;rect x&#x3D;&quot;5&quot; y&#x3D;&quot;7&quot; width&#x3D;&quot;12&quot; height&#x3D;&quot;11&quot; rx&#x3D;&quot;2&quot; /&gt;
+                  &lt;path d&#x3D;&quot;M8 7V3M14 7V3M11 18v2a2 2 0 0 0 2 2h6v-4&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;laptop&#x27;)) {
+                  &lt;rect x&#x3D;&quot;4&quot; y&#x3D;&quot;3&quot; width&#x3D;&quot;16&quot; height&#x3D;&quot;13&quot; rx&#x3D;&quot;2&quot; /&gt;
+                  &lt;path d&#x3D;&quot;m4 16-2 4h20l-2-4M9 20h6&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;drill&#x27;)) {
+                  &lt;path d&#x3D;&quot;M3 5h12v7H3zM15 7h4M19 6v5M7 12v9h5v-9M3 8H1&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;dumbbell&#x27;)) {
+                  &lt;path d&#x3D;&quot;M2 10v4M5 7v10M8 8v8M8 12h8M16 8v8M19 7v10M22 10v4&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;bike&#x27;)) {
+                  &lt;circle cx&#x3D;&quot;5&quot; cy&#x3D;&quot;17&quot; r&#x3D;&quot;4&quot; /&gt;
+                  &lt;circle cx&#x3D;&quot;19&quot; cy&#x3D;&quot;17&quot; r&#x3D;&quot;4&quot; /&gt;
+                  &lt;path d&#x3D;&quot;m5 17 5-9 5 9H5M15 17l3-12h3M8 8h5&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;gazebo&#x27;)) {
+                  &lt;path d&#x3D;&quot;m2 9 10-7 10 7H2M4 9v13M20 9v13M8 9v13M16 9v13&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;table&#x27;)) {
+                  &lt;rect x&#x3D;&quot;2&quot; y&#x3D;&quot;6&quot; width&#x3D;&quot;20&quot; height&#x3D;&quot;4&quot; rx&#x3D;&quot;1&quot; /&gt;
+                  &lt;path d&#x3D;&quot;M5 10v11M19 10v11M5 17h14&quot; /&gt;
+                }
+
+                @case (name.includes(&#x27;power bank&#x27;)) {
+                  &lt;rect x&#x3D;&quot;6&quot; y&#x3D;&quot;2&quot; width&#x3D;&quot;12&quot; height&#x3D;&quot;20&quot; rx&#x3D;&quot;3&quot; /&gt;
+                  &lt;path d&#x3D;&quot;m13 7-4 6h6l-4 5M10 5h4&quot; /&gt;
+                }
+
+                @case (item.category.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;books&#x27;) {
+                  &lt;path d&#x3D;&quot;M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1zM12 5v15&quot; /&gt;
+                }
+
+                @case (item.category.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;music&#x27;) {
+                  &lt;path d&#x3D;&quot;M9 18V5l12-3v13M9 8l12-3&quot; /&gt;
+                  &lt;ellipse cx&#x3D;&quot;6&quot; cy&#x3D;&quot;18&quot; rx&#x3D;&quot;3&quot; ry&#x3D;&quot;3&quot; /&gt;
+                  &lt;ellipse cx&#x3D;&quot;18&quot; cy&#x3D;&quot;15&quot; rx&#x3D;&quot;3&quot; ry&#x3D;&quot;3&quot; /&gt;
+                }
+
+                @case (item.category.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;tools&#x27;) {
+                  &lt;path d&#x3D;&quot;M14 6a5 5 0 0 0-6-4l3 3-3 3-3-3a5 5 0 0 0 6 6l8 8a2 2 0 0 0 3-3z&quot; /&gt;
+                }
+
+                @default {
+                  &lt;path d&#x3D;&quot;m12 3 9 5-9 5-9-5 9-5zM3 8v10l9 5 9-5V8M12 13v10M7.5 5.5l9 5&quot; /&gt;
+                }
+
+              }
+            &lt;/svg&gt;
+
+          }
+
+          &lt;div class&#x3D;&quot;preview-bottom&quot;&gt;
+            &lt;span class&#x3D;&quot;preview-category&quot;&gt;
+              {{ item.category }}
+            &lt;/span&gt;
+
+            &lt;span class&#x3D;&quot;preview-id&quot;&gt;
+              {{ item.id }}
+            &lt;/span&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;!-- Product information --&gt;
+
+        &lt;div class&#x3D;&quot;item-information&quot;&gt;
+
+          &lt;span class&#x3D;&quot;category-label&quot;&gt;
+            {{ item.category }}
+          &lt;/span&gt;
+
+          &lt;h1&gt;{{ item.name }}&lt;/h1&gt;
+
+          &lt;p class&#x3D;&quot;item-description&quot;&gt;
+            {{ item.description }}
+          &lt;/p&gt;
+
+          &lt;div
+            class&#x3D;&quot;item-status&quot;
+            [class.unavailable]&#x3D;&quot;!item.available&quot;
+          &gt;
+            &lt;span class&#x3D;&quot;status-dot&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
+
+            {{ item.available
+              ? &#x27;Available to borrow&#x27;
+              : &#x27;Currently unavailable&#x27; }}
+          &lt;/div&gt;
+
+          &lt;!-- Specifications --&gt;
+
+          &lt;div class&#x3D;&quot;item-specifications&quot;&gt;
+
+            &lt;div class&#x3D;&quot;specification&quot;&gt;
+              &lt;span class&#x3D;&quot;spec-label&quot;&gt;Item ID&lt;/span&gt;
+              &lt;span class&#x3D;&quot;spec-value&quot;&gt;{{ item.id }}&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;specification&quot;&gt;
+              &lt;span class&#x3D;&quot;spec-label&quot;&gt;Category&lt;/span&gt;
+              &lt;span class&#x3D;&quot;spec-value&quot;&gt;{{ item.category }}&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;specification&quot;&gt;
+              &lt;span class&#x3D;&quot;spec-label&quot;&gt;Condition&lt;/span&gt;
+              &lt;span class&#x3D;&quot;spec-value&quot;&gt;{{ item.condition }}&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;specification&quot;&gt;
+              &lt;span class&#x3D;&quot;spec-label&quot;&gt;Availability&lt;/span&gt;
+              &lt;span class&#x3D;&quot;spec-value&quot;&gt;
+                {{ item.available
+                  ? &#x27;Available&#x27;
+                  : &#x27;Unavailable&#x27; }}
+              &lt;/span&gt;
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;!-- Security deposit --&gt;
+
+          &lt;div class&#x3D;&quot;deposit-section&quot;&gt;
+
+            &lt;span class&#x3D;&quot;deposit-label&quot;&gt;
+              Security deposit
+            &lt;/span&gt;
+
+            &lt;div class&#x3D;&quot;deposit-amount&quot;&gt;
+              £{{ item.deposit }}
+            &lt;/div&gt;
+
+            &lt;p class&#x3D;&quot;deposit-note&quot;&gt;
+              Check the lender’s terms before requesting this item.
+            &lt;/p&gt;
+
+          &lt;/div&gt;
+
+          &lt;!-- Borrowing form --&gt;
+
+          @if (item.available) {
+
+            &lt;form
+              class&#x3D;&quot;borrow-form&quot;
+              (ngSubmit)&#x3D;&quot;requestBorrow()&quot;
+            &gt;
+
+              &lt;fieldset
+                [disabled]&#x3D;&quot;isSubmitting || requestSubmitted&quot;
+              &gt;
+
+                &lt;legend&gt;
+                  Make it yours, for a while.
+                &lt;/legend&gt;
+
+                &lt;p class&#x3D;&quot;form-description&quot;&gt;
+                  Choose your borrowing dates.
+                &lt;/p&gt;
+
+                &lt;div class&#x3D;&quot;date-fields&quot;&gt;
+
+                  &lt;div class&#x3D;&quot;form-field&quot;&gt;
+
+                    &lt;label for&#x3D;&quot;startDate&quot;&gt;Start date&lt;/label&gt;
+
+                    &lt;input
+                      id&#x3D;&quot;startDate&quot;
+                      name&#x3D;&quot;startDate&quot;
+                      type&#x3D;&quot;date&quot;
+                      required
+                      [min]&#x3D;&quot;today&quot;
+                      [(ngModel)]&#x3D;&quot;startDate&quot;
+                    /&gt;
+
+                  &lt;/div&gt;
+
+                  &lt;div class&#x3D;&quot;form-field&quot;&gt;
+
+                    &lt;label for&#x3D;&quot;returnDate&quot;&gt;Return date&lt;/label&gt;
+
+                    &lt;input
+                      id&#x3D;&quot;returnDate&quot;
+                      name&#x3D;&quot;returnDate&quot;
+                      type&#x3D;&quot;date&quot;
+                      required
+                      [min]&#x3D;&quot;startDate || today&quot;
+                      [(ngModel)]&#x3D;&quot;returnDate&quot;
+                    /&gt;
+
+                  &lt;/div&gt;
+
+                &lt;/div&gt;
+
+                &lt;div class&#x3D;&quot;form-field&quot;&gt;
+
+                  &lt;label for&#x3D;&quot;borrowMessage&quot;&gt;
+                    Message to the lender (optional)
+                  &lt;/label&gt;
+
+                  &lt;textarea
+                    id&#x3D;&quot;borrowMessage&quot;
+                    name&#x3D;&quot;borrowMessage&quot;
+                    rows&#x3D;&quot;3&quot;
+                    maxlength&#x3D;&quot;1000&quot;
+                    [(ngModel)]&#x3D;&quot;message&quot;
+                    placeholder&#x3D;&quot;What do you need the item for?&quot;
+                  &gt;&lt;/textarea&gt;
+
+                &lt;/div&gt;
+
+              &lt;/fieldset&gt;
+
+              @if (requestError) {
+                &lt;p class&#x3D;&quot;request-error&quot; role&#x3D;&quot;alert&quot;&gt;
+                  {{ requestError }}
+                &lt;/p&gt;
+              }
+
+              @if (requestSuccess) {
+                &lt;p class&#x3D;&quot;request-success&quot; role&#x3D;&quot;status&quot;&gt;
+                  {{ requestSuccess }}
+                &lt;/p&gt;
+              }
+
+              &lt;button
+                type&#x3D;&quot;submit&quot;
+                class&#x3D;&quot;borrow-button&quot;
+                [disabled]&#x3D;&quot;isSubmitting || requestSubmitted&quot;
+              &gt;
+
+                @if (isSubmitting) {
+
+                  Sending request...
+
+                } @else if (requestSubmitted) {
+
+                  Request recorded
+
+                } @else {
+
+                  Request to borrow &lt;span&gt;↗&lt;/span&gt;
+
+                }
+
+              &lt;/button&gt;
+
+            &lt;/form&gt;
+
+          } @else {
+
+            &lt;button
+              type&#x3D;&quot;button&quot;
+              class&#x3D;&quot;borrow-button&quot;
+              disabled
+            &gt;
+              Currently unavailable
+            &lt;/button&gt;
+
+          }
+
+          &lt;p class&#x3D;&quot;security-note&quot;&gt;
+            Requests are subject to the lender’s approval.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+    }
+
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./item-details.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-charcoal);
+}
+
+.details-page {
+  min-height: 100vh;
+  padding: 65px 48px 100px;
+}
+
+.details-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Back navigation */
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  margin-bottom: 38px;
+  border: 0;
+  border-bottom: 1px solid var(--color-champagne);
+  background: transparent;
+  color: var(--color-bronze);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.back-button:hover {
+  color: var(--color-charcoal);
+}
+
+/* Main layout */
+
+.details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 75px;
+}
+
+/* Product preview */
+
+.item-preview {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+  padding: 70px 30px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+
+  background: linear-gradient(
+    145deg,
+    #f7f2e9,
+    #d8cbb9
+  );
+
+  overflow: hidden;
+}
+
+/* Premium photography */
+
+.item-preview.has-photo {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: var(--color-surface);
+}
+
+.detail-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 414 / 309;
+  object-fit: contain;
+}
+
+.photo-caption {
+  display: block;
+  padding: 14px 24px;
+  color: var(--color-muted);
+  font-size: 11px;
+  text-align: right;
+  letter-spacing: 0.5px;
+}
+
+/* Fallback illustration */
+
+.preview-icon {
+  width: 145px;
+  height: 145px;
+  color: var(--color-bronze);
+  transition: transform 400ms ease;
+}
+
+.item-preview:hover .preview-icon {
+  transform: scale(1.05);
+}
+
+.preview-top {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  right: 30px;
+  color: var(--color-bronze);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  text-align: center;
+}
+
+.preview-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  right: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding-top: 20px;
+  border-top: 1px solid rgba(128, 102, 75, 0.25);
+}
+
+.has-photo .preview-bottom {
+  position: static;
+  padding: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.preview-category,
+.preview-id {
+  color: var(--color-bronze);
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* Product information */
+
+.item-information {
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.category-label {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--color-bronze);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.item-information h1 {
+  margin: 0 0 24px;
+  color: var(--color-charcoal);
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 4.5vw, 68px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.item-description {
+  margin: 0 0 28px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Availability */
+
+.item-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  margin-bottom: 30px;
+  border: 1px solid #d6e0d4;
+  border-radius: 2px;
+  background: #edf2e9;
+  color: var(--color-success);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+
+.item-status.unavailable {
+  border-color: #e5ceca;
+  background: #f4e8e5;
+  color: var(--color-error);
+}
+
+.item-status.unavailable .status-dot {
+  background: var(--color-error);
+}
+
+/* Specifications */
+
+.item-specifications {
+  padding: 10px 0;
+  margin-bottom: 32px;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.specification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+}
+
+.spec-label {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.spec-value {
+  color: var(--color-charcoal);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Security deposit */
+
+.deposit-section {
+  margin-bottom: 32px;
+}
+
+.deposit-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--color-bronze);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.deposit-amount {
+  color: var(--color-charcoal);
+  font-family: var(--font-heading);
+  font-size: 58px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.deposit-note {
+  margin: 14px 0 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Borrowing form */
+
+.borrow-form {
+  padding: 30px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background: var(--color-surface);
+}
+
+.borrow-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.borrow-form legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--color-charcoal);
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.form-description {
+  margin: 0 0 24px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.date-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.form-field {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.form-field label {
+  color: var(--color-charcoal);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-background);
+  color: var(--color-charcoal);
+  color-scheme: light;
+  font: inherit;
+  font-size: 13px;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: var(--color-bronze);
+}
+
+.form-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-field textarea::placeholder {
+  color: var(--color-muted);
+}
+
+/* Request feedback */
+
+.request-error,
+.request-success {
+  margin: 0 0 20px;
+  padding: 14px;
+  border: 1px solid;
+  border-radius: 2px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.request-error {
+  border-color: #e5ceca;
+  background: #f4e8e5;
+  color: var(--color-error);
+}
+
+.request-success {
+  border-color: #d6e0d4;
+  background: #edf2e9;
+  color: var(--color-success);
+}
+
+/* Borrowing button */
+
+.borrow-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  min-height: 54px;
+  padding: 16px 24px;
+  border: 1px solid var(--color-charcoal);
+  border-radius: 2px;
+  background: var(--color-charcoal);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.borrow-button:hover:not(:disabled) {
+  background: var(--color-bronze);
+  border-color: var(--color-bronze);
+}
+
+.borrow-button:disabled {
+  background: #ded7cd;
+  border-color: #ded7cd;
+  color: #6b6258;
+  cursor: not-allowed;
+}
+
+.security-note {
+  margin: 18px 0 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Loading and error states */
+
+.not-found {
+  max-width: 540px;
+  margin: 80px auto;
+  padding: 40px 24px;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.not-found h1 {
+  margin: 0 0 20px;
+  font-size: 42px;
+  font-weight: 500;
+}
+
+.not-found p {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.8;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .details-layout {
+    gap: 40px;
+  }
+
+  .details-page {
+    padding: 48px 28px 80px;
+  }
+
+  .item-preview {
+    min-height: 460px;
+  }
+
+  .item-preview.has-photo {
+    min-height: 0;
+  }
+
+  .borrow-form {
+    padding: 24px;
+  }
+
+  .date-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .details-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .details-page {
+    padding: 30px 20px 60px;
+  }
+
+  .item-preview {
+    position: relative;
+    top: auto;
+    min-height: 340px;
+  }
+
+  .item-preview.has-photo {
+    min-height: 0;
+  }
+
+  .preview-icon {
+    width: 110px;
+    height: 110px;
+  }
+
+  .item-information h1 {
+    font-size: 44px;
+  }
+
+  .deposit-amount {
+    font-size: 48px;
+  }
+
+  .preview-top {
+    top: 24px;
+  }
+
+  .preview-bottom {
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .has-photo .preview-bottom {
+    padding: 20px;
+  }
+
+  .photo-caption {
+    padding: 12px 20px;
+  }
+
+  .date-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 460px) {
+  .date-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .borrow-form {
+    padding: 22px;
+  }
+
+  .borrow-form legend {
+    font-size: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  .item-preview:hover .preview-icon {
+    transform: none;
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="details-page">  <div class="details-container">    <button      type="button"      class="back-button"      (click)="goBack()"    >      ← Back to collection    </button>    @if (isLoading) {      <div class="not-found" role="status">        <h1>Loading item...</h1>        <p>Please wait while we load the item details.</p>      </div>    } @else if (errorMessage) {      <div class="not-found" role="alert">        <h1>Unable to load item</h1>        <p>{{ errorMessage }}</p>      </div>    } @else if (item) {      <div class="details-layout">        <!-- Product photography -->        <div class="item-preview" [class.has-photo]="item.imageUrl">          @if (item.imageUrl; as imageUrl) {            <img              class="detail-photo"              [src]="imageUrl"              [alt]="\'Representative illustration of \' + item.name"              width="414"              height="309"              (error)="onImageError()"            />            <span class="photo-caption">              Representative image            </span>          } @else {            <span class="preview-top">              THE BORROWLOOP COLLECTION            </span>            <svg              class="preview-icon"              viewBox="0 0 24 24"              fill="none"              stroke="currentColor"              stroke-width="0.8"              stroke-linecap="round"              stroke-linejoin="round"              aria-hidden="true"            >              @let name = item.name.toLowerCase();              @switch (true) {                @case (                  name.includes(\'camera\') ||                  name.includes(\'canon\')                ) {                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z" />                  <circle cx="12" cy="13" r="4" />                  <path d="M18 10h.01" />                }                @case (name.includes(\'headphone\')) {                  <path d="M3 14v-3a9 9 0 0 1 18 0v3" />                  <rect x="3" y="12" width="4" height="9" rx="2" />                  <rect x="17" y="12" width="4" height="9" rx="2" />                }                @case (name.includes(\'charger\')) {                  <rect x="5" y="7" width="12" height="11" rx="2" />                  <path d="M8 7V3M14 7V3M11 18v2a2 2 0 0 0 2 2h6v-4" />                }                @case (name.includes(\'laptop\')) {                  <rect x="4" y="3" width="16" height="13" rx="2" />                  <path d="m4 16-2 4h20l-2-4M9 20h6" />                }                @case (name.includes(\'drill\')) {                  <path d="M3 5h12v7H3zM15 7h4M19 6v5M7 12v9h5v-9M3 8H1" />                }                @case (name.includes(\'dumbbell\')) {                  <path d="M2 10v4M5 7v10M8 8v8M8 12h8M16 8v8M19 7v10M22 10v4" />                }                @case (name.includes(\'bike\')) {                  <circle cx="5" cy="17" r="4" />                  <circle cx="19" cy="17" r="4" />                  <path d="m5 17 5-9 5 9H5M15 17l3-12h3M8 8h5" />                }                @case (name.includes(\'gazebo\')) {                  <path d="m2 9 10-7 10 7H2M4 9v13M20 9v13M8 9v13M16 9v13" />                }                @case (name.includes(\'table\')) {                  <rect x="2" y="6" width="20" height="4" rx="1" />                  <path d="M5 10v11M19 10v11M5 17h14" />                }                @case (name.includes(\'power bank\')) {                  <rect x="6" y="2" width="12" height="20" rx="3" />                  <path d="m13 7-4 6h6l-4 5M10 5h4" />                }                @case (item.category.toLowerCase() === \'books\') {                  <path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1zM12 5v15" />                }                @case (item.category.toLowerCase() === \'music\') {                  <path d="M9 18V5l12-3v13M9 8l12-3" />                  <ellipse cx="6" cy="18" rx="3" ry="3" />                  <ellipse cx="18" cy="15" rx="3" ry="3" />                }                @case (item.category.toLowerCase() === \'tools\') {                  <path d="M14 6a5 5 0 0 0-6-4l3 3-3 3-3-3a5 5 0 0 0 6 6l8 8a2 2 0 0 0 3-3z" />                }                @default {                  <path d="m12 3 9 5-9 5-9-5 9-5zM3 8v10l9 5 9-5V8M12 13v10M7.5 5.5l9 5" />                }              }            </svg>          }          <div class="preview-bottom">            <span class="preview-category">              {{ item.category }}            </span>            <span class="preview-id">              {{ item.id }}            </span>          </div>        </div>        <!-- Product information -->        <div class="item-information">          <span class="category-label">            {{ item.category }}          </span>          <h1>{{ item.name }}</h1>          <p class="item-description">            {{ item.description }}          </p>          <div            class="item-status"            [class.unavailable]="!item.available"          >            <span class="status-dot" aria-hidden="true"></span>            {{ item.available              ? \'Available to borrow\'              : \'Currently unavailable\' }}          </div>          <!-- Specifications -->          <div class="item-specifications">            <div class="specification">              <span class="spec-label">Item ID</span>              <span class="spec-value">{{ item.id }}</span>            </div>            <div class="specification">              <span class="spec-label">Category</span>              <span class="spec-value">{{ item.category }}</span>            </div>            <div class="specification">              <span class="spec-label">Condition</span>              <span class="spec-value">{{ item.condition }}</span>            </div>            <div class="specification">              <span class="spec-label">Availability</span>              <span class="spec-value">                {{ item.available                  ? \'Available\'                  : \'Unavailable\' }}              </span>            </div>          </div>          <!-- Security deposit -->          <div class="deposit-section">            <span class="deposit-label">              Security deposit            </span>            <div class="deposit-amount">              £{{ item.deposit }}            </div>            <p class="deposit-note">              Check the lender’s terms before requesting this item.            </p>          </div>          <!-- Borrowing form -->          @if (item.available) {            <form              class="borrow-form"              (ngSubmit)="requestBorrow()"            >              <fieldset                [disabled]="isSubmitting || requestSubmitted"              >                <legend>                  Make it yours, for a while.                </legend>                <p class="form-description">                  Choose your borrowing dates.                </p>                <div class="date-fields">                  <div class="form-field">                    <label for="startDate">Start date</label>                    <input                      id="startDate"                      name="startDate"                      type="date"                      required                      [min]="today"                      [(ngModel)]="startDate"                    />                  </div>                  <div class="form-field">                    <label for="returnDate">Return date</label>                    <input                      id="returnDate"                      name="returnDate"                      type="date"                      required                      [min]="startDate || today"                      [(ngModel)]="returnDate"                    />                  </div>                </div>                <div class="form-field">                  <label for="borrowMessage">                    Message to the lender (optional)                  </label>                  <textarea                    id="borrowMessage"                    name="borrowMessage"                    rows="3"                    maxlength="1000"                    [(ngModel)]="message"                    placeholder="What do you need the item for?"                  ></textarea>                </div>              </fieldset>              @if (requestError) {                <p class="request-error" role="alert">                  {{ requestError }}                </p>              }              @if (requestSuccess) {                <p class="request-success" role="status">                  {{ requestSuccess }}                </p>              }              <button                type="submit"                class="borrow-button"                [disabled]="isSubmitting || requestSubmitted"              >                @if (isSubmitting) {                  Sending request...                } @else if (requestSubmitted) {                  Request recorded                } @else {                  Request to borrow <span>↗</span>                }              </button>            </form>          } @else {            <button              type="button"              class="borrow-button"              disabled            >              Currently unavailable            </button>          }          <p class="security-note">            Requests are subject to the lender’s approval.          </p>        </div>      </div>    }  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Home', 'selector': 'app-home'},{'name': 'ItemDetails', 'selector': 'app-item-details'},{'name': 'Items', 'selector': 'app-items'},{'name': 'ListItem', 'selector': 'app-list-item'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyRequests', 'selector': 'app-my-requests'},{'name': 'Register', 'selector': 'app-register'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ItemDetails'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ItemDetails.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

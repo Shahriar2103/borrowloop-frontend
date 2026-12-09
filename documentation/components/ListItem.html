@@ -1,0 +1,1493 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>BorrowLoop Frontend</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">BorrowLoop Frontend</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ListItem</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/list-item/list-item.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Validates and publishes a new listing for an authenticated lender.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-list-item</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styles</td>
+                <td class="col-md-9"><code>
+    .listing-page {
+      width: min(44rem, calc(100% - 2rem));
+      margin: 3rem auto;
+    }
+
+    .back-link, .signup-link {
+      color: var(--color-bronze, #80664b);
+    }
+
+    h1 {
+      margin: 1rem 0 1.5rem;
+      font: 500 clamp(2.75rem, 7vw, 4.5rem) var(--font-heading, Georgia);
+    }
+
+    h2 {
+      margin-top: 0;
+      font: 500 2rem var(--font-heading, Georgia);
+    }
+
+    .panel {
+      padding: clamp(1rem, 4vw, 2rem);
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    fieldset {
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    legend {
+      padding: 0;
+      font: 500 1.75rem var(--font-heading, Georgia);
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 .375rem;
+    }
+
+    input, textarea, select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: .75rem;
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+      color: var(--color-charcoal, #242424);
+      background: var(--color-background, #f5f2ed);
+      font: inherit;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .75rem 1.25rem;
+      border: 0;
+      border-radius: var(--radius-small, 4px);
+      color: #fff;
+      background: var(--color-charcoal, #242424);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:not(:disabled):hover {
+      background: #70563e;
+    }
+
+    .button:disabled {
+      opacity: .65;
+      cursor: default;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-bronze, #80664b);
+      outline-offset: 2px;
+    }
+
+    .signup-link {
+      margin-left: 1rem;
+    }
+
+    .error {
+      color: var(--color-error, #a34343);
+    }
+
+    @media (max-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">template</td>
+                <td class="col-md-9"><pre class="line-numbers"><code class="language-html">&lt;main class&#x3D;&quot;listing-page&quot;&gt;
+  &lt;a routerLink&#x3D;&quot;/items&quot; class&#x3D;&quot;back-link&quot;&gt;← Browse items&lt;/a&gt;
+  &lt;h1&gt;Start lending&lt;/h1&gt;
+
+  @if (itemId) {
+    &lt;section class&#x3D;&quot;panel&quot;&gt;
+      &lt;h2&gt;Your item is listed&lt;/h2&gt;
+      &lt;p role&#x3D;&quot;status&quot;&gt;{{ itemName }} · {{ itemId }}&lt;/p&gt;
+      &lt;a class&#x3D;&quot;button&quot; [routerLink]&#x3D;&quot;[&#x27;/items&#x27;, itemId]&quot;&gt;View your listing&lt;/a&gt;
+    &lt;/section&gt;
+  } @else if (!auth.isLoggedIn()) {
+    &lt;section class&#x3D;&quot;panel&quot;&gt;
+      &lt;p&gt;Log in to list an item for your community.&lt;/p&gt;
+      &lt;a class&#x3D;&quot;button&quot; routerLink&#x3D;&quot;/login&quot;&gt;Log in&lt;/a&gt;
+      &lt;a class&#x3D;&quot;signup-link&quot; routerLink&#x3D;&quot;/register&quot;&gt;Create an account&lt;/a&gt;
+    &lt;/section&gt;
+  } @else {
+    &lt;form class&#x3D;&quot;panel&quot; [formGroup]&#x3D;&quot;form&quot; (ngSubmit)&#x3D;&quot;submit()&quot;&gt;
+      &lt;fieldset [disabled]&#x3D;&quot;saving&quot;&gt;
+        &lt;legend&gt;Listing details&lt;/legend&gt;
+
+        &lt;label for&#x3D;&quot;listing-name&quot;&gt;Item name&lt;/label&gt;
+        &lt;input
+          id&#x3D;&quot;listing-name&quot;
+          formControlName&#x3D;&quot;name&quot;
+          minlength&#x3D;&quot;2&quot;
+          maxlength&#x3D;&quot;120&quot;
+          required
+        &gt;
+
+        &lt;label for&#x3D;&quot;listing-description&quot;&gt;Description&lt;/label&gt;
+        &lt;textarea
+          id&#x3D;&quot;listing-description&quot;
+          formControlName&#x3D;&quot;description&quot;
+          rows&#x3D;&quot;4&quot;
+          minlength&#x3D;&quot;10&quot;
+          maxlength&#x3D;&quot;2000&quot;
+          required
+        &gt;&lt;/textarea&gt;
+
+        &lt;div class&#x3D;&quot;form-row&quot;&gt;
+          &lt;div&gt;
+            &lt;label for&#x3D;&quot;listing-category&quot;&gt;Category&lt;/label&gt;
+            &lt;select id&#x3D;&quot;listing-category&quot; formControlName&#x3D;&quot;category&quot; required&gt;
+              &lt;option value&#x3D;&quot;&quot;&gt;Choose a category&lt;/option&gt;
+              @for (category of categories; track category.value) {
+                &lt;option [value]&#x3D;&quot;category.value&quot;&gt;{{ category.label }}&lt;/option&gt;
+              }
+            &lt;/select&gt;
+          &lt;/div&gt;
+
+          &lt;div&gt;
+            &lt;label for&#x3D;&quot;listing-condition&quot;&gt;Condition&lt;/label&gt;
+            &lt;select id&#x3D;&quot;listing-condition&quot; formControlName&#x3D;&quot;condition&quot; required&gt;
+              &lt;option value&#x3D;&quot;&quot;&gt;Choose a condition&lt;/option&gt;
+              &lt;option value&#x3D;&quot;new&quot;&gt;New&lt;/option&gt;
+              &lt;option value&#x3D;&quot;like_new&quot;&gt;Like new&lt;/option&gt;
+              &lt;option value&#x3D;&quot;good&quot;&gt;Good&lt;/option&gt;
+              &lt;option value&#x3D;&quot;fair&quot;&gt;Fair&lt;/option&gt;
+              &lt;option value&#x3D;&quot;poor&quot;&gt;Poor&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;label for&#x3D;&quot;listing-deposit&quot;&gt;Security deposit (£)&lt;/label&gt;
+        &lt;input
+          id&#x3D;&quot;listing-deposit&quot;
+          type&#x3D;&quot;number&quot;
+          formControlName&#x3D;&quot;deposit&quot;
+          min&#x3D;&quot;0&quot;
+          max&#x3D;&quot;5000&quot;
+          step&#x3D;&quot;0.01&quot;
+        &gt;
+
+        @if (errorMessage) {
+          &lt;p class&#x3D;&quot;error&quot; role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/p&gt;
+        }
+
+        &lt;button class&#x3D;&quot;button&quot; type&#x3D;&quot;submit&quot;&gt;
+          {{ saving ? &#x27;Publishing…&#x27; : &#x27;Publish listing&#x27; }}
+        &lt;/button&gt;
+      &lt;/fieldset&gt;
+    &lt;/form&gt;
+  }
+&lt;/main&gt;
+</code></pre></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Protected</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#auth" >auth</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#categories" >categories</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#formBuilder" >formBuilder</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#itemId" >itemId</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#itemName" >itemName</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#saving" >saving</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#webService" >webService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#submit" >submit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submit"></a>
+                    <span class="name">
+                        <span ><b>submit</b></span>
+                        <a href="#submit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="254"
+                                    class="link-to-prism">src/app/pages/list-item/list-item.ts:254</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Validates the listing form and submits it to the authenticated API.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="auth"></a>
+                    <span class="name">
+                            <span class="modifier">Protected</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>auth</b></span>
+                        <a href="#auth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Auth)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="212" class="link-to-prism">src/app/pages/list-item/list-item.ts:212</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Authentication service used to check or clear the session.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="categories"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>categories</b></span>
+                        <a href="#categories"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { value: &#x27;baby_kids&#x27;, label: &#x27;Baby &amp; Kids&#x27; },
+    { value: &#x27;books&#x27;, label: &#x27;Books&#x27; },
+    { value: &#x27;electronics&#x27;, label: &#x27;Electronics&#x27; },
+    { value: &#x27;gaming&#x27;, label: &#x27;Gaming&#x27; },
+    { value: &#x27;garden&#x27;, label: &#x27;Garden&#x27; },
+    { value: &#x27;kitchen&#x27;, label: &#x27;Kitchen&#x27; },
+    { value: &#x27;music&#x27;, label: &#x27;Music&#x27; },
+    { value: &#x27;party_events&#x27;, label: &#x27;Party &amp; Events&#x27; },
+    { value: &#x27;sports_outdoor&#x27;, label: &#x27;Sports &amp; Outdoor&#x27; },
+    { value: &#x27;tools&#x27;, label: &#x27;Tools &amp; DIY&#x27; }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="219" class="link-to-prism">src/app/pages/list-item/list-item.ts:219</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Supported item categories submitted as backend category codes.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="247" class="link-to-prism">src/app/pages/list-item/list-item.ts:247</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error feedback displayed to the user.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.formBuilder.nonNullable.group({
+    name: [&#x27;&#x27;, [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
+    description: [&#x27;&#x27;, [Validators.required, Validators.minLength(10), Validators.maxLength(2000)]],
+    category: [&#x27;&#x27;, Validators.required],
+    condition: [&#x27;&#x27;, Validators.required],
+    deposit: this.formBuilder.control&lt;number | null&gt;(
+      0,
+      [Validators.min(0), Validators.max(5000)]
+    )
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="233" class="link-to-prism">src/app/pages/list-item/list-item.ts:233</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reactive listing form with required field, length and deposit validation.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formBuilder"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>formBuilder</b></span>
+                        <a href="#formBuilder"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(FormBuilder)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="216" class="link-to-prism">src/app/pages/list-item/list-item.ts:216</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Angular form builder used to configure validated listing fields.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="itemId"></a>
+                    <span class="name">
+                        <span ><b>itemId</b></span>
+                        <a href="#itemId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="249" class="link-to-prism">src/app/pages/list-item/list-item.ts:249</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifier returned for the newly created listing.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="itemName"></a>
+                    <span class="name">
+                        <span ><b>itemName</b></span>
+                        <a href="#itemName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="251" class="link-to-prism">src/app/pages/list-item/list-item.ts:251</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Display name of the selected or newly created listing.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saving"></a>
+                    <span class="name">
+                        <span ><b>saving</b></span>
+                        <a href="#saving"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="245" class="link-to-prism">src/app/pages/list-item/list-item.ts:245</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates that a new listing is being submitted.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="webService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>webService</b></span>
+                        <a href="#webService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(WebService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="214" class="link-to-prism">src/app/pages/list-item/list-item.ts:214</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>HTTP service used to access the BorrowLoop backend.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+import { Component, inject } from &#x27;@angular/core&#x27;;
+import {
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators
+} from &#x27;@angular/forms&#x27;;
+import { RouterLink } from &#x27;@angular/router&#x27;;
+import { finalize } from &#x27;rxjs&#x27;;
+
+import { Auth } from &#x27;../../services/auth&#x27;;
+import { WebService } from &#x27;../../web-services/web-service&#x27;;
+
+/** Validates and publishes a new listing for an authenticated lender. */
+@Component({
+  selector: &#x27;app-list-item&#x27;,
+  standalone: true,
+  imports: [ReactiveFormsModule, RouterLink],
+  template: &#x60;
+    &lt;main class&#x3D;&quot;listing-page&quot;&gt;
+      &lt;a routerLink&#x3D;&quot;/items&quot; class&#x3D;&quot;back-link&quot;&gt;← Browse items&lt;/a&gt;
+      &lt;h1&gt;Start lending&lt;/h1&gt;
+
+      @if (itemId) {
+        &lt;section class&#x3D;&quot;panel&quot;&gt;
+          &lt;h2&gt;Your item is listed&lt;/h2&gt;
+          &lt;p role&#x3D;&quot;status&quot;&gt;{{ itemName }} · {{ itemId }}&lt;/p&gt;
+          &lt;a class&#x3D;&quot;button&quot; [routerLink]&#x3D;&quot;[&#x27;/items&#x27;, itemId]&quot;&gt;View your listing&lt;/a&gt;
+        &lt;/section&gt;
+      } @else if (!auth.isLoggedIn()) {
+        &lt;section class&#x3D;&quot;panel&quot;&gt;
+          &lt;p&gt;Log in to list an item for your community.&lt;/p&gt;
+          &lt;a class&#x3D;&quot;button&quot; routerLink&#x3D;&quot;/login&quot;&gt;Log in&lt;/a&gt;
+          &lt;a class&#x3D;&quot;signup-link&quot; routerLink&#x3D;&quot;/register&quot;&gt;Create an account&lt;/a&gt;
+        &lt;/section&gt;
+      } @else {
+        &lt;form class&#x3D;&quot;panel&quot; [formGroup]&#x3D;&quot;form&quot; (ngSubmit)&#x3D;&quot;submit()&quot;&gt;
+          &lt;fieldset [disabled]&#x3D;&quot;saving&quot;&gt;
+            &lt;legend&gt;Listing details&lt;/legend&gt;
+
+            &lt;label for&#x3D;&quot;listing-name&quot;&gt;Item name&lt;/label&gt;
+            &lt;input
+              id&#x3D;&quot;listing-name&quot;
+              formControlName&#x3D;&quot;name&quot;
+              minlength&#x3D;&quot;2&quot;
+              maxlength&#x3D;&quot;120&quot;
+              required
+            &gt;
+
+            &lt;label for&#x3D;&quot;listing-description&quot;&gt;Description&lt;/label&gt;
+            &lt;textarea
+              id&#x3D;&quot;listing-description&quot;
+              formControlName&#x3D;&quot;description&quot;
+              rows&#x3D;&quot;4&quot;
+              minlength&#x3D;&quot;10&quot;
+              maxlength&#x3D;&quot;2000&quot;
+              required
+            &gt;&lt;/textarea&gt;
+
+            &lt;div class&#x3D;&quot;form-row&quot;&gt;
+              &lt;div&gt;
+                &lt;label for&#x3D;&quot;listing-category&quot;&gt;Category&lt;/label&gt;
+                &lt;select id&#x3D;&quot;listing-category&quot; formControlName&#x3D;&quot;category&quot; required&gt;
+                  &lt;option value&#x3D;&quot;&quot;&gt;Choose a category&lt;/option&gt;
+                  @for (category of categories; track category.value) {
+                    &lt;option [value]&#x3D;&quot;category.value&quot;&gt;{{ category.label }}&lt;/option&gt;
+                  }
+                &lt;/select&gt;
+              &lt;/div&gt;
+
+              &lt;div&gt;
+                &lt;label for&#x3D;&quot;listing-condition&quot;&gt;Condition&lt;/label&gt;
+                &lt;select id&#x3D;&quot;listing-condition&quot; formControlName&#x3D;&quot;condition&quot; required&gt;
+                  &lt;option value&#x3D;&quot;&quot;&gt;Choose a condition&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;new&quot;&gt;New&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;like_new&quot;&gt;Like new&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;good&quot;&gt;Good&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;fair&quot;&gt;Fair&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;poor&quot;&gt;Poor&lt;/option&gt;
+                &lt;/select&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;label for&#x3D;&quot;listing-deposit&quot;&gt;Security deposit (£)&lt;/label&gt;
+            &lt;input
+              id&#x3D;&quot;listing-deposit&quot;
+              type&#x3D;&quot;number&quot;
+              formControlName&#x3D;&quot;deposit&quot;
+              min&#x3D;&quot;0&quot;
+              max&#x3D;&quot;5000&quot;
+              step&#x3D;&quot;0.01&quot;
+            &gt;
+
+            @if (errorMessage) {
+              &lt;p class&#x3D;&quot;error&quot; role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/p&gt;
+            }
+
+            &lt;button class&#x3D;&quot;button&quot; type&#x3D;&quot;submit&quot;&gt;
+              {{ saving ? &#x27;Publishing…&#x27; : &#x27;Publish listing&#x27; }}
+            &lt;/button&gt;
+          &lt;/fieldset&gt;
+        &lt;/form&gt;
+      }
+    &lt;/main&gt;
+  &#x60;,
+  styles: &#x60;
+    .listing-page {
+      width: min(44rem, calc(100% - 2rem));
+      margin: 3rem auto;
+    }
+
+    .back-link, .signup-link {
+      color: var(--color-bronze, #80664b);
+    }
+
+    h1 {
+      margin: 1rem 0 1.5rem;
+      font: 500 clamp(2.75rem, 7vw, 4.5rem) var(--font-heading, Georgia);
+    }
+
+    h2 {
+      margin-top: 0;
+      font: 500 2rem var(--font-heading, Georgia);
+    }
+
+    .panel {
+      padding: clamp(1rem, 4vw, 2rem);
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    fieldset {
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    legend {
+      padding: 0;
+      font: 500 1.75rem var(--font-heading, Georgia);
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 .375rem;
+    }
+
+    input, textarea, select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: .75rem;
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+      color: var(--color-charcoal, #242424);
+      background: var(--color-background, #f5f2ed);
+      font: inherit;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .75rem 1.25rem;
+      border: 0;
+      border-radius: var(--radius-small, 4px);
+      color: #fff;
+      background: var(--color-charcoal, #242424);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:not(:disabled):hover {
+      background: #70563e;
+    }
+
+    .button:disabled {
+      opacity: .65;
+      cursor: default;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-bronze, #80664b);
+      outline-offset: 2px;
+    }
+
+    .signup-link {
+      margin-left: 1rem;
+    }
+
+    .error {
+      color: var(--color-error, #a34343);
+    }
+
+    @media (max-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  &#x60;
+})
+export class ListItem {
+  /** Authentication service used to check or clear the session. */
+  protected readonly auth &#x3D; inject(Auth);
+  /** HTTP service used to access the BorrowLoop backend. */
+  private readonly webService &#x3D; inject(WebService);
+  /** Angular form builder used to configure validated listing fields. */
+  private readonly formBuilder &#x3D; inject(FormBuilder);
+
+  /** Supported item categories submitted as backend category codes. */
+  readonly categories &#x3D; [
+    { value: &#x27;baby_kids&#x27;, label: &#x27;Baby &amp; Kids&#x27; },
+    { value: &#x27;books&#x27;, label: &#x27;Books&#x27; },
+    { value: &#x27;electronics&#x27;, label: &#x27;Electronics&#x27; },
+    { value: &#x27;gaming&#x27;, label: &#x27;Gaming&#x27; },
+    { value: &#x27;garden&#x27;, label: &#x27;Garden&#x27; },
+    { value: &#x27;kitchen&#x27;, label: &#x27;Kitchen&#x27; },
+    { value: &#x27;music&#x27;, label: &#x27;Music&#x27; },
+    { value: &#x27;party_events&#x27;, label: &#x27;Party &amp; Events&#x27; },
+    { value: &#x27;sports_outdoor&#x27;, label: &#x27;Sports &amp; Outdoor&#x27; },
+    { value: &#x27;tools&#x27;, label: &#x27;Tools &amp; DIY&#x27; }
+  ];
+
+  /** Reactive listing form with required field, length and deposit validation. */
+  readonly form &#x3D; this.formBuilder.nonNullable.group({
+    name: [&#x27;&#x27;, [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
+    description: [&#x27;&#x27;, [Validators.required, Validators.minLength(10), Validators.maxLength(2000)]],
+    category: [&#x27;&#x27;, Validators.required],
+    condition: [&#x27;&#x27;, Validators.required],
+    deposit: this.formBuilder.control&lt;number | null&gt;(
+      0,
+      [Validators.min(0), Validators.max(5000)]
+    )
+  });
+
+  /** Indicates that a new listing is being submitted. */
+  saving &#x3D; false;
+  /** Error feedback displayed to the user. */
+  errorMessage &#x3D; &#x27;&#x27;;
+  /** Identifier returned for the newly created listing. */
+  itemId &#x3D; &#x27;&#x27;;
+  /** Display name of the selected or newly created listing. */
+  itemName &#x3D; &#x27;&#x27;;
+
+  /** Validates the listing form and submits it to the authenticated API. */
+  submit(): void {
+    if (this.saving || this.itemId) {
+      return;
+    }
+
+    this.errorMessage &#x3D; &#x27;&#x27;;
+
+    const formValue &#x3D; this.form.getRawValue();
+    const name &#x3D; formValue.name.trim();
+    const description &#x3D; formValue.description.trim();
+
+    if (this.form.invalid || name.length &lt; 2 || description.length &lt; 10) {
+      this.errorMessage &#x3D;
+        &#x27;Enter an item name and a description of at least 10 characters, choose a category and condition, and keep the deposit between £0 and £5,000.&#x27;;
+      return;
+    }
+
+    this.saving &#x3D; true;
+
+    this.webService.createItem({
+      name,
+      description,
+      category: formValue.category,
+      condition: formValue.condition,
+      deposit: formValue.deposit ?? 0
+    }).pipe(
+      finalize(() &#x3D;&gt; {
+        this.saving &#x3D; false;
+      })
+    ).subscribe({
+      next: response &#x3D;&gt; {
+        this.itemId &#x3D; response.data.item_id;
+        this.itemName &#x3D; response.data.name;
+      },
+      error: (error: unknown) &#x3D;&gt; {
+        if (error instanceof HttpErrorResponse &amp;&amp; error.status &#x3D;&#x3D;&#x3D; 401) {
+          this.auth.logout();
+          return;
+        }
+
+        const message &#x3D; error instanceof HttpErrorResponse
+          ? error.error?.message
+          : undefined;
+
+        this.errorMessage &#x3D; typeof message &#x3D;&#x3D;&#x3D; &#x27;string&#x27;
+          ? message
+          : &#x27;Unable to publish your listing. Please try again.&#x27;;
+      }
+    });
+  }
+}</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="styleData">
+            <pre class="line-numbers"><code class="language-scss">
+    .listing-page {
+      width: min(44rem, calc(100% - 2rem));
+      margin: 3rem auto;
+    }
+
+    .back-link, .signup-link {
+      color: var(--color-bronze, #80664b);
+    }
+
+    h1 {
+      margin: 1rem 0 1.5rem;
+      font: 500 clamp(2.75rem, 7vw, 4.5rem) var(--font-heading, Georgia);
+    }
+
+    h2 {
+      margin-top: 0;
+      font: 500 2rem var(--font-heading, Georgia);
+    }
+
+    .panel {
+      padding: clamp(1rem, 4vw, 2rem);
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    fieldset {
+      min-width: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    legend {
+      padding: 0;
+      font: 500 1.75rem var(--font-heading, Georgia);
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 .375rem;
+    }
+
+    input, textarea, select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: .75rem;
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+      color: var(--color-charcoal, #242424);
+      background: var(--color-background, #f5f2ed);
+      font: inherit;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .75rem 1.25rem;
+      border: 0;
+      border-radius: var(--radius-small, 4px);
+      color: #fff;
+      background: var(--color-charcoal, #242424);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:not(:disabled):hover {
+      background: #70563e;
+    }
+
+    .button:disabled {
+      opacity: .65;
+      cursor: default;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-bronze, #80664b);
+      outline-offset: 2px;
+    }
+
+    .signup-link {
+      margin-left: 1rem;
+    }
+
+    .error {
+      color: var(--color-error, #a34343);
+    }
+
+    @media (max-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><main class="listing-page">  <a routerLink="/items" class="back-link">← Browse items</a>  <h1>Start lending</h1>  @if (itemId) {    <section class="panel">      <h2>Your item is listed</h2>      <p role="status">{{ itemName }} · {{ itemId }}</p>      <a class="button" [routerLink]="[\'/items\', itemId]">View your listing</a>    </section>  } @else if (!auth.isLoggedIn()) {    <section class="panel">      <p>Log in to list an item for your community.</p>      <a class="button" routerLink="/login">Log in</a>      <a class="signup-link" routerLink="/register">Create an account</a>    </section>  } @else {    <form class="panel" [formGroup]="form" (ngSubmit)="submit()">      <fieldset [disabled]="saving">        <legend>Listing details</legend>        <label for="listing-name">Item name</label>        <input          id="listing-name"          formControlName="name"          minlength="2"          maxlength="120"          required        >        <label for="listing-description">Description</label>        <textarea          id="listing-description"          formControlName="description"          rows="4"          minlength="10"          maxlength="2000"          required        ></textarea>        <div class="form-row">          <div>            <label for="listing-category">Category</label>            <select id="listing-category" formControlName="category" required>              <option value="">Choose a category</option>              @for (category of categories; track category.value) {                <option [value]="category.value">{{ category.label }}</option>              }            </select>          </div>          <div>            <label for="listing-condition">Condition</label>            <select id="listing-condition" formControlName="condition" required>              <option value="">Choose a condition</option>              <option value="new">New</option>              <option value="like_new">Like new</option>              <option value="good">Good</option>              <option value="fair">Fair</option>              <option value="poor">Poor</option>            </select>          </div>        </div>        <label for="listing-deposit">Security deposit (£)</label>        <input          id="listing-deposit"          type="number"          formControlName="deposit"          min="0"          max="5000"          step="0.01"        >        @if (errorMessage) {          <p class="error" role="alert">{{ errorMessage }}</p>        }        <button class="button" type="submit">          {{ saving ? \'Publishing…\' : \'Publish listing\' }}        </button>      </fieldset>    </form>  }</main></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Home', 'selector': 'app-home'},{'name': 'ItemDetails', 'selector': 'app-item-details'},{'name': 'Items', 'selector': 'app-items'},{'name': 'ListItem', 'selector': 'app-list-item'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyRequests', 'selector': 'app-my-requests'},{'name': 'Register', 'selector': 'app-register'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ListItem'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ListItem.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

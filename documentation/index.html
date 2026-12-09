@@ -1,0 +1,264 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>BorrowLoop Frontend</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">BorrowLoop Frontend</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content readme">
+                   <div class="content-data">
+
+
+<h1>BorrowLoop Frontend</h1>
+<p>BorrowLoop is a community lending platform where members can list items, request to borrow them, and manage borrowing requests. This repository contains the Angular frontend. It uses the separate BorrowLoop Flask API, backed by MongoDB.</p>
+<h2>Run locally</h2>
+<p>You’ll need Node.js, npm, and the BorrowLoop backend. Use a Node.js version supported by the Angular CLI version installed in this project.</p>
+<ol>
+<li><p>Start the Flask API from the <code>borrowloop-backend</code> folder. Follow the backend README to install its dependencies, then run <code>python run.py</code> with its virtual environment active.</p>
+</li>
+<li><p>Check that the <a href="http://127.0.0.1:5000/api/health">API health endpoint</a> responds. The frontend expects the API at <code>http://127.0.0.1:5000/api</code>.</p>
+</li>
+<li><p>From the <code>borrowloop-frontend</code> folder, run:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm ci
+npm start</code></pre></div></li>
+<li><p>Open <a href="http://localhost:4200/">BorrowLoop</a>. Use the demo accounts documented in the backend README to test the borrower and lender workflows.</p>
+</li>
+</ol>
+<h2>Main pages</h2>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr><th>Page</th><th>Route</th><th>What you can do</th></tr>
+</thead>
+<tbody>
+<tr><td>Home</td><td><code>/</code></td><td>Explore the catalogue or start lending.</td></tr>
+<tr><td>Browse Items</td><td><code>/items</code></td><td>Search by product name, category, or item ID. Filter by category and compare listings grouped under the same product.</td></tr>
+<tr><td>Item Details</td><td><code>/items/:id</code></td><td>View a listing’s condition, deposit, and availability. Signed-in members can request available items.</td></tr>
+<tr><td>Start Lending</td><td><code>/list-item</code></td><td>Publish a listing with its name, description, category, condition, and deposit.</td></tr>
+<tr><td>My Requests</td><td><code>/my-requests</code></td><td>See outgoing requests, track their status, and cancel eligible requests.</td></tr>
+<tr><td>Incoming Requests</td><td><code>/incoming-requests</code></td><td>See requests for items you own and accept or reject pending requests.</td></tr>
+<tr><td>Log In and Sign Up</td><td><code>/login</code> and <code>/register</code></td><td>Access an existing account or create a new one.</td></tr>
+</tbody>
+</table>
+<h2>Catalogue and availability</h2>
+<p>The catalogue loads active records from the Flask search endpoint. An active listing can be available or unavailable. Unavailable listings can still be viewed, and their detail pages disable borrowing. Paused and removed records are excluded by the public endpoint.</p>
+<p>The catalogue counts listings separately from product groups. Multiple listings for the same product can share one card while retaining their own item IDs, conditions, deposits, and availability. Counts reflect the connected dataset.</p>
+<h2>Test and build</h2>
+<p>Run the Jasmine/Karma test suite with Chrome installed:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm test -- --watch=false --browsers=ChromeHeadless</code></pre></div><p>The latest verified run passed <strong>14 tests</strong>, including catalogue search, availability labels, borrower cancellation, and lender decisions. The catalogue and request workflow tests use mock responses or services.</p>
+<p>To build for production:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm run build</code></pre></div><p>Angular writes the production output to <code>dist/borrowloop-frontend</code>.</p>
+<h2>Project structure</h2>
+<ul>
+<li><code>src/app/pages/</code> contains the page components and their tests.</li>
+<li><code>src/app/services/auth.ts</code> handles sign-in, registration, and session state.</li>
+<li><code>src/app/web-services/web-service.ts</code> handles catalogue, listing, and borrowing API calls.</li>
+<li><code>src/app/app.routes.ts</code> defines the Angular routes.</li>
+<li><code>public/</code> contains static assets, including representative catalogue images.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'readme';
+            var COMPODOC_CURRENT_PAGE_URL = 'index.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,1414 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>BorrowLoop Frontend</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">BorrowLoop Frontend</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  ItemGroup</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/items/items.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Groups listings with the same normalised product name and category.</p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../interfaces/ItemCard.html" target="_self" >ItemCard</a></code>
+            </p>
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../interfaces/ItemCard.html" target="_self" >ItemCard</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#expanded" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">expanded</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#listings" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">listings</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#minDeposit" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">minDeposit</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#available" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">available</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#canViewDetails" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">canViewDetails</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#category" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">category</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#condition" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">condition</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#deposit" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">deposit</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#icon" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">icon</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#imageUrl" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">imageUrl</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#name" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">name</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#status" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">status</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#statusLabel" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">statusLabel</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="expanded"></a>
+                                <span class="name "><b>expanded</b>
+                                    <a href="#expanded">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>expanded:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/pages/items/items.ts:55</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Whether the group currently displays its individual listings.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="listings"></a>
+                                <span class="name "><b>listings</b>
+                                    <a href="#listings">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>listings:         <code><a href="../interfaces/ItemCard.html" target="_self" >ItemCard[]</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../interfaces/ItemCard.html" target="_self" >ItemCard[]</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/pages/items/items.ts:53</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Individual listings represented by this product group.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="minDeposit"></a>
+                                <span class="name "><b>minDeposit</b>
+                                    <a href="#minDeposit">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>minDeposit:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/pages/items/items.ts:57</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Lowest deposit among the individual listings in the group.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="available"></a>
+                                <span class="name "><b>available</b>
+                                    <a href="#available">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>available:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/pages/items/items.ts:37</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Whether the listing is currently available to borrow.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="canViewDetails"></a>
+                                <span class="name "><b>canViewDetails</b>
+                                    <a href="#canViewDetails">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>canViewDetails:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/pages/items/items.ts:43</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Whether the listing status permits opening its details.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="category"></a>
+                                <span class="name "><b>category</b>
+                                    <a href="#category">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>category:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/pages/items/items.ts:31</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Category assigned to the listing.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="condition"></a>
+                                <span class="name "><b>condition</b>
+                                    <a href="#condition">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>condition:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/pages/items/items.ts:33</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Reported physical condition of the listed item.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="deposit"></a>
+                                <span class="name "><b>deposit</b>
+                                    <a href="#deposit">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>deposit:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/pages/items/items.ts:35</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Refundable deposit amount associated with the listing.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="icon"></a>
+                                <span class="name "><b>icon</b>
+                                    <a href="#icon">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>icon:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/pages/items/items.ts:47</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Fallback icon displayed when a product photo is unavailable.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/pages/items/items.ts:27</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Identifier of the item or display listing.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="imageUrl"></a>
+                                <span class="name "><b>imageUrl</b>
+                                    <a href="#imageUrl">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>imageUrl:     <code>string | null</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>string | null</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/pages/items/items.ts:45</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Bundled photo URL, or null if no photo is available.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="name"></a>
+                                <span class="name "><b>name</b>
+                                    <a href="#name">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>name:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/pages/items/items.ts:29</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Human-readable name of the item or user.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="status"></a>
+                                <span class="name "><b>status</b>
+                                    <a href="#status">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>status:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/pages/items/items.ts:39</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Current lifecycle status supplied by the backend.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="statusLabel"></a>
+                                <span class="name "><b>statusLabel</b>
+                                    <a href="#statusLabel">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>statusLabel:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/pages/items/items.ts:41</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Human-readable label for the listing status.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { WebService } from &#x27;../../web-services/web-service&#x27;;
+import { getProductPhoto } from &#x27;../../data/product-photos&#x27;;
+
+/** Represents a listing returned by the catalogue API. */
+interface ApiItem {
+  /** Backend identifier of the item. */
+  item_id: string;
+  /** Human-readable name of the item or user. */
+  name: string;
+  /** Category assigned to the listing. */
+  category: string;
+  /** Reported physical condition of the listed item. */
+  condition: string;
+  /** Refundable deposit amount associated with the listing. */
+  deposit: number;
+  /** Availability flag supplied by the backend. */
+  availability: boolean;
+  /** Current lifecycle status supplied by the backend. */
+  status: string;
+}
+
+/** Represent a listing formatted for display in the catalogue. */
+interface ItemCard {
+  /** Identifier of the item or display listing. */
+  id: string;
+  /** Human-readable name of the item or user. */
+  name: string;
+  /** Category assigned to the listing. */
+  category: string;
+  /** Reported physical condition of the listed item. */
+  condition: string;
+  /** Refundable deposit amount associated with the listing. */
+  deposit: number;
+  /** Whether the listing is currently available to borrow. */
+  available: boolean;
+  /** Current lifecycle status supplied by the backend. */
+  status: string;
+  /** Human-readable label for the listing status. */
+  statusLabel: string;
+  /** Whether the listing status permits opening its details. */
+  canViewDetails: boolean;
+  /** Bundled photo URL, or null if no photo is available. */
+  imageUrl: string | null;
+  /** Fallback icon displayed when a product photo is unavailable. */
+  icon: string;
+}
+
+/** Groups listings with the same normalised product name and category. */
+interface ItemGroup extends ItemCard {
+  /** Individual listings represented by this product group. */
+  listings: ItemCard[];
+  /** Whether the group currently displays its individual listings. */
+  expanded: boolean;
+  /** Lowest deposit among the individual listings in the group. */
+  minDeposit: number;
+}
+
+/** Loads, groups, filters and paginates the lending catalogue. */
+@Component({
+  selector: &#x27;app-items&#x27;,
+  standalone: true,
+  imports: [],
+  templateUrl: &#x27;./items.html&#x27;,
+  styleUrl: &#x27;./items.css&#x27;
+})
+export class Items implements OnInit {
+  /** Category labels derived from the loaded catalogue. */
+  categories: string[] &#x3D; [&#x27;All Items&#x27;];
+  /** Category currently applied to catalogue filtering. */
+  selectedCategory: string &#x3D; &#x27;All Items&#x27;;
+  /** Search text used to filter product groups. */
+  searchTerm: string &#x3D; &#x27;&#x27;;
+
+  /** Current one-based page number. */
+  page: number &#x3D; 1;
+  /** Number of available pages, with a minimum of one. */
+  totalPages: number &#x3D; 1;
+  /** Number of groups matching the current filters. */
+  totalItems: number &#x3D; 0;
+  /** Number of individual listings loaded from the API. */
+  totalListings: number &#x3D; 0;
+  /** Number of active listings available to borrow. */
+  availableCount: number &#x3D; 0;
+
+  /** Total item records reported by the health endpoint, if known. */
+  databaseRecordCount: number | null &#x3D; null;
+
+  /** Indicates whether a request to the backend is in progress. */
+  isLoading: boolean &#x3D; false;
+  /** Error feedback displayed to the user. */
+  errorMessage: string &#x3D; &#x27;&#x27;;
+
+  /** Individual listings mapped to the catalogue display model. */
+  items: ItemCard[] &#x3D; [];
+  /** Catalogue listings grouped by normalised name and category. */
+  groups: ItemGroup[] &#x3D; [];
+
+  /** Indicates whether all catalogue pages have been loaded. */
+  private catalogLoaded: boolean &#x3D; false;
+
+  /** Initialises the component or service with its injected Angular dependencies. */
+  constructor(
+    /** Angular router used to navigate between pages. */
+    private router: Router,
+    /** HTTP service used to access the BorrowLoop backend. */
+    private webService: WebService
+  ) {}
+
+  /** Loads the database record count and catalogue on initialisation. */
+  ngOnInit(): void {
+    this.loadDatabaseCount();
+    this.loadItems(1);
+  }
+
+  /** Reads the item collection count from the backend health response. */
+  private loadDatabaseCount(): void {
+    this.webService.getHealth().subscribe({
+      next: (response: any) &#x3D;&gt; {
+        const count &#x3D;
+          response.data?.database?.collections?.items;
+
+        if (
+          response.success &amp;&amp;
+          typeof count &#x3D;&#x3D;&#x3D; &#x27;number&#x27;
+        ) {
+          this.databaseRecordCount &#x3D; count;
+        }
+      },
+
+      error: () &#x3D;&gt; {
+        this.databaseRecordCount &#x3D; null;
+      }
+    });
+  }
+
+  /** Loads the catalogue or updates pagination if it is already cached. */
+  loadItems(requestedPage: number): void {
+    if (this.isLoading) {
+      return;
+    }
+
+    if (this.catalogLoaded) {
+      this.updatePagination(requestedPage);
+      return;
+    }
+
+    this.isLoading &#x3D; true;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+
+    this.fetchPages(1, []);
+  }
+
+  /** Collects API catalogue pages until all listings have been retrieved. */
+  private fetchPages(
+    apiPage: number,
+    collectedItems: ApiItem[]
+  ): void {
+    this.webService.getItems(apiPage).subscribe({
+      next: (response: any) &#x3D;&gt; {
+        if (
+          !response.success ||
+          !Array.isArray(response.data) ||
+          !response.meta
+        ) {
+          this.loadingFailed();
+          return;
+        }
+
+        const combined: ApiItem[] &#x3D; [
+          ...collectedItems,
+          ...response.data
+        ];
+
+        if (apiPage &lt; response.meta.pages) {
+          this.fetchPages(apiPage + 1, combined);
+          return;
+        }
+
+        this.prepareCatalog(combined);
+        this.catalogLoaded &#x3D; true;
+        this.isLoading &#x3D; false;
+      },
+
+      error: (error: any) &#x3D;&gt; {
+        console.error(&#x27;Failed to load listings:&#x27;, error);
+        this.loadingFailed();
+      }
+    });
+  }
+
+  /** Maps backend records into display models and groups matching products. */
+  private prepareCatalog(records: ApiItem[]): void {
+    this.items &#x3D; records.map((record): ItemCard &#x3D;&gt; ({
+      id: record.item_id,
+
+      name: record.name,
+
+      category: this.formatLabel(record.category),
+
+      condition: this.formatLabel(record.condition),
+
+      deposit: record.deposit,
+
+      available:
+        record.status &#x3D;&#x3D;&#x3D; &#x27;active&#x27; &amp;&amp;
+        record.availability &#x3D;&#x3D;&#x3D; true,
+
+      status: record.status,
+
+      statusLabel:
+        record.status &#x3D;&#x3D;&#x3D; &#x27;active&#x27; &amp;&amp; record.availability
+          ? &#x27;Available&#x27;
+          : record.status &#x3D;&#x3D;&#x3D; &#x27;active&#x27;
+            ? &#x27;Unavailable&#x27;
+            : this.formatLabel(record.status),
+
+      canViewDetails: record.status &#x3D;&#x3D;&#x3D; &#x27;active&#x27;,
+
+      imageUrl: getProductPhoto(record.name),
+
+      icon: &#x27;📦&#x27;
+    }));
+
+    this.totalListings &#x3D; this.items.length;
+
+    this.availableCount &#x3D; this.items.filter(
+      item &#x3D;&gt; item.available
+    ).length;
+
+    const grouped &#x3D; new Map&lt;string, ItemGroup&gt;();
+
+    for (const item of this.items) {
+      const key &#x3D; [
+        item.category.trim().toLowerCase(),
+        item.name.trim().replace(/\s+/g, &#x27; &#x27;).toLowerCase()
+      ].join(&#x27;:&#x27;);
+
+      const existingGroup &#x3D; grouped.get(key);
+
+      if (existingGroup) {
+        existingGroup.listings.push(item);
+
+        if (item.available) {
+          existingGroup.available &#x3D; true;
+        }
+
+        existingGroup.minDeposit &#x3D; Math.min(
+          existingGroup.minDeposit,
+          item.deposit
+        );
+      } else {
+        grouped.set(key, {
+          ...item,
+          listings: [item],
+          expanded: false,
+          minDeposit: item.deposit
+        });
+      }
+    }
+
+    this.groups &#x3D; [...grouped.values()].sort(
+      (a, b) &#x3D;&gt; a.name.localeCompare(b.name)
+    );
+
+    this.categories &#x3D; [
+      &#x27;All Items&#x27;,
+      ...new Set(
+        this.items
+          .map(item &#x3D;&gt; item.category)
+          .sort((a, b) &#x3D;&gt; a.localeCompare(b))
+      )
+    ];
+
+    this.selectedCategory &#x3D; &#x27;All Items&#x27;;
+    this.searchTerm &#x3D; &#x27;&#x27;;
+
+    this.updatePagination(1);
+  }
+
+  /** Returns groups matching the selected category and search terms. */
+  private get matchingGroups(): ItemGroup[] {
+    const search &#x3D; this.searchTerm.trim().toLowerCase();
+    const searchWords &#x3D; search.split(/\s+/).filter(Boolean);
+
+    return this.groups.filter(group &#x3D;&gt; {
+      const matchesCategory &#x3D;
+        this.selectedCategory &#x3D;&#x3D;&#x3D; &#x27;All Items&#x27; ||
+        group.category &#x3D;&#x3D;&#x3D; this.selectedCategory;
+
+      const words &#x3D; &#x60;${group.name} ${group.category}&#x60;
+        .toLowerCase()
+        .split(/[^\p{L}\p{N}]+/u);
+
+      const matchesSearch &#x3D;
+        searchWords.every(term &#x3D;&gt; words.some(word &#x3D;&gt; word.startsWith(term))) ||
+        group.listings.some(
+          listing &#x3D;&gt; listing.id.toLowerCase().includes(search)
+        );
+
+      return matchesCategory &amp;&amp; matchesSearch;
+    });
+  }
+
+  /** Returns the current page of matching catalogue groups. */
+  get filteredItems(): ItemGroup[] {
+    const start &#x3D; (this.page - 1) * this.webService.pageSize;
+
+    return this.matchingGroups.slice(
+      start,
+      start + this.webService.pageSize
+    );
+  }
+
+  /** Recalculates matching counts and clamps the requested page to valid bounds. */
+  private updatePagination(requestedPage: number): void {
+    this.totalItems &#x3D; this.matchingGroups.length;
+
+    this.totalPages &#x3D; Math.max(
+      1,
+      Math.ceil(this.totalItems / this.webService.pageSize)
+    );
+
+    this.page &#x3D; Math.min(
+      Math.max(1, requestedPage),
+      this.totalPages
+    );
+  }
+
+  /** Expands or collapses the individual listings within the selected product group. */
+  toggleGroup(groupId: string): void {
+    const group &#x3D; this.groups.find(
+      group &#x3D;&gt; group.id &#x3D;&#x3D;&#x3D; groupId
+    );
+
+    if (group) {
+      group.expanded &#x3D; !group.expanded;
+    }
+  }
+
+  /** Moves to the next page when another page is available. */
+  nextPage(): void {
+    if (!this.isLoading &amp;&amp; this.page &lt; this.totalPages) {
+      this.updatePagination(this.page + 1);
+    }
+  }
+
+  /** Moves to the preceding page when one exists. */
+  previousPage(): void {
+    if (!this.isLoading &amp;&amp; this.page &gt; 1) {
+      this.updatePagination(this.page - 1);
+    }
+  }
+
+  /** Applies a category filter and returns to the first page. */
+  selectCategory(category: string): void {
+    this.selectedCategory &#x3D; category;
+    this.updatePagination(1);
+  }
+
+  /** Updates the search term and returns to the first page. */
+  searchItems(value: string): void {
+    this.searchTerm &#x3D; value.trim();
+    this.updatePagination(1);
+  }
+
+  /** Navigates to the selected listing when its status permits viewing. */
+  viewItemDetails(id: string): void {
+    const listing &#x3D; this.items.find(
+      item &#x3D;&gt; item.id &#x3D;&#x3D;&#x3D; id
+    );
+
+    if (listing?.canViewDetails) {
+      this.router.navigate([&#x27;/items&#x27;, id]);
+    }
+  }
+
+  /** Clears the failed photo URL so a fallback can be displayed. */
+  onImageError(item: ItemCard): void {
+    item.imageUrl &#x3D; null;
+  }
+
+  /** Ends catalogue loading and displays a backend connection error. */
+  private loadingFailed(): void {
+    this.isLoading &#x3D; false;
+    this.errorMessage &#x3D;
+      &#x27;Unable to load listings. Check that the backend is running.&#x27;;
+  }
+
+  /** Converts underscored or hyphenated labels into title case. */
+  private formatLabel(value: string): string {
+    return value
+      .replace(/[_-]/g, &#x27; &#x27;)
+      .replace(/\b\w/g, letter &#x3D;&gt; letter.toUpperCase());
+  }
+}</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'ItemGroup.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

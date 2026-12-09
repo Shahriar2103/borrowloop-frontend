@@ -1,0 +1,530 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>BorrowLoop Frontend</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">BorrowLoop Frontend</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-variables">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Variables</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#appConfig" title="src/app/app.config.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>appConfig</b>&nbsp;&nbsp;&nbsp;(src/.../app.config.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#BORROW_ITEMS" title="src/app/data/items.data.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>BORROW_ITEMS</b>&nbsp;&nbsp;&nbsp;(src/.../items.data.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#productPhotos" title="src/app/data/product-photos.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>productPhotos</b>&nbsp;&nbsp;&nbsp;(src/.../product-photos.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#routes" title="src/app/app.routes.ts" class="reference-link "><span class="reference-badge reference-badge--variable" aria-hidden="true">V</span><span class="reference-link-label"><b>routes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</span></a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>src/app/app.config.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appConfig"></a>
+                    <span class="name">
+                        <span ><b>appConfig</b></span>
+                        <a href="#appConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../components/App.html" target="_self" >ApplicationConfig</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideZoneChangeDetection({
+      eventCoalescing: true
+    }),
+    provideRouter(routes),
+    provideHttpClient()
+  ]
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Application providers for routing, HTTP and browser error handling.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/data/items.data.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="BORROW_ITEMS"></a>
+                    <span class="name">
+                        <span ><b>BORROW_ITEMS</b></span>
+                        <a href="#BORROW_ITEMS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/BorrowItem.html" target="_self" >BorrowItem[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  { id: 1, name: &#x27;Canon DSLR Camera&#x27;, category: &#x27;Cameras&#x27;, condition: &#x27;Excellent&#x27;, deposit: 100, available: true, icon: &#x27;📷&#x27; },
+  { id: 2, name: &#x27;MacBook Air&#x27;, category: &#x27;Electronics&#x27;, condition: &#x27;Good&#x27;, deposit: 200, available: true, icon: &#x27;💻&#x27; },
+  { id: 3, name: &#x27;Electric Drill&#x27;, category: &#x27;Tools&#x27;, condition: &#x27;Excellent&#x27;, deposit: 40, available: true, icon: &#x27;🔧&#x27; },
+  { id: 4, name: &#x27;Mountain Bike&#x27;, category: &#x27;Sports&#x27;, condition: &#x27;Good&#x27;, deposit: 80, available: false, icon: &#x27;🚲&#x27; },
+  { id: 5, name: &#x27;PlayStation 5&#x27;, category: &#x27;Electronics&#x27;, condition: &#x27;Excellent&#x27;, deposit: 150, available: true, icon: &#x27;🎮&#x27; },
+  { id: 6, name: &#x27;Camping Tent&#x27;, category: &#x27;Others&#x27;, condition: &#x27;Good&#x27;, deposit: 50, available: true, icon: &#x27;🏕️&#x27; },
+  { id: 7, name: &#x27;DJI Mini Drone&#x27;, category: &#x27;Electronics&#x27;, condition: &#x27;Excellent&#x27;, deposit: 180, available: true, icon: &#x27;🚁&#x27; },
+  { id: 8, name: &#x27;Sony Bluetooth Speaker&#x27;, category: &#x27;Electronics&#x27;, condition: &#x27;Good&#x27;, deposit: 45, available: true, icon: &#x27;🔊&#x27; },
+  { id: 9, name: &#x27;Apple iPad Pro&#x27;, category: &#x27;Electronics&#x27;, condition: &#x27;Excellent&#x27;, deposit: 150, available: true, icon: &#x27;📱&#x27; },
+  { id: 10, name: &#x27;Bosch Power Drill&#x27;, category: &#x27;Tools&#x27;, condition: &#x27;Good&#x27;, deposit: 50, available: true, icon: &#x27;🛠️&#x27; },
+  { id: 11, name: &#x27;Pressure Washer&#x27;, category: &#x27;Tools&#x27;, condition: &#x27;Excellent&#x27;, deposit: 90, available: true, icon: &#x27;💦&#x27; },
+  { id: 12, name: &#x27;Ladder&#x27;, category: &#x27;Tools&#x27;, condition: &#x27;Good&#x27;, deposit: 40, available: false, icon: &#x27;🪜&#x27; },
+  { id: 13, name: &#x27;Sony A7 III Camera&#x27;, category: &#x27;Cameras&#x27;, condition: &#x27;Excellent&#x27;, deposit: 250, available: true, icon: &#x27;📸&#x27; },
+  { id: 14, name: &#x27;GoPro Hero Camera&#x27;, category: &#x27;Cameras&#x27;, condition: &#x27;Good&#x27;, deposit: 100, available: true, icon: &#x27;🎥&#x27; },
+  { id: 15, name: &#x27;Camera Tripod&#x27;, category: &#x27;Cameras&#x27;, condition: &#x27;Excellent&#x27;, deposit: 30, available: true, icon: &#x27;📷&#x27; },
+  { id: 16, name: &#x27;Tennis Racket Set&#x27;, category: &#x27;Sports&#x27;, condition: &#x27;Good&#x27;, deposit: 35, available: true, icon: &#x27;🎾&#x27; },
+  { id: 17, name: &#x27;Football Training Kit&#x27;, category: &#x27;Sports&#x27;, condition: &#x27;Excellent&#x27;, deposit: 25, available: true, icon: &#x27;⚽&#x27; },
+  { id: 18, name: &#x27;Electric Scooter&#x27;, category: &#x27;Sports&#x27;, condition: &#x27;Good&#x27;, deposit: 120, available: false, icon: &#x27;🛴&#x27; },
+  { id: 19, name: &#x27;Projector&#x27;, category: &#x27;Others&#x27;, condition: &#x27;Excellent&#x27;, deposit: 80, available: true, icon: &#x27;📽️&#x27; },
+  { id: 20, name: &#x27;Portable BBQ Grill&#x27;, category: &#x27;Others&#x27;, condition: &#x27;Good&#x27;, deposit: 45, available: true, icon: &#x27;🍖&#x27; }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Static demonstration catalogue of borrowable items.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/data/product-photos.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="productPhotos"></a>
+                    <span class="name">
+                        <span ><b>productPhotos</b></span>
+                        <a href="#productPhotos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Record&lt;string, string&gt;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  &#x27;anker 20000mah power bank&#x27;: &#x27;product-1-01.jpg&#x27;,
+  &#x27;sony digital camera&#x27;: &#x27;product-1-02.jpg&#x27;,
+  &#x27;sony digital camera updated&#x27;: &#x27;product-1-02.jpg&#x27;,
+  &#x27;canon dslr camera&#x27;: &#x27;product-1-03.jpg&#x27;,
+  &#x27;canon eos r50 mirrorless camera&#x27;: &#x27;product-1-04.jpg&#x27;,
+  &#x27;canon eos r50 vlogging kit&#x27;: &#x27;product-1-05.jpg&#x27;,
+  &#x27;dell xps 13 laptop&#x27;: &#x27;product-1-06.jpg&#x27;,
+  &#x27;epson home cinema projector&#x27;: &#x27;product-1-07.jpg&#x27;,
+  &#x27;sony wh-1000xm4 headphones&#x27;: &#x27;product-1-08.jpg&#x27;,
+  &#x27;casio fx-991ex scientific calculator&#x27;: &#x27;product-1-09.jpg&#x27;,
+  &#x27;ti-84 plus ce graphing calculator&#x27;: &#x27;product-1-10.jpg&#x27;,
+  &#x27;universal 100w usb-c laptop charger&#x27;: &#x27;product-1-11.jpg&#x27;,
+  &#x27;ipad 10th gen with apple pencil&#x27;: &#x27;product-1-12.jpg&#x27;,
+
+  &#x27;bosch 18v cordless combi drill&#x27;: &#x27;product-2-01.jpg&#x27;,
+  &#x27;bosch cordless lawn mower&#x27;: &#x27;product-2-02.jpg&#x27;,
+  &#x27;dewalt pendulum jigsaw&#x27;: &#x27;product-2-03.jpg&#x27;,
+  &#x27;makita random orbit sander&#x27;: &#x27;product-2-04.jpg&#x27;,
+  &#x27;ryobi 18v hedge trimmer&#x27;: &#x27;product-2-05.jpg&#x27;,
+  &#x27;stanley 150-piece household tool kit&#x27;: &#x27;product-2-06.jpg&#x27;,
+  &#x27;youngman 3-way combination ladder&#x27;: &#x27;product-2-07.jpg&#x27;,
+  &#x27;karcher k4 pressure washer&#x27;: &#x27;product-2-08.jpg&#x27;,
+  &#x27;hozelock 30m hose reel&#x27;: &#x27;product-2-09.jpg&#x27;,
+  &#x27;heavy duty 100l wheelbarrow&#x27;: &#x27;product-2-10.jpg&#x27;,
+  &#x27;vax platinum carpet washer&#x27;: &#x27;product-2-11.jpg&#x27;,
+  &#x27;campingaz portable gas stove&#x27;: &#x27;product-2-12.jpg&#x27;,
+
+  &#x27;ninja dual zone air fryer&#x27;: &#x27;product-3-01.jpg&#x27;,
+  &#x27;instant pot duo 7-in-1&#x27;: &#x27;product-3-02.jpg&#x27;,
+  &#x27;le creuset cast iron fondue set&#x27;: &#x27;product-3-03.jpg&#x27;,
+  &#x27;babyzen yoyo2 travel pushchair&#x27;: &#x27;product-3-04.jpg&#x27;,
+  &#x27;lindam sure shut stair gate&#x27;: &#x27;product-3-05.jpg&#x27;,
+  &#x27;3x3m pop-up gazebo&#x27;: &#x27;product-3-06.jpg&#x27;,
+  &#x27;6ft folding trestle table&#x27;: &#x27;product-3-07.jpg&#x27;,
+  &#x27;adjustable dumbbell set 2x24kg&#x27;: &#x27;product-3-08.jpg&#x27;,
+  &#x27;carrera subway hybrid bike&#x27;: &#x27;product-3-09.jpg&#x27;,
+  &#x27;coleman ridgeline 4-person tent&#x27;: &#x27;product-3-10.jpg&#x27;,
+  &#x27;vango ultralite sleeping bag&#x27;: &#x27;product-3-11.jpg&#x27;,
+  &#x27;yoga starter kit (mat, blocks, strap)&#x27;: &#x27;product-3-12.jpg&#x27;,
+
+  &#x27;casio 61-key keyboard&#x27;: &#x27;product-4-01.jpg&#x27;,
+  &#x27;focusrite scarlett 2i2 interface&#x27;: &#x27;product-4-02.jpg&#x27;,
+  &#x27;jbl partybox 110 speaker&#x27;: &#x27;product-4-03.jpg&#x27;,
+  &#x27;kala soprano ukulele&#x27;: &#x27;product-4-04.jpg&#x27;,
+  &#x27;yamaha fg800 acoustic guitar&#x27;: &#x27;product-4-05.jpg&#x27;,
+  &#x27;shure sm58 vocal microphone&#x27;: &#x27;product-4-06.jpg&#x27;,
+  &#x27;led party light set&#x27;: &#x27;product-4-07.jpg&#x27;,
+  &#x27;meta quest 3 vr headset&#x27;: &#x27;product-4-08.jpg&#x27;,
+  &#x27;nintendo switch oled bundle&#x27;: &#x27;product-4-09.jpg&#x27;,
+  &#x27;catan board game + expansion&#x27;: &#x27;product-4-10.jpg&#x27;,
+  &#x27;codenames party game&#x27;: &#x27;product-4-11.jpg&#x27;,
+  &#x27;manfrotto befree travel tripod&#x27;: &#x27;product-4-12.jpg&#x27;,
+
+  &#x27;sigma 30mm f/1.4 portrait lens&#x27;: &#x27;product-5-01.jpg&#x27;,
+  &#x27;database system concepts 7th ed.&#x27;: &#x27;product-5-02.jpg&#x27;,
+  &#x27;engineering mathematics (stroud) 8th ed.&#x27;: &#x27;product-5-03.jpg&#x27;,
+  &#x27;introduction to algorithms (clrs) 4th ed.&#x27;: &#x27;product-5-04.jpg&#x27;,
+  &#x27;lonely planet japan travel guide&#x27;: &#x27;product-5-05.jpg&#x27;,
+  &#x27;principles of marketing 18th ed.&#x27;: &#x27;product-5-06.jpg&#x27;,
+  &#x27;project hail mary&#x27;: &#x27;product-5-07.jpg&#x27;,
+  &#x27;the complete sherlock holmes&#x27;: &#x27;product-5-08.jpg&#x27;,
+  &#x27;temporary delete test item&#x27;: &#x27;product-5-09.jpg&#x27;,
+  &#x27;temporary test item updated&#x27;: &#x27;product-5-09.jpg&#x27;,
+  &#x27;borrowloop collection test camera&#x27;: &#x27;product-5-11.jpg&#x27;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Maps normalised product names to bundled image filenames.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routes"></a>
+                    <span class="name">
+                        <span ><b>routes</b></span>
+                        <a href="#routes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.dev/api/router/Routes" target="_blank" >Routes</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    path: &#x27;&#x27;,
+    component: Home,
+    title: &#x27;Home | BorrowLoop&#x27;
+  },
+  {
+    path: &#x27;items&#x27;,
+    component: Items,
+    title: &#x27;Browse Items | BorrowLoop&#x27;
+  },
+  {
+    path: &#x27;items/:id&#x27;,
+    component: ItemDetails,
+    title: &#x27;Item Details | BorrowLoop&#x27;
+  },
+  {
+    path: &#x27;list-item&#x27;,
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./pages/list-item/list-item&#x27;).then(module &#x3D;&gt; module.ListItem)&quot;,
+    title: &#x27;Start Lending | BorrowLoop&#x27;
+  },
+  {
+    path: &#x27;my-requests&#x27;,
+    component: MyRequests,
+    title: &#x27;My Requests | BorrowLoop&#x27;
+  },
+  {
+    path: &#x27;incoming-requests&#x27;,
+    component: MyRequests,
+    data: { requestRole: &#x27;lender&#x27; },
+    title: &#x27;Incoming Requests | BorrowLoop&#x27;
+  },
+  {
+    path: &#x27;login&#x27;,
+    component: Login,
+    title: &#x27;Login | BorrowLoop&#x27;
+  },
+  {
+    path: &#x27;register&#x27;,
+    component: Register,
+    title: &#x27;Sign Up | BorrowLoop&#x27;
+  },
+  {
+    path: &#x27;**&#x27;,
+    redirectTo: &#x27;&#x27;
+  }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Defines frontend routes, page titles and the lender request view.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-variables';
+            var COMPODOC_CURRENT_PAGE_URL = 'variables.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

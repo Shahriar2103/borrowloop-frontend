@@ -1,0 +1,1972 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>BorrowLoop Frontend</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">BorrowLoop Frontend</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  Register</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/register/register.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Validates account details and submits registration.</p>
+
+    </p>
+
+
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-register</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./register.css</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./register.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./register.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#accountCreated" >accountCreated</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#confirmPassword" >confirmPassword</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#email" >email</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#fullName" >fullName</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#password" >password</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#showConfirmPassword" >showConfirmPassword</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#showPassword" >showPassword</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#successMessage" >successMessage</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#goToLogin" >goToLogin</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#register" >register</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#toggleConfirmPassword" >toggleConfirmPassword</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#togglePassword" >togglePassword</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goToLogin"></a>
+                    <span class="name">
+                        <span ><b>goToLogin</b></span>
+                        <a href="#goToLogin"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>goToLogin()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="143"
+                                    class="link-to-prism">src/app/pages/register/register.ts:143</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Navigates to the login page.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="register"></a>
+                    <span class="name">
+                        <span ><b>register</b></span>
+                        <a href="#register"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>register()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="56"
+                                    class="link-to-prism">src/app/pages/register/register.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Validates the registration form, creates the account and navigates according to session status.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleConfirmPassword"></a>
+                    <span class="name">
+                        <span ><b>toggleConfirmPassword</b></span>
+                        <a href="#toggleConfirmPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleConfirmPassword()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="51"
+                                    class="link-to-prism">src/app/pages/register/register.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Toggles visibility of the password confirmation field.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="togglePassword"></a>
+                    <span class="name">
+                        <span ><b>togglePassword</b></span>
+                        <a href="#togglePassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>togglePassword()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="46"
+                                    class="link-to-prism">src/app/pages/register/register.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Toggles visibility of the password field.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="accountCreated"></a>
+                    <span class="name">
+                        <span ><b>accountCreated</b></span>
+                        <a href="#accountCreated"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/pages/register/register.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates successful registration and prevents repeated submission.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Auth)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/pages/register/register.ts:18</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Authentication service used to manage the current session.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmPassword"></a>
+                    <span class="name">
+                        <span ><b>confirmPassword</b></span>
+                        <a href="#confirmPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/pages/register/register.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Repeated password used to verify the registration password.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="email"></a>
+                    <span class="name">
+                        <span ><b>email</b></span>
+                        <a href="#email"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/pages/register/register.ts:25</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Email address used for authentication or account creation.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/pages/register/register.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error feedback displayed to the user.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fullName"></a>
+                    <span class="name">
+                        <span ><b>fullName</b></span>
+                        <a href="#fullName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/pages/register/register.ts:23</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Full name entered when creating an account.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/pages/register/register.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates whether a request to the backend is in progress.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="password"></a>
+                    <span class="name">
+                        <span ><b>password</b></span>
+                        <a href="#password"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/pages/register/register.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Password entered by the user for authentication.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/pages/register/register.ts:20</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Angular router used to navigate between pages.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showConfirmPassword"></a>
+                    <span class="name">
+                        <span ><b>showConfirmPassword</b></span>
+                        <a href="#showConfirmPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/pages/register/register.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Controls visibility of the repeated password field.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showPassword"></a>
+                    <span class="name">
+                        <span ><b>showPassword</b></span>
+                        <a href="#showPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/pages/register/register.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Controls whether the password field is visible.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="successMessage"></a>
+                    <span class="name">
+                        <span ><b>successMessage</b></span>
+                        <a href="#successMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/pages/register/register.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Success feedback displayed to the user.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { Router, RouterLink } from &#x27;@angular/router&#x27;;
+import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+
+import { Auth } from &#x27;../../services/auth&#x27;;
+
+/** Validates account details and submits registration. */
+@Component({
+  selector: &#x27;app-register&#x27;,
+  standalone: true,
+  imports: [FormsModule, RouterLink],
+  templateUrl: &#x27;./register.html&#x27;,
+  styleUrl: &#x27;./register.css&#x27;
+})
+export class Register {
+  /** Authentication service used to manage the current session. */
+  private readonly authService &#x3D; inject(Auth);
+  /** Angular router used to navigate between pages. */
+  private readonly router &#x3D; inject(Router);
+
+  /** Full name entered when creating an account. */
+  fullName: string &#x3D; &#x27;&#x27;;
+  /** Email address used for authentication or account creation. */
+  email: string &#x3D; &#x27;&#x27;;
+  /** Password entered by the user for authentication. */
+  password: string &#x3D; &#x27;&#x27;;
+  /** Repeated password used to verify the registration password. */
+  confirmPassword: string &#x3D; &#x27;&#x27;;
+
+  /** Controls whether the password field is visible. */
+  showPassword: boolean &#x3D; false;
+  /** Controls visibility of the repeated password field. */
+  showConfirmPassword: boolean &#x3D; false;
+  /** Indicates whether a request to the backend is in progress. */
+  isLoading: boolean &#x3D; false;
+  /** Indicates successful registration and prevents repeated submission. */
+  accountCreated: boolean &#x3D; false;
+
+  /** Error feedback displayed to the user. */
+  errorMessage: string &#x3D; &#x27;&#x27;;
+  /** Success feedback displayed to the user. */
+  successMessage: string &#x3D; &#x27;&#x27;;
+
+  /** Toggles visibility of the password field. */
+  togglePassword(): void {
+    this.showPassword &#x3D; !this.showPassword;
+  }
+
+  /** Toggles visibility of the password confirmation field. */
+  toggleConfirmPassword(): void {
+    this.showConfirmPassword &#x3D; !this.showConfirmPassword;
+  }
+
+  /** Validates the registration form, creates the account and navigates according to session status. */
+  register(): void {
+    if (this.isLoading || this.accountCreated) {
+      return;
+    }
+
+    this.errorMessage &#x3D; &#x27;&#x27;;
+    this.successMessage &#x3D; &#x27;&#x27;;
+
+    const name &#x3D; this.fullName.trim();
+    const email &#x3D; this.email.trim().toLowerCase();
+
+    if (!name || !email || !this.password || !this.confirmPassword) {
+      this.errorMessage &#x3D; &#x27;Please complete all fields.&#x27;;
+      return;
+    }
+
+    if (name.length &lt; 2 || name.length &gt; 80) {
+      this.errorMessage &#x3D; &#x27;Your name must contain 2 to 80 characters.&#x27;;
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      this.errorMessage &#x3D; &#x27;Please enter a valid email address.&#x27;;
+      return;
+    }
+
+    if (
+      this.password.length &lt; 8 ||
+      !/[A-Za-z]/.test(this.password) ||
+      !/\d/.test(this.password)
+    ) {
+      this.errorMessage &#x3D;
+        &#x27;Use at least 8 characters, including a letter and a number.&#x27;;
+      return;
+    }
+
+    if (this.password !&#x3D;&#x3D; this.confirmPassword) {
+      this.errorMessage &#x3D; &#x27;Passwords do not match.&#x27;;
+      return;
+    }
+
+    this.isLoading &#x3D; true;
+
+    this.authService.register({
+      name,
+      email,
+      password: this.password
+    }).subscribe({
+      next: (response) &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+
+        if (!response.success || !response.data?.user) {
+          this.errorMessage &#x3D;
+            &#x27;Unexpected response. Try signing in before registering again.&#x27;;
+          return;
+        }
+
+        this.accountCreated &#x3D; true;
+        this.password &#x3D; &#x27;&#x27;;
+        this.confirmPassword &#x3D; &#x27;&#x27;;
+
+        if (this.authService.isLoggedIn()) {
+          this.router.navigate([&#x27;/items&#x27;]);
+        } else {
+          this.router.navigate([&#x27;/login&#x27;]);
+        }
+      },
+
+      error: (error: HttpErrorResponse) &#x3D;&gt; {
+        this.isLoading &#x3D; false;
+
+        if (error.status &#x3D;&#x3D;&#x3D; 409) {
+          this.errorMessage &#x3D;
+            &#x27;An account with this email already exists. Please sign in.&#x27;;
+        } else if (error.status &#x3D;&#x3D;&#x3D; 0) {
+          this.errorMessage &#x3D;
+            &#x27;Unable to confirm registration. Check your connection and try signing in before registering again.&#x27;;
+        } else {
+          this.errorMessage &#x3D;
+            error.error?.error?.message ||
+            &#x27;Unable to create your account. Please try again.&#x27;;
+        }
+      }
+    });
+  }
+
+  /** Navigates to the login page. */
+  goToLogin(): void {
+    this.router.navigate([&#x27;/login&#x27;]);
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;register-page&quot;&gt;
+
+  &lt;div class&#x3D;&quot;register-container&quot;&gt;
+
+    &lt;section class&#x3D;&quot;register-brand&quot;&gt;
+
+      &lt;a routerLink&#x3D;&quot;/&quot; class&#x3D;&quot;brand-link&quot;&gt;
+
+        &lt;span class&#x3D;&quot;brand-icon&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+          &lt;svg
+            width&#x3D;&quot;34&quot;
+            height&#x3D;&quot;24&quot;
+            viewBox&#x3D;&quot;0 0 34 24&quot;
+            fill&#x3D;&quot;none&quot;
+            stroke&#x3D;&quot;currentColor&quot;
+            stroke-width&#x3D;&quot;1.4&quot;
+          &gt;
+            &lt;circle cx&#x3D;&quot;12&quot; cy&#x3D;&quot;12&quot; r&#x3D;&quot;9&quot; /&gt;
+            &lt;circle cx&#x3D;&quot;22&quot; cy&#x3D;&quot;12&quot; r&#x3D;&quot;9&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+
+        BorrowLoop
+
+      &lt;/a&gt;
+
+      &lt;div class&#x3D;&quot;brand-message&quot;&gt;
+
+        &lt;span class&#x3D;&quot;eyebrow&quot;&gt;
+          JOIN THE COMMUNITY
+        &lt;/span&gt;
+
+        &lt;h1&gt;
+          Share more.&lt;br&gt;
+          Own less.&lt;br&gt;
+          &lt;em&gt;Live better.&lt;/em&gt;
+        &lt;/h1&gt;
+
+        &lt;p&gt;
+          Discover a more thoughtful way to borrow,
+          share and experience everyday life.
+        &lt;/p&gt;
+
+      &lt;/div&gt;
+
+    &lt;/section&gt;
+
+    &lt;section class&#x3D;&quot;register-panel&quot;&gt;
+
+      &lt;div class&#x3D;&quot;form-container&quot;&gt;
+
+        &lt;a routerLink&#x3D;&quot;/&quot; class&#x3D;&quot;back-link&quot;&gt;
+          ← Back to home
+        &lt;/a&gt;
+
+        &lt;div class&#x3D;&quot;form-heading&quot;&gt;
+
+          &lt;span class&#x3D;&quot;form-eyebrow&quot;&gt;
+            BECOME A MEMBER
+          &lt;/span&gt;
+
+          &lt;h2&gt;Make more possible.&lt;/h2&gt;
+
+          &lt;p&gt;
+            Create your BorrowLoop account and become
+            part of our sharing community.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+        &lt;form (ngSubmit)&#x3D;&quot;register()&quot; #registerForm&#x3D;&quot;ngForm&quot;&gt;
+
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+
+            &lt;label for&#x3D;&quot;fullName&quot;&gt;Full name&lt;/label&gt;
+
+            &lt;input
+              id&#x3D;&quot;fullName&quot;
+              name&#x3D;&quot;fullName&quot;
+              type&#x3D;&quot;text&quot;
+              placeholder&#x3D;&quot;Enter your full name&quot;
+              autocomplete&#x3D;&quot;name&quot;
+              [(ngModel)]&#x3D;&quot;fullName&quot;
+              [disabled]&#x3D;&quot;isLoading || accountCreated&quot;
+              required
+              minlength&#x3D;&quot;2&quot;
+              maxlength&#x3D;&quot;80&quot;
+            /&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+
+            &lt;label for&#x3D;&quot;email&quot;&gt;Email address&lt;/label&gt;
+
+            &lt;input
+              id&#x3D;&quot;email&quot;
+              name&#x3D;&quot;email&quot;
+              type&#x3D;&quot;email&quot;
+              placeholder&#x3D;&quot;you@example.com&quot;
+              autocomplete&#x3D;&quot;email&quot;
+              [(ngModel)]&#x3D;&quot;email&quot;
+              [disabled]&#x3D;&quot;isLoading || accountCreated&quot;
+              required
+              email
+            /&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+
+            &lt;label for&#x3D;&quot;password&quot;&gt;Password&lt;/label&gt;
+
+            &lt;div class&#x3D;&quot;password-wrapper&quot;&gt;
+
+              &lt;input
+                id&#x3D;&quot;password&quot;
+                name&#x3D;&quot;password&quot;
+                [type]&#x3D;&quot;showPassword ? &#x27;text&#x27; : &#x27;password&#x27;&quot;
+                placeholder&#x3D;&quot;Create a password&quot;
+                autocomplete&#x3D;&quot;new-password&quot;
+                [(ngModel)]&#x3D;&quot;password&quot;
+                [disabled]&#x3D;&quot;isLoading || accountCreated&quot;
+                aria-describedby&#x3D;&quot;passwordHint&quot;
+                required
+                minlength&#x3D;&quot;8&quot;
+              /&gt;
+
+              &lt;button
+                type&#x3D;&quot;button&quot;
+                class&#x3D;&quot;password-toggle&quot;
+                (click)&#x3D;&quot;togglePassword()&quot;
+                [attr.aria-label]&#x3D;&quot;showPassword
+                  ? &#x27;Hide password&#x27;
+                  : &#x27;Show password&#x27;&quot;
+                [attr.aria-pressed]&#x3D;&quot;showPassword&quot;
+              &gt;
+                {{ showPassword ? &#x27;Hide&#x27; : &#x27;Show&#x27; }}
+              &lt;/button&gt;
+
+            &lt;/div&gt;
+
+            &lt;p id&#x3D;&quot;passwordHint&quot; class&#x3D;&quot;field-hint&quot;&gt;
+              Use at least 8 characters, including a letter
+              and a number.
+            &lt;/p&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;form-group&quot;&gt;
+
+            &lt;label for&#x3D;&quot;confirmPassword&quot;&gt;
+              Confirm password
+            &lt;/label&gt;
+
+            &lt;div class&#x3D;&quot;password-wrapper&quot;&gt;
+
+              &lt;input
+                id&#x3D;&quot;confirmPassword&quot;
+                name&#x3D;&quot;confirmPassword&quot;
+                [type]&#x3D;&quot;showConfirmPassword ? &#x27;text&#x27; : &#x27;password&#x27;&quot;
+                placeholder&#x3D;&quot;Confirm your password&quot;
+                autocomplete&#x3D;&quot;new-password&quot;
+                [(ngModel)]&#x3D;&quot;confirmPassword&quot;
+                [disabled]&#x3D;&quot;isLoading || accountCreated&quot;
+                required
+              /&gt;
+
+              &lt;button
+                type&#x3D;&quot;button&quot;
+                class&#x3D;&quot;password-toggle&quot;
+                (click)&#x3D;&quot;toggleConfirmPassword()&quot;
+                [attr.aria-label]&#x3D;&quot;showConfirmPassword
+                  ? &#x27;Hide confirmed password&#x27;
+                  : &#x27;Show confirmed password&#x27;&quot;
+                [attr.aria-pressed]&#x3D;&quot;showConfirmPassword&quot;
+              &gt;
+                {{ showConfirmPassword ? &#x27;Hide&#x27; : &#x27;Show&#x27; }}
+              &lt;/button&gt;
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+
+          @if (errorMessage) {
+            &lt;div class&#x3D;&quot;error-message&quot; role&#x3D;&quot;alert&quot;&gt;
+              {{ errorMessage }}
+            &lt;/div&gt;
+          }
+
+          @if (successMessage) {
+            &lt;div class&#x3D;&quot;success-message&quot; role&#x3D;&quot;status&quot;&gt;
+              {{ successMessage }}
+            &lt;/div&gt;
+          }
+
+          &lt;button
+            type&#x3D;&quot;submit&quot;
+            class&#x3D;&quot;register-button&quot;
+            [disabled]&#x3D;&quot;isLoading || accountCreated&quot;
+          &gt;
+            @if (isLoading) {
+
+              Creating account...
+
+            } @else if (accountCreated) {
+
+              Account created
+
+            } @else {
+
+              Create account
+              &lt;span aria-hidden&#x3D;&quot;true&quot;&gt;↗&lt;/span&gt;
+
+            }
+          &lt;/button&gt;
+
+        &lt;/form&gt;
+
+        &lt;div class&#x3D;&quot;login-section&quot;&gt;
+
+          &lt;p&gt;
+            Already a member?
+
+            &lt;a routerLink&#x3D;&quot;/login&quot;&gt;
+              Sign in
+            &lt;/a&gt;
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;form-footer&quot;&gt;
+          &lt;span&gt;Own less. Experience more.&lt;/span&gt;
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+    &lt;/section&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./register.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-charcoal);
+}
+
+.register-page {
+  min-height: 100vh;
+}
+
+.register-container {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  min-height: 100vh;
+}
+
+/* Photographic branding panel */
+
+.register-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 850px;
+  padding: 48px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(245, 242, 237, 0.4),
+      transparent 70%
+    ),
+    url(&#x27;/borrowloop-hero.png&#x27;);
+
+  background-size: cover;
+  background-position: 78% center;
+  background-repeat: no-repeat;
+}
+
+/* BorrowLoop branding */
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 14px;
+
+  color: var(--color-charcoal);
+  font-family: var(--font-heading);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-charcoal);
+}
+
+/* Brand message */
+
+.brand-message {
+  max-width: 500px;
+  margin-top: 80px;
+}
+
+.eyebrow,
+.form-eyebrow {
+  display: inline-block;
+  color: var(--color-bronze);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  line-height: 1.8;
+}
+
+.brand-message h1 {
+  margin: 24px 0;
+  color: var(--color-charcoal);
+  font-family: var(--font-heading);
+  font-size: clamp(44px, 4.5vw, 72px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+}
+
+.brand-message h1 em {
+  color: #70563d;
+  font-weight: 400;
+}
+
+.brand-message p {
+  max-width: 310px;
+  margin: 0;
+  color: #51483e;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* Registration panel */
+
+.register-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 48px;
+  background: var(--color-background);
+}
+
+.form-container {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Home navigation */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 36px;
+  color: var(--color-bronze);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.back-link:hover {
+  color: var(--color-charcoal);
+}
+
+/* Form heading */
+
+.form-heading {
+  margin-bottom: 30px;
+}
+
+.form-heading h2 {
+  margin: 18px 0;
+
+  color: var(--color-charcoal);
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 4.5vw, 62px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.08;
+}
+
+.form-heading p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Form fields */
+
+.form-group {
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--color-charcoal);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  min-height: 54px;
+  padding: 15px 18px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-surface);
+
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  font-size: 14px;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.form-group input::placeholder {
+  color: var(--color-muted);
+}
+
+.form-group input:focus {
+  border-color: var(--color-bronze);
+  background: var(--color-white);
+}
+
+.form-group input:disabled {
+  opacity: 0.65;
+}
+
+.field-hint {
+  margin: 9px 0 0;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Password visibility */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 76px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+
+  transform: translateY(-50%);
+
+  padding: 8px;
+  border: 0;
+  background: transparent;
+
+  color: var(--color-bronze);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--color-charcoal);
+}
+
+/* Form feedback */
+
+.error-message,
+.success-message {
+  margin-bottom: 24px;
+  padding: 15px 18px;
+  border: 1px solid;
+  border-radius: 2px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.error-message {
+  border-color: #e5ceca;
+  background: #f4e8e5;
+  color: var(--color-error);
+}
+
+.success-message {
+  border-color: #d6e0d4;
+  background: #edf2e9;
+  color: var(--color-success);
+}
+
+/* Create account button */
+
+.register-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  width: 100%;
+  min-height: 56px;
+  padding: 16px 24px;
+  margin-top: 28px;
+
+  border: 1px solid var(--color-charcoal);
+  border-radius: 2px;
+  background: var(--color-charcoal);
+
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.register-button:hover:not(:disabled) {
+  background: var(--color-bronze);
+  border-color: var(--color-bronze);
+}
+
+.register-button:disabled {
+  background: #ded7cd;
+  border-color: #ded7cd;
+  color: #69645d;
+  cursor: not-allowed;
+}
+
+.register-button span {
+  font-size: 18px;
+}
+
+/* Existing account */
+
+.login-section {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.login-section p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.login-section a {
+  margin-left: 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--color-champagne);
+
+  color: var(--color-bronze);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.login-section a:hover {
+  color: var(--color-charcoal);
+}
+
+/* Footer */
+
+.form-footer {
+  margin-top: 35px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+
+  text-align: center;
+}
+
+.form-footer span {
+  color: var(--color-muted);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 18px;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .register-brand {
+    padding: 32px;
+  }
+
+  .register-panel {
+    padding: 48px 32px;
+  }
+
+  .brand-message {
+    margin-top: 60px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .register-container {
+    grid-template-columns: 1fr;
+  }
+
+  .register-brand {
+    min-height: 400px;
+    padding: 28px 24px;
+    background-position: center;
+  }
+
+  .brand-link {
+    font-size: 30px;
+  }
+
+  .brand-message {
+    width: 55%;
+    margin-top: 36px;
+  }
+
+  .brand-message h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    letter-spacing: -0.8px;
+  }
+
+  .brand-message p {
+    display: none;
+  }
+
+  .brand-message .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .register-panel {
+    padding: 42px 24px 60px;
+  }
+
+  .form-container {
+    max-width: 480px;
+  }
+
+  .back-link {
+    margin-bottom: 28px;
+  }
+
+  .form-heading h2 {
+    font-size: 46px;
+  }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 400px) {
+  .register-panel {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .form-heading h2 {
+    font-size: 40px;
+  }
+
+  .register-brand {
+    min-height: 350px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="register-page">  <div class="register-container">    <section class="register-brand">      <a routerLink="/" class="brand-link">        <span class="brand-icon" aria-hidden="true">          <svg            width="34"            height="24"            viewBox="0 0 34 24"            fill="none"            stroke="currentColor"            stroke-width="1.4"          >            <circle cx="12" cy="12" r="9" />            <circle cx="22" cy="12" r="9" />          </svg>        </span>        BorrowLoop      </a>      <div class="brand-message">        <span class="eyebrow">          JOIN THE COMMUNITY        </span>        <h1>          Share more.<br>          Own less.<br>          <em>Live better.</em>        </h1>        <p>          Discover a more thoughtful way to borrow,          share and experience everyday life.        </p>      </div>    </section>    <section class="register-panel">      <div class="form-container">        <a routerLink="/" class="back-link">          ← Back to home        </a>        <div class="form-heading">          <span class="form-eyebrow">            BECOME A MEMBER          </span>          <h2>Make more possible.</h2>          <p>            Create your BorrowLoop account and become            part of our sharing community.          </p>        </div>        <form (ngSubmit)="register()" #registerForm="ngForm">          <div class="form-group">            <label for="fullName">Full name</label>            <input              id="fullName"              name="fullName"              type="text"              placeholder="Enter your full name"              autocomplete="name"              [(ngModel)]="fullName"              [disabled]="isLoading || accountCreated"              required              minlength="2"              maxlength="80"            />          </div>          <div class="form-group">            <label for="email">Email address</label>            <input              id="email"              name="email"              type="email"              placeholder="you@example.com"              autocomplete="email"              [(ngModel)]="email"              [disabled]="isLoading || accountCreated"              required              email            />          </div>          <div class="form-group">            <label for="password">Password</label>            <div class="password-wrapper">              <input                id="password"                name="password"                [type]="showPassword ? \'text\' : \'password\'"                placeholder="Create a password"                autocomplete="new-password"                [(ngModel)]="password"                [disabled]="isLoading || accountCreated"                aria-describedby="passwordHint"                required                minlength="8"              />              <button                type="button"                class="password-toggle"                (click)="togglePassword()"                [attr.aria-label]="showPassword                  ? \'Hide password\'                  : \'Show password\'"                [attr.aria-pressed]="showPassword"              >                {{ showPassword ? \'Hide\' : \'Show\' }}              </button>            </div>            <p id="passwordHint" class="field-hint">              Use at least 8 characters, including a letter              and a number.            </p>          </div>          <div class="form-group">            <label for="confirmPassword">              Confirm password            </label>            <div class="password-wrapper">              <input                id="confirmPassword"                name="confirmPassword"                [type]="showConfirmPassword ? \'text\' : \'password\'"                placeholder="Confirm your password"                autocomplete="new-password"                [(ngModel)]="confirmPassword"                [disabled]="isLoading || accountCreated"                required              />              <button                type="button"                class="password-toggle"                (click)="toggleConfirmPassword()"                [attr.aria-label]="showConfirmPassword                  ? \'Hide confirmed password\'                  : \'Show confirmed password\'"                [attr.aria-pressed]="showConfirmPassword"              >                {{ showConfirmPassword ? \'Hide\' : \'Show\' }}              </button>            </div>          </div>          @if (errorMessage) {            <div class="error-message" role="alert">              {{ errorMessage }}            </div>          }          @if (successMessage) {            <div class="success-message" role="status">              {{ successMessage }}            </div>          }          <button            type="submit"            class="register-button"            [disabled]="isLoading || accountCreated"          >            @if (isLoading) {              Creating account...            } @else if (accountCreated) {              Account created            } @else {              Create account              <span aria-hidden="true">↗</span>            }          </button>        </form>        <div class="login-section">          <p>            Already a member?            <a routerLink="/login">              Sign in            </a>          </p>        </div>        <div class="form-footer">          <span>Own less. Experience more.</span>        </div>      </div>    </section>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Home', 'selector': 'app-home'},{'name': 'ItemDetails', 'selector': 'app-item-details'},{'name': 'Items', 'selector': 'app-items'},{'name': 'ListItem', 'selector': 'app-list-item'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyRequests', 'selector': 'app-my-requests'},{'name': 'Register', 'selector': 'app-register'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'Register'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'Register.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

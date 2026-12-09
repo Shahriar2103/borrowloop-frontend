@@ -1,0 +1,2380 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>BorrowLoop Frontend</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">BorrowLoop Frontend</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  MyRequests</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/pages/my-requests/my-requests.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Displays outgoing borrow requests and incoming requests for the user’s listings.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Example</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-my-requests</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/common/TitleCasePipe" target="_blank" >TitleCasePipe</a></code>
+</div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">styles</td>
+                <td class="col-md-9"><code>
+    .requests {
+      width: min(900px, calc(100% - 2rem));
+      margin: 3rem auto;
+    }
+
+    .back-link {
+      color: var(--color-bronze, #80664b);
+    }
+
+    h1 {
+      font: 500 clamp(2.5rem, 6vw, 4.5rem) var(--font-heading, Georgia);
+      margin: 1.25rem 0;
+    }
+
+    h2 {
+      font: 500 1.75rem var(--font-heading, Georgia);
+      margin: .25rem 0;
+    }
+
+    article {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    .reference {
+      color: var(--color-muted, #69645d);
+      font-size: .875rem;
+    }
+
+    .actions, .pagination, .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .pagination {
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .status, button {
+      padding: .5rem .75rem;
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    button {
+      color: var(--color-charcoal, #242424);
+      background: var(--color-surface, #fcfaf7);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button.primary {
+      color: var(--color-white, #fff);
+      background: var(--color-charcoal, #242424);
+      border-color: var(--color-charcoal, #242424);
+    }
+
+    button:not(:disabled):hover {
+      color: var(--color-charcoal, #242424);
+      background: var(--color-sand, #d8cbb9);
+      border-color: var(--color-bronze, #80664b);
+    }
+
+    button.primary:not(:disabled):hover {
+      color: var(--color-white, #fff);
+      background: #70563e;
+      border-color: #70563e;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--color-bronze, #80664b);
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      button {
+        transition: background-color 150ms ease, border-color 150ms ease,
+          color 150ms ease;
+      }
+    }
+
+    [role&#x3D;&quot;alert&quot;] {
+      color: var(--color-error, #a34343);
+    }
+
+    dialog {
+      box-sizing: border-box;
+      width: min(30rem, calc(100% - 2rem));
+      padding: clamp(1.25rem, 5vw, 2rem);
+      color: var(--color-charcoal, #242424);
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+      box-shadow: 0 1rem 3rem rgb(36 36 36 / 18%);
+    }
+
+    dialog::backdrop {
+      background: rgb(36 36 36 / 48%);
+    }
+
+    dialog h2 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+    }
+
+    .dialog-item {
+      margin-bottom: .25rem;
+    }
+
+    .dialog-item + .reference {
+      margin-top: 0;
+    }
+
+    .dialog-actions {
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+  </code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">template</td>
+                <td class="col-md-9"><pre class="line-numbers"><code class="language-html">&lt;main class&#x3D;&quot;requests&quot;&gt;
+  &lt;a class&#x3D;&quot;back-link&quot; routerLink&#x3D;&quot;/items&quot;&gt;← Browse items&lt;/a&gt;
+  &lt;h1&gt;{{ isIncoming ? &#x27;Incoming Requests&#x27; : &#x27;My Requests&#x27; }}&lt;/h1&gt;
+
+  @if (errorMessage) {
+    &lt;p role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/p&gt;
+  }
+
+  @if (notice) {
+    &lt;p role&#x3D;&quot;status&quot;&gt;{{ notice }}&lt;/p&gt;
+  }
+
+  @if (loading) {
+    &lt;p role&#x3D;&quot;status&quot;&gt;Loading requests…&lt;/p&gt;
+  } @else if (loadFailed) {
+    &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;load(page)&quot;&gt;Try again&lt;/button&gt;
+  } @else if (requests.length &#x3D;&#x3D;&#x3D; 0) {
+    &lt;p&gt;
+      {{ isIncoming
+        ? &#x27;You haven’t received any requests for your listings yet.&#x27;
+        : &#x27;You haven’t made any borrow requests yet.&#x27; }}
+    &lt;/p&gt;
+  } @else {
+    @for (request of requests; track request.request_id) {
+      &lt;article&gt;
+        &lt;div&gt;
+          &lt;p class&#x3D;&quot;reference&quot;&gt;{{ request.request_id }}&lt;/p&gt;
+          &lt;h2&gt;{{ request.item_snapshot?.name || request.item_id }}&lt;/h2&gt;
+          &lt;p&gt;
+            {{ request.start_date | date:&#x27;d MMM yyyy&#x27; }} –
+            {{ request.return_date | date:&#x27;d MMM yyyy&#x27; }}
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;actions&quot;&gt;
+          &lt;span class&#x3D;&quot;status&quot;&gt;{{ request.status | titlecase }}&lt;/span&gt;
+
+          @if (isIncoming &amp;&amp; request.status &#x3D;&#x3D;&#x3D; &#x27;pending&#x27;) {
+            &lt;button
+              class&#x3D;&quot;primary&quot;
+              type&#x3D;&quot;button&quot;
+              [disabled]&#x3D;&quot;updatingId !&#x3D;&#x3D; null&quot;
+              (click)&#x3D;&quot;openConfirmation(request, &#x27;accepted&#x27;, requestDialog)&quot;
+            &gt;
+              Accept
+            &lt;/button&gt;
+            &lt;button
+              type&#x3D;&quot;button&quot;
+              [disabled]&#x3D;&quot;updatingId !&#x3D;&#x3D; null&quot;
+              (click)&#x3D;&quot;openConfirmation(request, &#x27;rejected&#x27;, requestDialog)&quot;
+            &gt;
+              Reject
+            &lt;/button&gt;
+          }
+
+          @if (!isIncoming &amp;&amp; canCancel(request)) {
+            &lt;button
+              type&#x3D;&quot;button&quot;
+              [disabled]&#x3D;&quot;updatingId !&#x3D;&#x3D; null&quot;
+              (click)&#x3D;&quot;openConfirmation(request, &#x27;cancelled&#x27;, requestDialog)&quot;
+            &gt;
+              Cancel request
+            &lt;/button&gt;
+          }
+
+          @if (updatingId &#x3D;&#x3D;&#x3D; request.request_id) {
+            &lt;span role&#x3D;&quot;status&quot;&gt;Updating…&lt;/span&gt;
+          }
+        &lt;/div&gt;
+      &lt;/article&gt;
+    }
+
+    @if (totalPages &gt; 1) {
+      &lt;nav class&#x3D;&quot;pagination&quot; aria-label&#x3D;&quot;Request pages&quot;&gt;
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          [disabled]&#x3D;&quot;page &lt;&#x3D; 1 || updatingId !&#x3D;&#x3D; null&quot;
+          (click)&#x3D;&quot;load(page - 1)&quot;
+        &gt;
+          Previous
+        &lt;/button&gt;
+        &lt;span&gt;Page {{ page }} of {{ totalPages }}&lt;/span&gt;
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          [disabled]&#x3D;&quot;page &gt;&#x3D; totalPages || updatingId !&#x3D;&#x3D; null&quot;
+          (click)&#x3D;&quot;load(page + 1)&quot;
+        &gt;
+          Next
+        &lt;/button&gt;
+      &lt;/nav&gt;
+    }
+  }
+
+  &lt;dialog
+    #requestDialog
+    aria-labelledby&#x3D;&quot;request-dialog-title&quot;
+    aria-describedby&#x3D;&quot;request-dialog-description&quot;
+    (close)&#x3D;&quot;confirmation &#x3D; null&quot;
+  &gt;
+    &lt;h2 id&#x3D;&quot;request-dialog-title&quot;&gt;{{ confirmation?.title }}&lt;/h2&gt;
+
+    &lt;div id&#x3D;&quot;request-dialog-description&quot;&gt;
+      &lt;p class&#x3D;&quot;dialog-item&quot;&gt;{{ confirmation?.itemName }}&lt;/p&gt;
+      &lt;p class&#x3D;&quot;reference&quot;&gt;{{ confirmation?.requestId }}&lt;/p&gt;
+      &lt;p&gt;{{ confirmation?.message }}&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;dialog-actions&quot;&gt;
+      &lt;button type&#x3D;&quot;button&quot; autofocus (click)&#x3D;&quot;requestDialog.close()&quot;&gt;
+        Go back
+      &lt;/button&gt;
+      &lt;button
+        class&#x3D;&quot;primary&quot;
+        type&#x3D;&quot;button&quot;
+        (click)&#x3D;&quot;confirmAction(requestDialog)&quot;
+      &gt;
+        Confirm
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/dialog&gt;
+&lt;/main&gt;
+</code></pre></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterLink" target="_blank" >RouterLink</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/TitleCasePipe" target="_blank" >TitleCasePipe</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#auth" >auth</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#confirmation" >confirmation</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#isIncoming" >isIncoming</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loadFailed" >loadFailed</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#notice" >notice</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#page" >page</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#requests" >requests</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#route" >route</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#totalPages" >totalPages</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#updatingId" >updatingId</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#webService" >webService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#canCancel" >canCancel</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#confirmAction" >confirmAction</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#load" >load</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#openConfirmation" >openConfirmation</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#showError" >showError</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="canCancel"></a>
+                    <span class="name">
+                        <span ><b>canCancel</b></span>
+                        <a href="#canCancel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>canCancel(request: <a href="../interfaces/BorrowRequestRecord.html" target="_self">BorrowRequestRecord</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="367"
+                                    class="link-to-prism">src/app/pages/my-requests/my-requests.ts:367</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks whether a pending or accepted request can still be cancelled.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>request</td>
+                                            <td>
+                                                            <code><a href="../interfaces/BorrowRequestRecord.html" target="_self" >BorrowRequestRecord</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmAction"></a>
+                    <span class="name">
+                        <span ><b>confirmAction</b></span>
+                        <a href="#confirmAction"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>confirmAction(dialog: HTMLDialogElement)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="412"
+                                    class="link-to-prism">src/app/pages/my-requests/my-requests.ts:412</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Submits the confirmed action and refreshes the current page on success.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dialog</td>
+                                            <td>
+                                                        <code>HTMLDialogElement</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="load"></a>
+                    <span class="name">
+                        <span ><b>load</b></span>
+                        <a href="#load"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>load(page: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, notice: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="335"
+                                    class="link-to-prism">src/app/pages/my-requests/my-requests.ts:335</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Loads one page of requests for the borrower or lender view.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>page</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                            <td>
+                                                    <p>The one-based page number to load.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>notice</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>&#x27;&#x27;</code>
+                                            </td>
+
+                                            <td>
+                                                    <p>Optional feedback to display after a request update.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="326"
+                                    class="link-to-prism">src/app/pages/my-requests/my-requests.ts:326</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Loads the first page when the component opens.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openConfirmation"></a>
+                    <span class="name">
+                        <span ><b>openConfirmation</b></span>
+                        <a href="#openConfirmation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openConfirmation(request: <a href="../interfaces/BorrowRequestRecord.html" target="_self">BorrowRequestRecord</a>, action: <a href="../miscellaneous/typealiases.html#RequestAction" target="_self">RequestAction</a>, dialog: HTMLDialogElement)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="373"
+                                    class="link-to-prism">src/app/pages/my-requests/my-requests.ts:373</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Opens the confirmation dialog when the action is allowed for this view.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>request</td>
+                                            <td>
+                                                            <code><a href="../interfaces/BorrowRequestRecord.html" target="_self" >BorrowRequestRecord</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>action</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#RequestAction" target="_self" >RequestAction</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>dialog</td>
+                                            <td>
+                                                        <code>HTMLDialogElement</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showError"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>showError</b></span>
+                        <a href="#showError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>showError(error: unknown, fallback: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="445"
+                                    class="link-to-prism">src/app/pages/my-requests/my-requests.ts:445</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Redirects unauthenticated users to login and displays other API errors.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>error</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>fallback</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="auth"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>auth</b></span>
+                        <a href="#auth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Auth)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="295" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:295</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Authentication service used to check or clear the session.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmation"></a>
+                    <span class="name">
+                        <span ><b>confirmation</b></span>
+                        <a href="#confirmation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/RequestConfirmation.html" target="_self" >RequestConfirmation | null</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="319" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:319</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Pending confirmation details, or null when no dialog is active.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="321" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:321</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Error feedback displayed to the user.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isIncoming"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>isIncoming</b></span>
+                        <a href="#isIncoming"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.route.snapshot.data[&#x27;requestRole&#x27;] &#x3D;&#x3D;&#x3D; &#x27;lender&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="304" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:304</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Whether the active route displays lender requests.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadFailed"></a>
+                    <span class="name">
+                        <span ><b>loadFailed</b></span>
+                        <a href="#loadFailed"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="315" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:315</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Tracks whether the last attempt to fetch requests failed.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="313" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:313</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates whether the request list is being fetched.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notice"></a>
+                    <span class="name">
+                        <span ><b>notice</b></span>
+                        <a href="#notice"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="323" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:323</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Status feedback shown after a successful request update.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="page"></a>
+                    <span class="name">
+                        <span ><b>page</b></span>
+                        <a href="#page"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="309" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:309</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Current one-based page number.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="requests"></a>
+                    <span class="name">
+                        <span ><b>requests</b></span>
+                        <a href="#requests"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/BorrowRequestRecord.html" target="_self" >BorrowRequestRecord[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="307" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:307</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Borrowing requests returned for the current page and role.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="route"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>route</b></span>
+                        <a href="#route"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ActivatedRoute)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="299" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:299</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Active route providing page parameters and configuration.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="297" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:297</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Angular router used to navigate between pages.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="totalPages"></a>
+                    <span class="name">
+                        <span ><b>totalPages</b></span>
+                        <a href="#totalPages"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="311" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:311</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Number of available pages, with a minimum of one.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updatingId"></a>
+                    <span class="name">
+                        <span ><b>updatingId</b></span>
+                        <a href="#updatingId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="317" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:317</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifier of the request being updated, or null when idle.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="webService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>webService</b></span>
+                        <a href="#webService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(WebService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="301" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:301</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>HTTP service used to access the BorrowLoop backend.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { DatePipe, TitleCasePipe } from &#x27;@angular/common&#x27;;
+import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+import { Component, OnInit, inject } from &#x27;@angular/core&#x27;;
+import { ActivatedRoute, Router, RouterLink } from &#x27;@angular/router&#x27;;
+import { finalize } from &#x27;rxjs&#x27;;
+
+import { Auth } from &#x27;../../services/auth&#x27;;
+import {
+  BorrowRequestRecord,
+  WebService
+} from &#x27;../../web-services/web-service&#x27;;
+
+/** Supported decisions that change a borrowing request status. */
+type RequestAction &#x3D; &#x27;accepted&#x27; | &#x27;rejected&#x27; | &#x27;cancelled&#x27;;
+
+/** Stores the request and decision shown in the confirmation dialog. */
+interface RequestConfirmation {
+  /** Identifier of the borrowing request being confirmed. */
+  requestId: string;
+  /** Display name of the selected or newly created listing. */
+  itemName: string;
+  /** Decision selected for the borrowing request. */
+  action: RequestAction;
+  /** Heading displayed in the request confirmation dialog. */
+  title: string;
+  /** Explanation of the consequences of the selected request action. */
+  message: string;
+}
+
+/** Displays outgoing borrow requests and incoming requests for the user’s listings. */
+@Component({
+  selector: &#x27;app-my-requests&#x27;,
+  standalone: true,
+  imports: [RouterLink, DatePipe, TitleCasePipe],
+  template: &#x60;
+    &lt;main class&#x3D;&quot;requests&quot;&gt;
+      &lt;a class&#x3D;&quot;back-link&quot; routerLink&#x3D;&quot;/items&quot;&gt;← Browse items&lt;/a&gt;
+      &lt;h1&gt;{{ isIncoming ? &#x27;Incoming Requests&#x27; : &#x27;My Requests&#x27; }}&lt;/h1&gt;
+
+      @if (errorMessage) {
+        &lt;p role&#x3D;&quot;alert&quot;&gt;{{ errorMessage }}&lt;/p&gt;
+      }
+
+      @if (notice) {
+        &lt;p role&#x3D;&quot;status&quot;&gt;{{ notice }}&lt;/p&gt;
+      }
+
+      @if (loading) {
+        &lt;p role&#x3D;&quot;status&quot;&gt;Loading requests…&lt;/p&gt;
+      } @else if (loadFailed) {
+        &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;load(page)&quot;&gt;Try again&lt;/button&gt;
+      } @else if (requests.length &#x3D;&#x3D;&#x3D; 0) {
+        &lt;p&gt;
+          {{ isIncoming
+            ? &#x27;You haven’t received any requests for your listings yet.&#x27;
+            : &#x27;You haven’t made any borrow requests yet.&#x27; }}
+        &lt;/p&gt;
+      } @else {
+        @for (request of requests; track request.request_id) {
+          &lt;article&gt;
+            &lt;div&gt;
+              &lt;p class&#x3D;&quot;reference&quot;&gt;{{ request.request_id }}&lt;/p&gt;
+              &lt;h2&gt;{{ request.item_snapshot?.name || request.item_id }}&lt;/h2&gt;
+              &lt;p&gt;
+                {{ request.start_date | date:&#x27;d MMM yyyy&#x27; }} –
+                {{ request.return_date | date:&#x27;d MMM yyyy&#x27; }}
+              &lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;actions&quot;&gt;
+              &lt;span class&#x3D;&quot;status&quot;&gt;{{ request.status | titlecase }}&lt;/span&gt;
+
+              @if (isIncoming &amp;&amp; request.status &#x3D;&#x3D;&#x3D; &#x27;pending&#x27;) {
+                &lt;button
+                  class&#x3D;&quot;primary&quot;
+                  type&#x3D;&quot;button&quot;
+                  [disabled]&#x3D;&quot;updatingId !&#x3D;&#x3D; null&quot;
+                  (click)&#x3D;&quot;openConfirmation(request, &#x27;accepted&#x27;, requestDialog)&quot;
+                &gt;
+                  Accept
+                &lt;/button&gt;
+                &lt;button
+                  type&#x3D;&quot;button&quot;
+                  [disabled]&#x3D;&quot;updatingId !&#x3D;&#x3D; null&quot;
+                  (click)&#x3D;&quot;openConfirmation(request, &#x27;rejected&#x27;, requestDialog)&quot;
+                &gt;
+                  Reject
+                &lt;/button&gt;
+              }
+
+              @if (!isIncoming &amp;&amp; canCancel(request)) {
+                &lt;button
+                  type&#x3D;&quot;button&quot;
+                  [disabled]&#x3D;&quot;updatingId !&#x3D;&#x3D; null&quot;
+                  (click)&#x3D;&quot;openConfirmation(request, &#x27;cancelled&#x27;, requestDialog)&quot;
+                &gt;
+                  Cancel request
+                &lt;/button&gt;
+              }
+
+              @if (updatingId &#x3D;&#x3D;&#x3D; request.request_id) {
+                &lt;span role&#x3D;&quot;status&quot;&gt;Updating…&lt;/span&gt;
+              }
+            &lt;/div&gt;
+          &lt;/article&gt;
+        }
+
+        @if (totalPages &gt; 1) {
+          &lt;nav class&#x3D;&quot;pagination&quot; aria-label&#x3D;&quot;Request pages&quot;&gt;
+            &lt;button
+              type&#x3D;&quot;button&quot;
+              [disabled]&#x3D;&quot;page &lt;&#x3D; 1 || updatingId !&#x3D;&#x3D; null&quot;
+              (click)&#x3D;&quot;load(page - 1)&quot;
+            &gt;
+              Previous
+            &lt;/button&gt;
+            &lt;span&gt;Page {{ page }} of {{ totalPages }}&lt;/span&gt;
+            &lt;button
+              type&#x3D;&quot;button&quot;
+              [disabled]&#x3D;&quot;page &gt;&#x3D; totalPages || updatingId !&#x3D;&#x3D; null&quot;
+              (click)&#x3D;&quot;load(page + 1)&quot;
+            &gt;
+              Next
+            &lt;/button&gt;
+          &lt;/nav&gt;
+        }
+      }
+
+      &lt;dialog
+        #requestDialog
+        aria-labelledby&#x3D;&quot;request-dialog-title&quot;
+        aria-describedby&#x3D;&quot;request-dialog-description&quot;
+        (close)&#x3D;&quot;confirmation &#x3D; null&quot;
+      &gt;
+        &lt;h2 id&#x3D;&quot;request-dialog-title&quot;&gt;{{ confirmation?.title }}&lt;/h2&gt;
+
+        &lt;div id&#x3D;&quot;request-dialog-description&quot;&gt;
+          &lt;p class&#x3D;&quot;dialog-item&quot;&gt;{{ confirmation?.itemName }}&lt;/p&gt;
+          &lt;p class&#x3D;&quot;reference&quot;&gt;{{ confirmation?.requestId }}&lt;/p&gt;
+          &lt;p&gt;{{ confirmation?.message }}&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;dialog-actions&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; autofocus (click)&#x3D;&quot;requestDialog.close()&quot;&gt;
+            Go back
+          &lt;/button&gt;
+          &lt;button
+            class&#x3D;&quot;primary&quot;
+            type&#x3D;&quot;button&quot;
+            (click)&#x3D;&quot;confirmAction(requestDialog)&quot;
+          &gt;
+            Confirm
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/dialog&gt;
+    &lt;/main&gt;
+  &#x60;,
+  styles: &#x60;
+    .requests {
+      width: min(900px, calc(100% - 2rem));
+      margin: 3rem auto;
+    }
+
+    .back-link {
+      color: var(--color-bronze, #80664b);
+    }
+
+    h1 {
+      font: 500 clamp(2.5rem, 6vw, 4.5rem) var(--font-heading, Georgia);
+      margin: 1.25rem 0;
+    }
+
+    h2 {
+      font: 500 1.75rem var(--font-heading, Georgia);
+      margin: .25rem 0;
+    }
+
+    article {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    .reference {
+      color: var(--color-muted, #69645d);
+      font-size: .875rem;
+    }
+
+    .actions, .pagination, .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .pagination {
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .status, button {
+      padding: .5rem .75rem;
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    button {
+      color: var(--color-charcoal, #242424);
+      background: var(--color-surface, #fcfaf7);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button.primary {
+      color: var(--color-white, #fff);
+      background: var(--color-charcoal, #242424);
+      border-color: var(--color-charcoal, #242424);
+    }
+
+    button:not(:disabled):hover {
+      color: var(--color-charcoal, #242424);
+      background: var(--color-sand, #d8cbb9);
+      border-color: var(--color-bronze, #80664b);
+    }
+
+    button.primary:not(:disabled):hover {
+      color: var(--color-white, #fff);
+      background: #70563e;
+      border-color: #70563e;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--color-bronze, #80664b);
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      button {
+        transition: background-color 150ms ease, border-color 150ms ease,
+          color 150ms ease;
+      }
+    }
+
+    [role&#x3D;&quot;alert&quot;] {
+      color: var(--color-error, #a34343);
+    }
+
+    dialog {
+      box-sizing: border-box;
+      width: min(30rem, calc(100% - 2rem));
+      padding: clamp(1.25rem, 5vw, 2rem);
+      color: var(--color-charcoal, #242424);
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+      box-shadow: 0 1rem 3rem rgb(36 36 36 / 18%);
+    }
+
+    dialog::backdrop {
+      background: rgb(36 36 36 / 48%);
+    }
+
+    dialog h2 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+    }
+
+    .dialog-item {
+      margin-bottom: .25rem;
+    }
+
+    .dialog-item + .reference {
+      margin-top: 0;
+    }
+
+    .dialog-actions {
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+  &#x60;
+})
+export class MyRequests implements OnInit {
+  /** Authentication service used to check or clear the session. */
+  private readonly auth &#x3D; inject(Auth);
+  /** Angular router used to navigate between pages. */
+  private readonly router &#x3D; inject(Router);
+  /** Active route providing page parameters and configuration. */
+  private readonly route &#x3D; inject(ActivatedRoute);
+  /** HTTP service used to access the BorrowLoop backend. */
+  private readonly webService &#x3D; inject(WebService);
+
+  /** Whether the active route displays lender requests. */
+  readonly isIncoming &#x3D; this.route.snapshot.data[&#x27;requestRole&#x27;] &#x3D;&#x3D;&#x3D; &#x27;lender&#x27;;
+
+  /** Borrowing requests returned for the current page and role. */
+  requests: BorrowRequestRecord[] &#x3D; [];
+  /** Current one-based page number. */
+  page &#x3D; 1;
+  /** Number of available pages, with a minimum of one. */
+  totalPages &#x3D; 1;
+  /** Indicates whether the request list is being fetched. */
+  loading &#x3D; false;
+  /** Tracks whether the last attempt to fetch requests failed. */
+  loadFailed &#x3D; false;
+  /** Identifier of the request being updated, or null when idle. */
+  updatingId: string | null &#x3D; null;
+  /** Pending confirmation details, or null when no dialog is active. */
+  confirmation: RequestConfirmation | null &#x3D; null;
+  /** Error feedback displayed to the user. */
+  errorMessage &#x3D; &#x27;&#x27;;
+  /** Status feedback shown after a successful request update. */
+  notice &#x3D; &#x27;&#x27;;
+
+  /** Loads the first page when the component opens. */
+  ngOnInit(): void {
+    this.load(1);
+  }
+
+  /**
+   * Loads one page of requests for the borrower or lender view.
+   * @param page The one-based page number to load.
+   * @param notice Optional feedback to display after a request update.
+   */
+  load(page: number, notice &#x3D; &#x27;&#x27;): void {
+    if (!this.auth.isLoggedIn()) {
+      void this.router.navigate([&#x27;/login&#x27;]);
+      return;
+    }
+
+    this.page &#x3D; page;
+    this.loading &#x3D; true;
+    this.loadFailed &#x3D; false;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+    this.notice &#x3D; notice;
+
+    this.webService.getBorrowRequests(
+      page,
+      this.isIncoming ? &#x27;lender&#x27; : &#x27;borrower&#x27;
+    ).pipe(
+      finalize(() &#x3D;&gt; {
+        this.loading &#x3D; false;
+      })
+    ).subscribe({
+      next: response &#x3D;&gt; {
+        this.requests &#x3D; response.data;
+        this.totalPages &#x3D; Math.max(1, response.meta.pages);
+      },
+      error: (error: unknown) &#x3D;&gt; {
+        this.loadFailed &#x3D; true;
+        this.showError(error, &#x27;Unable to load requests. Please try again.&#x27;);
+      }
+    });
+  }
+
+  /** Checks whether a pending or accepted request can still be cancelled. */
+  canCancel(request: BorrowRequestRecord): boolean {
+    return !request.transaction_id &amp;&amp;
+      (request.status &#x3D;&#x3D;&#x3D; &#x27;pending&#x27; || request.status &#x3D;&#x3D;&#x3D; &#x27;accepted&#x27;);
+  }
+
+  /** Opens the confirmation dialog when the action is allowed for this view. */
+  openConfirmation(
+    request: BorrowRequestRecord,
+    action: RequestAction,
+    dialog: HTMLDialogElement
+  ): void {
+    const allowed &#x3D; this.isIncoming
+      ? action !&#x3D;&#x3D; &#x27;cancelled&#x27; &amp;&amp; request.status &#x3D;&#x3D;&#x3D; &#x27;pending&#x27;
+      : action &#x3D;&#x3D;&#x3D; &#x27;cancelled&#x27; &amp;&amp; this.canCancel(request);
+
+    if (!allowed || this.updatingId !&#x3D;&#x3D; null || dialog.open) {
+      return;
+    }
+
+    const titles: Record&lt;RequestAction, string&gt; &#x3D; {
+      accepted: &#x27;Accept request?&#x27;,
+      rejected: &#x27;Reject request?&#x27;,
+      cancelled: &#x27;Cancel request?&#x27;
+    };
+
+    const messages: Record&lt;RequestAction, string&gt; &#x3D; {
+      accepted: &#x27;Accepting this request may also decline overlapping pending bookings.&#x27;,
+      rejected: &#x27;The borrower will see this request marked as Rejected.&#x27;,
+      cancelled: request.status &#x3D;&#x3D;&#x3D; &#x27;accepted&#x27;
+        ? &#x27;Cancelling an accepted request may affect your trust score.&#x27;
+        : &#x27;The request will be marked as Cancelled.&#x27;
+    };
+
+    this.confirmation &#x3D; {
+      requestId: request.request_id,
+      itemName: request.item_snapshot?.name || request.item_id,
+      action,
+      title: titles[action],
+      message: messages[action]
+    };
+
+    dialog.showModal();
+  }
+
+  /** Submits the confirmed action and refreshes the current page on success. */
+  confirmAction(dialog: HTMLDialogElement): void {
+    const confirmation &#x3D; this.confirmation;
+
+    if (!confirmation || this.updatingId !&#x3D;&#x3D; null) {
+      return;
+    }
+
+    const { requestId, action } &#x3D; confirmation;
+    dialog.close();
+
+    this.updatingId &#x3D; requestId;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+    this.notice &#x3D; &#x27;&#x27;;
+
+    const update$ &#x3D; action &#x3D;&#x3D;&#x3D; &#x27;cancelled&#x27;
+      ? this.webService.cancelBorrowRequest(requestId)
+      : this.webService.decideBorrowRequest(requestId, action);
+
+    update$.pipe(
+      finalize(() &#x3D;&gt; {
+        this.updatingId &#x3D; null;
+      })
+    ).subscribe({
+      next: () &#x3D;&gt; {
+        this.load(this.page, &#x60;Request ${requestId} ${action}.&#x60;);
+      },
+      error: (error: unknown) &#x3D;&gt; {
+        this.showError(error, &#x27;Unable to update this request. Please try again.&#x27;);
+      }
+    });
+  }
+
+  /** Redirects unauthenticated users to login and displays other API errors. */
+  private showError(error: unknown, fallback: string): void {
+    if (
+      !this.auth.isLoggedIn() ||
+      (error instanceof HttpErrorResponse &amp;&amp; error.status &#x3D;&#x3D;&#x3D; 401)
+    ) {
+      this.auth.logout();
+      void this.router.navigate([&#x27;/login&#x27;]);
+      return;
+    }
+
+    const message &#x3D; error instanceof HttpErrorResponse
+      ? error.error?.message
+      : undefined;
+
+    this.errorMessage &#x3D; typeof message &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? message : fallback;
+  }
+}</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="styleData">
+            <pre class="line-numbers"><code class="language-scss">
+    .requests {
+      width: min(900px, calc(100% - 2rem));
+      margin: 3rem auto;
+    }
+
+    .back-link {
+      color: var(--color-bronze, #80664b);
+    }
+
+    h1 {
+      font: 500 clamp(2.5rem, 6vw, 4.5rem) var(--font-heading, Georgia);
+      margin: 1.25rem 0;
+    }
+
+    h2 {
+      font: 500 1.75rem var(--font-heading, Georgia);
+      margin: .25rem 0;
+    }
+
+    article {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    .reference {
+      color: var(--color-muted, #69645d);
+      font-size: .875rem;
+    }
+
+    .actions, .pagination, .dialog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .pagination {
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .status, button {
+      padding: .5rem .75rem;
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+    }
+
+    button {
+      color: var(--color-charcoal, #242424);
+      background: var(--color-surface, #fcfaf7);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button.primary {
+      color: var(--color-white, #fff);
+      background: var(--color-charcoal, #242424);
+      border-color: var(--color-charcoal, #242424);
+    }
+
+    button:not(:disabled):hover {
+      color: var(--color-charcoal, #242424);
+      background: var(--color-sand, #d8cbb9);
+      border-color: var(--color-bronze, #80664b);
+    }
+
+    button.primary:not(:disabled):hover {
+      color: var(--color-white, #fff);
+      background: #70563e;
+      border-color: #70563e;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--color-bronze, #80664b);
+      outline-offset: 3px;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      button {
+        transition: background-color 150ms ease, border-color 150ms ease,
+          color 150ms ease;
+      }
+    }
+
+    [role&#x3D;&quot;alert&quot;] {
+      color: var(--color-error, #a34343);
+    }
+
+    dialog {
+      box-sizing: border-box;
+      width: min(30rem, calc(100% - 2rem));
+      padding: clamp(1.25rem, 5vw, 2rem);
+      color: var(--color-charcoal, #242424);
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+      border-radius: var(--radius-small, 4px);
+      box-shadow: 0 1rem 3rem rgb(36 36 36 / 18%);
+    }
+
+    dialog::backdrop {
+      background: rgb(36 36 36 / 48%);
+    }
+
+    dialog h2 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+    }
+
+    .dialog-item {
+      margin-bottom: .25rem;
+    }
+
+    .dialog-item + .reference {
+      margin-top: 0;
+    }
+
+    .dialog-actions {
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+  
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><main class="requests">  <a class="back-link" routerLink="/items">← Browse items</a>  <h1>{{ isIncoming ? \'Incoming Requests\' : \'My Requests\' }}</h1>  @if (errorMessage) {    <p role="alert">{{ errorMessage }}</p>  }  @if (notice) {    <p role="status">{{ notice }}</p>  }  @if (loading) {    <p role="status">Loading requests…</p>  } @else if (loadFailed) {    <button type="button" (click)="load(page)">Try again</button>  } @else if (requests.length === 0) {    <p>      {{ isIncoming        ? \'You haven’t received any requests for your listings yet.\'        : \'You haven’t made any borrow requests yet.\' }}    </p>  } @else {    @for (request of requests; track request.request_id) {      <article>        <div>          <p class="reference">{{ request.request_id }}</p>          <h2>{{ request.item_snapshot?.name || request.item_id }}</h2>          <p>            {{ request.start_date | date:\'d MMM yyyy\' }} –            {{ request.return_date | date:\'d MMM yyyy\' }}          </p>        </div>        <div class="actions">          <span class="status">{{ request.status | titlecase }}</span>          @if (isIncoming && request.status === \'pending\') {            <button              class="primary"              type="button"              [disabled]="updatingId !== null"              (click)="openConfirmation(request, \'accepted\', requestDialog)"            >              Accept            </button>            <button              type="button"              [disabled]="updatingId !== null"              (click)="openConfirmation(request, \'rejected\', requestDialog)"            >              Reject            </button>          }          @if (!isIncoming && canCancel(request)) {            <button              type="button"              [disabled]="updatingId !== null"              (click)="openConfirmation(request, \'cancelled\', requestDialog)"            >              Cancel request            </button>          }          @if (updatingId === request.request_id) {            <span role="status">Updating…</span>          }        </div>      </article>    }    @if (totalPages > 1) {      <nav class="pagination" aria-label="Request pages">        <button          type="button"          [disabled]="page <= 1 || updatingId !== null"          (click)="load(page - 1)"        >          Previous        </button>        <span>Page {{ page }} of {{ totalPages }}</span>        <button          type="button"          [disabled]="page >= totalPages || updatingId !== null"          (click)="load(page + 1)"        >          Next        </button>      </nav>    }  }  <dialog    #requestDialog    aria-labelledby="request-dialog-title"    aria-describedby="request-dialog-description"    (close)="confirmation = null"  >    <h2 id="request-dialog-title">{{ confirmation?.title }}</h2>    <div id="request-dialog-description">      <p class="dialog-item">{{ confirmation?.itemName }}</p>      <p class="reference">{{ confirmation?.requestId }}</p>      <p>{{ confirmation?.message }}</p>    </div>    <div class="dialog-actions">      <button type="button" autofocus (click)="requestDialog.close()">        Go back      </button>      <button        class="primary"        type="button"        (click)="confirmAction(requestDialog)"      >        Confirm      </button>    </div>  </dialog></main></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'Home', 'selector': 'app-home'},{'name': 'ItemDetails', 'selector': 'app-item-details'},{'name': 'Items', 'selector': 'app-items'},{'name': 'ListItem', 'selector': 'app-list-item'},{'name': 'Login', 'selector': 'app-login'},{'name': 'MyRequests', 'selector': 'app-my-requests'},{'name': 'Register', 'selector': 'app-register'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'MyRequests'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'MyRequests.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
