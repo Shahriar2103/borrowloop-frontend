@@ -44,3 +44,6 @@ Thumbs.db
 
 # Duplicate documentation files
 documentation/**/* 2.js
+
+# Duplicate Compodoc assets
+documentation/**/* [0-9]*.*
