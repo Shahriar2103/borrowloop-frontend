@@ -245,7 +245,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:23</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:24</a></div>
                                 </td>
                             </tr>
 
@@ -290,7 +290,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:21</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:22</a></div>
                                 </td>
                             </tr>
 
@@ -335,7 +335,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:27</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:28</a></div>
                                 </td>
                             </tr>
 
@@ -380,7 +380,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:19</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:20</a></div>
                                 </td>
                             </tr>
 
@@ -425,7 +425,7 @@
 
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:25</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/pages/my-requests/my-requests.ts:26</a></div>
                                 </td>
                             </tr>
 
@@ -442,7 +442,7 @@
 
 
     <div class="tab-pane fade  tab-source-code" id="source">
-        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { DatePipe, TitleCasePipe } from &#x27;@angular/common&#x27;;
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CurrencyPipe, DatePipe, TitleCasePipe } from &#x27;@angular/common&#x27;;
 import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
 import { Component, OnInit, inject } from &#x27;@angular/core&#x27;;
 import { ActivatedRoute, Router, RouterLink } from &#x27;@angular/router&#x27;;
@@ -451,6 +451,7 @@ import { finalize } from &#x27;rxjs&#x27;;
 import { Auth } from &#x27;../../services/auth&#x27;;
 import {
   BorrowRequestRecord,
+  LoanTransaction,
   WebService
 } from &#x27;../../web-services/web-service&#x27;;
 
@@ -475,7 +476,7 @@ interface RequestConfirmation {
 @Component({
   selector: &#x27;app-my-requests&#x27;,
   standalone: true,
-  imports: [RouterLink, DatePipe, TitleCasePipe],
+  imports: [RouterLink, CurrencyPipe, DatePipe, TitleCasePipe],
   template: &#x60;
     &lt;main class&#x3D;&quot;requests&quot;&gt;
       &lt;a class&#x3D;&quot;back-link&quot; routerLink&#x3D;&quot;/items&quot;&gt;← Browse items&lt;/a&gt;
@@ -542,6 +543,16 @@ interface RequestConfirmation {
                 &lt;/button&gt;
               }
 
+              @if (request.status &#x3D;&#x3D;&#x3D; &#x27;accepted&#x27; || request.transaction_id) {
+                &lt;button
+                  type&#x3D;&quot;button&quot;
+                  [disabled]&#x3D;&quot;updatingId !&#x3D;&#x3D; null || paymentBusy&quot;
+                  (click)&#x3D;&quot;openPayment(request, paymentDialog)&quot;
+                &gt;
+                  {{ request.transaction_id ? &#x27;View deposit&#x27; : &#x27;Collection &amp; deposit&#x27; }}
+                &lt;/button&gt;
+              }
+
               @if (updatingId &#x3D;&#x3D;&#x3D; request.request_id) {
                 &lt;span role&#x3D;&quot;status&quot;&gt;Updating…&lt;/span&gt;
               }
@@ -595,6 +606,73 @@ interface RequestConfirmation {
           &gt;
             Confirm
           &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/dialog&gt;
+      &lt;dialog #paymentDialog aria-labelledby&#x3D;&quot;payment-title&quot;&gt;
+        &lt;p class&#x3D;&quot;demo-label&quot;&gt;DEMONSTRATION · NO REAL MONEY&lt;/p&gt;
+        &lt;h2 id&#x3D;&quot;payment-title&quot;&gt;Security deposit&lt;/h2&gt;
+        &lt;p&gt;{{ paymentRequest?.item_snapshot?.name || paymentRequest?.item_id }}&lt;/p&gt;
+        @if (paymentError) {
+          &lt;p role&#x3D;&quot;alert&quot;&gt;{{ paymentError }}&lt;/p&gt;
+        }
+        @if (paymentBusy) {
+          &lt;p role&#x3D;&quot;status&quot;&gt;Updating transaction…&lt;/p&gt;
+        } @else if (transaction; as loan) {
+          &lt;p class&#x3D;&quot;reference&quot;&gt;{{ loan.transaction_id }}&lt;/p&gt;
+          &lt;dl class&#x3D;&quot;deposit-summary&quot;&gt;
+            &lt;dt&gt;Deposit&lt;/dt&gt;
+            &lt;dd&gt;{{ loan.payment.deposit.amount | currency:loan.payment.currency }}&lt;/dd&gt;
+            &lt;dt&gt;Status&lt;/dt&gt;
+            &lt;dd&gt;{{ loan.payment.deposit.status.replaceAll(&#x27;_&#x27;, &#x27; &#x27;) | titlecase }}&lt;/dd&gt;
+            &lt;dt&gt;Late fee&lt;/dt&gt;
+            &lt;dd&gt;{{ loan.payment.deposit.deductions.late_fee | currency:loan.payment.currency }}&lt;/dd&gt;
+            &lt;dt&gt;Damage fee&lt;/dt&gt;
+            &lt;dd&gt;{{ loan.payment.deposit.deductions.damage_fee | currency:loan.payment.currency }}&lt;/dd&gt;
+            &lt;dt&gt;Total deducted&lt;/dt&gt;
+            &lt;dd&gt;{{ loan.payment.deposit.deductions.total | currency:loan.payment.currency }}&lt;/dd&gt;
+            @if (loan.payment.deposit.refunded_amount !&#x3D;&#x3D; null) {
+              &lt;dt&gt;Refund&lt;/dt&gt;
+              &lt;dd&gt;{{ loan.payment.deposit.refunded_amount | currency:loan.payment.currency }}&lt;/dd&gt;
+            }
+          &lt;/dl&gt;
+          @for (event of loan.payment.deposit.events; track event.reference.id) {
+            &lt;p class&#x3D;&quot;reference&quot;&gt;{{ event.type | titlecase }} · {{ event.amount | currency:loan.payment.currency }} · {{ event.reference.id }}&lt;/p&gt;
+          }
+          @if (isIncoming &amp;&amp; loan.status &#x3D;&#x3D;&#x3D; &#x27;active&#x27;) {
+            &lt;label class&#x3D;&quot;payment-field&quot;&gt;
+              Return condition
+              &lt;select #condition&gt;
+                @for (grade of [&#x27;new&#x27;, &#x27;like_new&#x27;, &#x27;good&#x27;, &#x27;fair&#x27;, &#x27;poor&#x27;]; track grade) {
+                  &lt;option [value]&#x3D;&quot;grade&quot; [selected]&#x3D;&quot;grade &#x3D;&#x3D;&#x3D; loan.item_snapshot.condition_at_pickup&quot;&gt;{{ grade.replaceAll(&#x27;_&#x27;, &#x27; &#x27;) | titlecase }}&lt;/option&gt;
+                }
+              &lt;/select&gt;
+            &lt;/label&gt;
+            &lt;label class&#x3D;&quot;payment-field&quot;&gt;
+              Damage assessment
+              &lt;select #severity&gt;
+                &lt;option value&#x3D;&quot;&quot;&gt;Calculate from condition&lt;/option&gt;
+                &lt;option value&#x3D;&quot;none&quot;&gt;None&lt;/option&gt;
+                &lt;option value&#x3D;&quot;minor&quot;&gt;Minor&lt;/option&gt;
+                &lt;option value&#x3D;&quot;major&quot;&gt;Major&lt;/option&gt;
+              &lt;/select&gt;
+            &lt;/label&gt;
+            &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;primary&quot; (click)&#x3D;&quot;finishReturn(condition.value, severity.value)&quot;&gt;Confirm return &amp; calculate refund&lt;/button&gt;
+          }
+        } @else if (paymentRequest?.transaction_id) {
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;fetchTransaction(paymentRequest!.transaction_id!)&quot;&gt;Retry deposit lookup&lt;/button&gt;
+        } @else if (paymentRequest) {
+          &lt;p class&#x3D;&quot;deposit-amount&quot;&gt;
+            @if (paymentRequest.item_snapshot?.deposit; as deposit) {
+              {{ deposit.amount | currency:deposit.currency }}
+            } @else {
+              Deposit calculated by the backend
+            }
+          &lt;/p&gt;
+          &lt;p&gt;Stripe simulation. Confirm only when the item has actually been collected. The API will record the deposit hold and start the loan.&lt;/p&gt;
+          &lt;button class&#x3D;&quot;primary&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;confirmCollection()&quot;&gt;Confirm collection &amp; simulated hold&lt;/button&gt;
+        }
+        &lt;div class&#x3D;&quot;dialog-actions&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; [disabled]&#x3D;&quot;paymentBusy&quot; (click)&#x3D;&quot;paymentDialog.close()&quot;&gt;Close&lt;/button&gt;
         &lt;/div&gt;
       &lt;/dialog&gt;
     &lt;/main&gt;
@@ -728,6 +806,45 @@ interface RequestConfirmation {
       margin-top: 0;
     }
 
+    .demo-label {
+      color: var(--color-bronze, #80664b);
+      font-size: .75rem;
+      letter-spacing: .12em;
+    }
+
+    .deposit-summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .65rem 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--color-border, #dcd5cb);
+      border-bottom: 1px solid var(--color-border, #dcd5cb);
+    }
+
+    .deposit-summary dd {
+      margin: 0;
+      text-align: right;
+    }
+
+    .deposit-amount {
+      font-size: 2rem;
+      font-weight: 500;
+    }
+
+    .payment-field {
+      display: grid;
+      gap: .4rem;
+      margin-bottom: 1rem;
+    }
+
+    .payment-field select {
+      padding: .6rem;
+      font: inherit;
+      color: inherit;
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+    }
+
     .dialog-actions {
       justify-content: flex-end;
       margin-top: 1.5rem;
@@ -765,6 +882,15 @@ export class MyRequests implements OnInit {
   errorMessage &#x3D; &#x27;&#x27;;
   /** Status feedback shown after a successful request update. */
   notice &#x3D; &#x27;&#x27;;
+
+  /** Request selected in the simulated payment dialog. */
+  paymentRequest: BorrowRequestRecord | null &#x3D; null;
+  /** Latest transaction returned by the API. */
+  transaction: LoanTransaction | null &#x3D; null;
+  /** Prevents duplicate transactions and overlapping payment operations. */
+  paymentBusy &#x3D; false;
+  /** Payment operation error shown inside the dialog. */
+  paymentError &#x3D; &#x27;&#x27;;
 
   /** Loads the first page when the component opens. */
   ngOnInit(): void {
@@ -883,6 +1009,87 @@ export class MyRequests implements OnInit {
         this.showError(error, &#x27;Unable to update this request. Please try again.&#x27;);
       }
     });
+  }
+
+  /** Opens the payment dialog and retrieves an existing transaction when available. */
+  openPayment(request: BorrowRequestRecord, dialog: HTMLDialogElement): void {
+    if (this.paymentBusy || dialog.open) {
+      return;
+    }
+    this.paymentRequest &#x3D; request;
+    this.transaction &#x3D; null;
+    this.paymentError &#x3D; &#x27;&#x27;;
+    dialog.showModal();
+    if (request.transaction_id) {
+      this.fetchTransaction(request.transaction_id);
+    }
+  }
+
+  /** Retrieves existing deposit details without starting a new loan. */
+  fetchTransaction(transactionId: string): void {
+    if (this.paymentBusy) {
+      return;
+    }
+    this.paymentBusy &#x3D; true;
+    this.paymentError &#x3D; &#x27;&#x27;;
+    this.webService.getTransaction(transactionId).pipe(
+      finalize(() &#x3D;&gt; { this.paymentBusy &#x3D; false; })
+    ).subscribe({
+      next: response &#x3D;&gt; { this.transaction &#x3D; response.data; },
+      error: error &#x3D;&gt; this.showPaymentError(error)
+    });
+  }
+
+  /** Records actual collection and the backend’s simulated deposit hold. */
+  confirmCollection(): void {
+    const request &#x3D; this.paymentRequest;
+    if (this.paymentBusy || !request || request.status !&#x3D;&#x3D; &#x27;accepted&#x27; || request.transaction_id || this.transaction) {
+      return;
+    }
+    this.paymentBusy &#x3D; true;
+    this.paymentError &#x3D; &#x27;&#x27;;
+    this.webService.recordCollection(request.request_id).pipe(
+      finalize(() &#x3D;&gt; { this.paymentBusy &#x3D; false; })
+    ).subscribe({
+      next: response &#x3D;&gt; {
+        this.transaction &#x3D; response.data;
+        this.paymentRequest &#x3D; { ...request, transaction_id: response.data.transaction_id };
+        this.load(this.page, &#x27;Collection recorded. Simulated deposit status updated.&#x27;);
+      },
+      error: error &#x3D;&gt; {
+        this.showPaymentError(error);
+        this.paymentRequest &#x3D; null;
+        this.load(this.page);
+      }
+    });
+  }
+
+  /** Submits the lender’s return inspection and displays the backend-calculated refund. */
+  finishReturn(condition: string, severity: string): void {
+    const loan &#x3D; this.transaction;
+    if (!this.isIncoming || this.paymentBusy || !loan || loan.status !&#x3D;&#x3D; &#x27;active&#x27;) {
+      return;
+    }
+    this.paymentBusy &#x3D; true;
+    this.paymentError &#x3D; &#x27;&#x27;;
+    this.webService.recordReturn(loan.transaction_id, condition, severity).pipe(
+      finalize(() &#x3D;&gt; { this.paymentBusy &#x3D; false; })
+    ).subscribe({
+      next: response &#x3D;&gt; {
+        this.transaction &#x3D; response.data;
+        this.load(this.page, &#x27;Return recorded. Simulated deposit refund calculated.&#x27;);
+      },
+      error: error &#x3D;&gt; this.showPaymentError(error)
+    });
+  }
+
+  /** Displays backend payment feedback and redirects on an expired session. */
+  private showPaymentError(error: unknown): void {
+    this.showError(error, &#x27;Unable to update the transaction. Please check its status before retrying.&#x27;);
+    const detail &#x3D; error instanceof HttpErrorResponse
+      ? error.error?.error?.message || error.error?.message
+      : undefined;
+    this.paymentError &#x3D; typeof detail &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? detail : this.errorMessage;
   }
 
   /** Redirects unauthenticated users to login and displays other API errors. */

@@ -153,6 +153,12 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/ItemGroup.html" data-type="entity-link" >ItemGroup</a>
                             </li>
                             <li class="link">
+                                <a href="interfaces/LoanTransaction.html" data-type="entity-link" >LoanTransaction</a>
+                            </li>
+                            <li class="link">
+                                <a href="interfaces/LoanTransactionResponse.html" data-type="entity-link" >LoanTransactionResponse</a>
+                            </li>
+                            <li class="link">
                                 <a href="interfaces/LoginRequest.html" data-type="entity-link" >LoginRequest</a>
                             </li>
                             <li class="link">

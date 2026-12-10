@@ -129,24 +129,30 @@ npm start</code></pre></div></li>
 <tr><td>Browse Items</td><td><code>/items</code></td><td>Search by product name, category, or item ID. Filter by category and compare listings grouped under the same product.</td></tr>
 <tr><td>Item Details</td><td><code>/items/:id</code></td><td>View a listing’s condition, deposit, and availability. Signed-in members can request available items.</td></tr>
 <tr><td>Start Lending</td><td><code>/list-item</code></td><td>Publish a listing with its name, description, category, condition, and deposit.</td></tr>
-<tr><td>My Requests</td><td><code>/my-requests</code></td><td>See outgoing requests, track their status, and cancel eligible requests.</td></tr>
-<tr><td>Incoming Requests</td><td><code>/incoming-requests</code></td><td>See requests for items you own and accept or reject pending requests.</td></tr>
+<tr><td>My Requests</td><td><code>/my-requests</code></td><td>See outgoing requests, track their status, cancel eligible requests, confirm collection, and view deposit records.</td></tr>
+<tr><td>Incoming Requests</td><td><code>/incoming-requests</code></td><td>See requests for items you own and accept or reject pending requests, confirm collection and assess returns.</td></tr>
 <tr><td>Log In and Sign Up</td><td><code>/login</code> and <code>/register</code></td><td>Access an existing account or create a new one.</td></tr>
 </tbody>
 </table>
 <h2>Catalogue and availability</h2>
 <p>The catalogue loads active records from the Flask search endpoint. An active listing can be available or unavailable. Unavailable listings can still be viewed, and their detail pages disable borrowing. Paused and removed records are excluded by the public endpoint.</p>
 <p>The catalogue counts listings separately from product groups. Multiple listings for the same product can share one card while retaining their own item IDs, conditions, deposits, and availability. Counts reflect the connected dataset.</p>
-<h2>Test and build</h2>
+<h2>Simulated security deposits</h2>
+<p>After a borrowing request is accepted, the borrower or lender can confirm collection. The transaction API records a simulated GBP security deposit hold. The lender can record the return condition and damage assessment, and the backend calculates late fees, damage deductions and refunds. Both parties can view deposit status, amounts and transaction references. The payment interface is a demonstration and processes no real money.</p>
+<p>The end-to-end workflow was verified with request REQ-00636 and transaction TXN-00403: a £20 deposit was held and fully refunded after return with no deductions.</p>
+<h2>API documentation</h2>
+<p>Generate the Compodoc documentation with:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm run docs</code></pre></div><p>The latest verified coverage is 100% across 34 entities. To browse the documentation locally:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm run docs -- --serve --port 8081</code></pre></div><h2>Test and build</h2>
 <p>Run the Jasmine/Karma test suite with Chrome installed:</p>
-<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm test -- --watch=false --browsers=ChromeHeadless</code></pre></div><p>The latest verified run passed <strong>14 tests</strong>, including catalogue search, availability labels, borrower cancellation, and lender decisions. The catalogue and request workflow tests use mock responses or services.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm test -- --watch=false --browsers=ChromeHeadless</code></pre></div><p>The latest verified run passed <strong>16 tests</strong>, including catalogue search, availability labels, borrower cancellation, lender decisions, simulated deposit collection and return refund display. The catalogue and request workflow tests use mock responses or services.</p>
 <p>To build for production:</p>
 <b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm run build</code></pre></div><p>Angular writes the production output to <code>dist/borrowloop-frontend</code>.</p>
 <h2>Project structure</h2>
 <ul>
 <li><code>src/app/pages/</code> contains the page components and their tests.</li>
 <li><code>src/app/services/auth.ts</code> handles sign-in, registration, and session state.</li>
-<li><code>src/app/web-services/web-service.ts</code> handles catalogue, listing, and borrowing API calls.</li>
+<li><code>src/app/web-services/web-service.ts</code> handles catalogue, listing, borrowing and transaction API calls.</li>
 <li><code>src/app/app.routes.ts</code> defines the Angular routes.</li>
 <li><code>public/</code> contains static assets, including representative catalogue images.</li>
 </ul>
