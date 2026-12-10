@@ -60,6 +60,7 @@ export interface BorrowRequestRecord {
   /** Stored item details associated with the request. */
   item_snapshot?: {
     name?: string;
+    deposit?: { amount: number; currency: string };
   };
 }
 
@@ -83,6 +84,35 @@ interface BorrowRequestUpdateResponse {
   data: BorrowRequestRecord;
   /** Optional feedback message returned after the request update. */
   message?: string;
+}
+
+/** Transaction and simulated security deposit returned by the Flask API. */
+export interface LoanTransaction {
+  /** Unique transaction identifier. */
+  transaction_id: string;
+  /** Current loan status. */
+  status: string;
+  /** Item condition recorded at collection. */
+  item_snapshot: { condition_at_pickup: string };
+  /** Deposit ledger and deductions calculated by the backend. */
+  payment: {
+    currency: string;
+    deposit: {
+      amount: number;
+      status: string;
+      refunded_amount: number | null;
+      deductions: { late_fee: number; damage_fee: number; total: number };
+      events: { type: string; amount: number; reference: { provider: string; id: string } }[];
+    };
+  };
+}
+
+/** Response containing a single loan transaction. */
+interface LoanTransactionResponse {
+  /** Whether the API operation succeeded. */
+  success: boolean;
+  /** Transaction returned by the API. */
+  data: LoanTransaction;
 }
 
 /** Provides HTTP access to the BorrowLoop catalogue and borrowing API. */
@@ -223,6 +253,47 @@ export class WebService {
       {
         headers: { Authorization: `Bearer ${token}` }
       }
+    );
+  }
+
+  /** Records collection and creates the simulated deposit ledger. */
+  recordCollection(requestId: string) {
+    const token = this.authService.getToken();
+    if (!token) {
+      return throwError(() => new Error('Please log in to record collection.'));
+    }
+
+    return this.http.post<LoanTransactionResponse>(
+      `${this.apiUrl}/transactions`,
+      { request_id: requestId },
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+  }
+
+  /** Retrieves the authoritative transaction and deposit status. */
+  getTransaction(transactionId: string) {
+    const token = this.authService.getToken();
+    if (!token) {
+      return throwError(() => new Error('Please log in to view this transaction.'));
+    }
+
+    return this.http.get<LoanTransactionResponse>(
+      `${this.apiUrl}/transactions/${encodeURIComponent(transactionId)}`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+  }
+
+  /** Records the lender’s return inspection and calculates the simulated refund. */
+  recordReturn(transactionId: string, condition: string, severity: string) {
+    const token = this.authService.getToken();
+    if (!token) {
+      return throwError(() => new Error('Please log in to record the return.'));
+    }
+
+    return this.http.put<LoanTransactionResponse>(
+      `${this.apiUrl}/transactions/${encodeURIComponent(transactionId)}`,
+      { return_condition: condition, ...(severity ? { damage_severity: severity } : {}) },
+      { headers: { Authorization: `Bearer ${token}` } }
     );
   }
 }

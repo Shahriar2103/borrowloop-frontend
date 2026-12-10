@@ -1,4 +1,4 @@
-import { DatePipe, TitleCasePipe } from '@angular/common';
+import { CurrencyPipe, DatePipe, TitleCasePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -7,6 +7,7 @@ import { finalize } from 'rxjs';
 import { Auth } from '../../services/auth';
 import {
   BorrowRequestRecord,
+  LoanTransaction,
   WebService
 } from '../../web-services/web-service';
 
@@ -31,7 +32,7 @@ interface RequestConfirmation {
 @Component({
   selector: 'app-my-requests',
   standalone: true,
-  imports: [RouterLink, DatePipe, TitleCasePipe],
+  imports: [RouterLink, CurrencyPipe, DatePipe, TitleCasePipe],
   template: `
     <main class="requests">
       <a class="back-link" routerLink="/items">← Browse items</a>
@@ -98,6 +99,16 @@ interface RequestConfirmation {
                 </button>
               }
 
+              @if (request.status === 'accepted' || request.transaction_id) {
+                <button
+                  type="button"
+                  [disabled]="updatingId !== null || paymentBusy"
+                  (click)="openPayment(request, paymentDialog)"
+                >
+                  {{ request.transaction_id ? 'View deposit' : 'Collection & deposit' }}
+                </button>
+              }
+
               @if (updatingId === request.request_id) {
                 <span role="status">Updating…</span>
               }
@@ -151,6 +162,73 @@ interface RequestConfirmation {
           >
             Confirm
           </button>
+        </div>
+      </dialog>
+      <dialog #paymentDialog aria-labelledby="payment-title">
+        <p class="demo-label">DEMONSTRATION · NO REAL MONEY</p>
+        <h2 id="payment-title">Security deposit</h2>
+        <p>{{ paymentRequest?.item_snapshot?.name || paymentRequest?.item_id }}</p>
+        @if (paymentError) {
+          <p role="alert">{{ paymentError }}</p>
+        }
+        @if (paymentBusy) {
+          <p role="status">Updating transaction…</p>
+        } @else if (transaction; as loan) {
+          <p class="reference">{{ loan.transaction_id }}</p>
+          <dl class="deposit-summary">
+            <dt>Deposit</dt>
+            <dd>{{ loan.payment.deposit.amount | currency:loan.payment.currency }}</dd>
+            <dt>Status</dt>
+            <dd>{{ loan.payment.deposit.status.replaceAll('_', ' ') | titlecase }}</dd>
+            <dt>Late fee</dt>
+            <dd>{{ loan.payment.deposit.deductions.late_fee | currency:loan.payment.currency }}</dd>
+            <dt>Damage fee</dt>
+            <dd>{{ loan.payment.deposit.deductions.damage_fee | currency:loan.payment.currency }}</dd>
+            <dt>Total deducted</dt>
+            <dd>{{ loan.payment.deposit.deductions.total | currency:loan.payment.currency }}</dd>
+            @if (loan.payment.deposit.refunded_amount !== null) {
+              <dt>Refund</dt>
+              <dd>{{ loan.payment.deposit.refunded_amount | currency:loan.payment.currency }}</dd>
+            }
+          </dl>
+          @for (event of loan.payment.deposit.events; track event.reference.id) {
+            <p class="reference">{{ event.type | titlecase }} · {{ event.amount | currency:loan.payment.currency }} · {{ event.reference.id }}</p>
+          }
+          @if (isIncoming && loan.status === 'active') {
+            <label class="payment-field">
+              Return condition
+              <select #condition>
+                @for (grade of ['new', 'like_new', 'good', 'fair', 'poor']; track grade) {
+                  <option [value]="grade" [selected]="grade === loan.item_snapshot.condition_at_pickup">{{ grade.replaceAll('_', ' ') | titlecase }}</option>
+                }
+              </select>
+            </label>
+            <label class="payment-field">
+              Damage assessment
+              <select #severity>
+                <option value="">Calculate from condition</option>
+                <option value="none">None</option>
+                <option value="minor">Minor</option>
+                <option value="major">Major</option>
+              </select>
+            </label>
+            <button type="button" class="primary" (click)="finishReturn(condition.value, severity.value)">Confirm return & calculate refund</button>
+          }
+        } @else if (paymentRequest?.transaction_id) {
+          <button type="button" (click)="fetchTransaction(paymentRequest!.transaction_id!)">Retry deposit lookup</button>
+        } @else if (paymentRequest) {
+          <p class="deposit-amount">
+            @if (paymentRequest.item_snapshot?.deposit; as deposit) {
+              {{ deposit.amount | currency:deposit.currency }}
+            } @else {
+              Deposit calculated by the backend
+            }
+          </p>
+          <p>Stripe simulation. Confirm only when the item has actually been collected. The API will record the deposit hold and start the loan.</p>
+          <button class="primary" type="button" (click)="confirmCollection()">Confirm collection & simulated hold</button>
+        }
+        <div class="dialog-actions">
+          <button type="button" [disabled]="paymentBusy" (click)="paymentDialog.close()">Close</button>
         </div>
       </dialog>
     </main>
@@ -284,6 +362,45 @@ interface RequestConfirmation {
       margin-top: 0;
     }
 
+    .demo-label {
+      color: var(--color-bronze, #80664b);
+      font-size: .75rem;
+      letter-spacing: .12em;
+    }
+
+    .deposit-summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .65rem 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--color-border, #dcd5cb);
+      border-bottom: 1px solid var(--color-border, #dcd5cb);
+    }
+
+    .deposit-summary dd {
+      margin: 0;
+      text-align: right;
+    }
+
+    .deposit-amount {
+      font-size: 2rem;
+      font-weight: 500;
+    }
+
+    .payment-field {
+      display: grid;
+      gap: .4rem;
+      margin-bottom: 1rem;
+    }
+
+    .payment-field select {
+      padding: .6rem;
+      font: inherit;
+      color: inherit;
+      background: var(--color-surface, #fcfaf7);
+      border: 1px solid var(--color-border, #dcd5cb);
+    }
+
     .dialog-actions {
       justify-content: flex-end;
       margin-top: 1.5rem;
@@ -321,6 +438,15 @@ export class MyRequests implements OnInit {
   errorMessage = '';
   /** Status feedback shown after a successful request update. */
   notice = '';
+
+  /** Request selected in the simulated payment dialog. */
+  paymentRequest: BorrowRequestRecord | null = null;
+  /** Latest transaction returned by the API. */
+  transaction: LoanTransaction | null = null;
+  /** Prevents duplicate transactions and overlapping payment operations. */
+  paymentBusy = false;
+  /** Payment operation error shown inside the dialog. */
+  paymentError = '';
 
   /** Loads the first page when the component opens. */
   ngOnInit(): void {
@@ -439,6 +565,87 @@ export class MyRequests implements OnInit {
         this.showError(error, 'Unable to update this request. Please try again.');
       }
     });
+  }
+
+  /** Opens the payment dialog and retrieves an existing transaction when available. */
+  openPayment(request: BorrowRequestRecord, dialog: HTMLDialogElement): void {
+    if (this.paymentBusy || dialog.open) {
+      return;
+    }
+    this.paymentRequest = request;
+    this.transaction = null;
+    this.paymentError = '';
+    dialog.showModal();
+    if (request.transaction_id) {
+      this.fetchTransaction(request.transaction_id);
+    }
+  }
+
+  /** Retrieves existing deposit details without starting a new loan. */
+  fetchTransaction(transactionId: string): void {
+    if (this.paymentBusy) {
+      return;
+    }
+    this.paymentBusy = true;
+    this.paymentError = '';
+    this.webService.getTransaction(transactionId).pipe(
+      finalize(() => { this.paymentBusy = false; })
+    ).subscribe({
+      next: response => { this.transaction = response.data; },
+      error: error => this.showPaymentError(error)
+    });
+  }
+
+  /** Records actual collection and the backend’s simulated deposit hold. */
+  confirmCollection(): void {
+    const request = this.paymentRequest;
+    if (this.paymentBusy || !request || request.status !== 'accepted' || request.transaction_id || this.transaction) {
+      return;
+    }
+    this.paymentBusy = true;
+    this.paymentError = '';
+    this.webService.recordCollection(request.request_id).pipe(
+      finalize(() => { this.paymentBusy = false; })
+    ).subscribe({
+      next: response => {
+        this.transaction = response.data;
+        this.paymentRequest = { ...request, transaction_id: response.data.transaction_id };
+        this.load(this.page, 'Collection recorded. Simulated deposit status updated.');
+      },
+      error: error => {
+        this.showPaymentError(error);
+        this.paymentRequest = null;
+        this.load(this.page);
+      }
+    });
+  }
+
+  /** Submits the lender’s return inspection and displays the backend-calculated refund. */
+  finishReturn(condition: string, severity: string): void {
+    const loan = this.transaction;
+    if (!this.isIncoming || this.paymentBusy || !loan || loan.status !== 'active') {
+      return;
+    }
+    this.paymentBusy = true;
+    this.paymentError = '';
+    this.webService.recordReturn(loan.transaction_id, condition, severity).pipe(
+      finalize(() => { this.paymentBusy = false; })
+    ).subscribe({
+      next: response => {
+        this.transaction = response.data;
+        this.load(this.page, 'Return recorded. Simulated deposit refund calculated.');
+      },
+      error: error => this.showPaymentError(error)
+    });
+  }
+
+  /** Displays backend payment feedback and redirects on an expired session. */
+  private showPaymentError(error: unknown): void {
+    this.showError(error, 'Unable to update the transaction. Please check its status before retrying.');
+    const detail = error instanceof HttpErrorResponse
+      ? error.error?.error?.message || error.error?.message
+      : undefined;
+    this.paymentError = typeof detail === 'string' ? detail : this.errorMessage;
   }
 
   /** Redirects unauthenticated users to login and displays other API errors. */
